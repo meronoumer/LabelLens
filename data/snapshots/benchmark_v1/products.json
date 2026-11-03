@@ -1,0 +1,130 @@
+[
+  {
+    "product_id": "cheerios_original_12oz",
+    "brand": "Cheerios",
+    "name": "Original Cheerios Heart Healthy Cereal",
+    "variant": "Original",
+    "size": "12 oz",
+    "gtin_or_upc": "00016000487727",
+    "aliases": [
+      "Original Cheerios",
+      "Cheerios",
+      "Cheerios Original"
+    ],
+    "source_refs": [
+      "src_gm_cheerios",
+      "src_ou_cheerios"
+    ]
+  },
+  {
+    "product_id": "snickers_single_186oz",
+    "brand": "SNICKERS",
+    "name": "SNICKERS Singles Size Chocolate Candy Bar",
+    "variant": "Original",
+    "size": "1.86 oz",
+    "gtin_or_upc": null,
+    "aliases": [
+      "Snickers",
+      "Snickers bar",
+      "SNICKERS Original",
+      "SNICKERS 1.86 oz"
+    ],
+    "source_refs": [
+      "src_snickers_186"
+    ]
+  },
+  {
+    "product_id": "oreo_original_family",
+    "brand": "OREO",
+    "name": "OREO Chocolate Sandwich Cookies",
+    "variant": "Original",
+    "size": "Family Size",
+    "gtin_or_upc": null,
+    "aliases": [
+      "Oreo",
+      "OREO Original",
+      "Oreo Original Cookies"
+    ],
+    "source_refs": [
+      "src_oreo_original",
+      "src_ou_oreo"
+    ]
+  },
+  {
+    "product_id": "saffronroad_chicken_tikka_10oz",
+    "brand": "Saffron Road",
+    "name": "Chicken Tikka Masala",
+    "variant": "Frozen entree",
+    "size": "10 oz",
+    "gtin_or_upc": null,
+    "aliases": [
+      "Saffron Road Chicken Tikka Masala",
+      "Chicken Tikka Masala"
+    ],
+    "source_refs": [
+      "src_saffron_tikka",
+      "src_saffron_faq"
+    ]
+  },
+  {
+    "product_id": "popsicle_jolly_rancher_single_271",
+    "brand": "Popsicle",
+    "name": "Jolly Rancher Frozen Confection Pop",
+    "variant": "Single-serve Green Apple / Blue Raspberry / Grape",
+    "size": "2.71 fl oz",
+    "gtin_or_upc": "077567003720",
+    "aliases": [
+      "Popsicle Jolly Rancher",
+      "Jolly Rancher Popsicle",
+      "Jolly Rancher Frozen Pop"
+    ],
+    "source_refs": [
+      "src_fda_popsicle_recall"
+    ]
+  },
+  {
+    "product_id": "junebar_chocolate_cherry_239",
+    "brand": "Junebar",
+    "name": "Chocolate Cherry",
+    "variant": "Snack bar",
+    "size": "2.39 oz",
+    "gtin_or_upc": null,
+    "aliases": [
+      "Junebar Chocolate Cherry",
+      "Chocolate Cherry Junebar"
+    ],
+    "source_refs": [
+      "src_fda_junebar_recall"
+    ]
+  },
+  {
+    "product_id": "zingermans_pb_crush_2oz_lot174250",
+    "brand": "Zingerman's Candy Manufactory",
+    "name": "Peanut Butter Crush Full Size Bar",
+    "variant": "Lot 174250",
+    "size": "2 oz",
+    "gtin_or_upc": null,
+    "aliases": [
+      "Zingerman's Peanut Butter Crush",
+      "Peanut Butter Crush"
+    ],
+    "source_refs": [
+      "src_fda_zingermans_recall"
+    ]
+  },
+  {
+    "product_id": "eridanous_shortbread_apricot_116",
+    "brand": "Eridanous / Lidl US",
+    "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+    "variant": "Foreign-language packaging recall scope",
+    "size": "11.6 oz / 330 g",
+    "gtin_or_upc": "4056489125839",
+    "aliases": [
+      "Eridanous Shortbread Cookies",
+      "Lidl Eridanous Apricot Cookies"
+    ],
+    "source_refs": [
+      "src_fda_eridanous_recall"
+    ]
+  }
+]

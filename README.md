@@ -29,8 +29,8 @@ experiment harness/benchmark, a frontend, etc.).
 |---|---|
 | `identify_product` | Resolve a name/barcode/ID into a `Product`. |
 | `get_ingredient_evidence` | Ingredient/allergen questions (e.g. "does this contain milk?"). |
-| `get_certification_evidence` | Formal certification questions (e.g. "is this kosher?"). Status is `FOUND` / `NOT_FOUND` / `UNKNOWN` — never inferred from ingredients. |
-| `get_recall_evidence` | Recall questions (e.g. "has this been recalled?"). Same `FOUND` / `NOT_FOUND` / `UNKNOWN` vocabulary. |
+| `get_certification_evidence` | Formal certification questions (e.g. "is this kosher?"). Never inferred from ingredients. Status vocabulary depends on the active data backend (see below). |
+| `get_recall_evidence` | Recall questions (e.g. "has this been recalled?"). Optional `upc`/`lot`/`batch`/`package_type`/`status` arguments narrow the lookup to a specific recall scope. |
 | `finish` | Give a final evidence-grounded answer and stop. |
 | `abstain` | Stop without answering because required evidence is missing/unavailable. |
 
@@ -51,18 +51,38 @@ src/labellens/
     react_runtime.py       ReActRuntime: the ReAct control loop
   tools/                  identify_product, get_ingredient_evidence,
                           get_certification_evidence, get_recall_evidence
-  evidence/               Evidence model (+ status: FOUND|NOT_FOUND|UNKNOWN),
-                          provenance tracing
+  evidence/               Evidence model (+ status field), provenance tracing
   trajectory/             TrajectoryStep, Trajectory, TrajectoryLogger
   evaluation/             EvaluationResult (defined, not yet automated)
   demo.py                 v0 demo (deterministic)
   demo_react.py           v0.2 demo (MockLLMClient, 6 scripted scenarios)
-  demo_react_live.py      v0.2 demo (real OpenAI Actor, manual only)
+  demo_react_live.py      v0.2 demo (real OpenAI Actor, --data-backend flag)
 data/
-  fixtures/products.json  4 fixture products
-  trajectories/           saved run trajectories land here (gitignored)
+  fixtures/products.json          4 synthetic fixture products (unit tests)
+  snapshots/benchmark_v1/         frozen real-product research snapshot
+  trajectories/                   saved run trajectories land here (gitignored)
 tests/
 docs/architecture.md
+```
+
+## Data backends
+
+Every tool reads from one of two sources, chosen when the runtime is
+constructed — not something the Actor decides or the runtime infers from
+the question text:
+
+- **`fixture`** (default) — `data/fixtures/products.json`, synthetic data
+  used by the unit test suite. `Evidence.status` vocabulary:
+  `FOUND` / `NOT_FOUND` / `UNKNOWN`.
+- **`benchmark_v1`** — `data/snapshots/benchmark_v1/`, a frozen research
+  snapshot of real products and real-world evidence (see its own
+  `README.md`/`manifest.json`). `Evidence.status` vocabulary:
+  `SUPPORTED` / `NOT_SUPPORTED` / `UNKNOWN`, preserved verbatim from the
+  snapshot — `UNKNOWN` is never turned into `NOT_SUPPORTED`.
+
+```python
+from labellens.agent.react_runtime import ReActRuntime
+runtime = ReActRuntime(actor, backend="benchmark_v1")
 ```
 
 ## Install
@@ -121,6 +141,13 @@ the Actor genuinely chooses which tool(s) to call for whatever you type:
 
 ```
 python -m labellens.demo_react_live "Is Example Protein Bar dairy-free and kosher?"
+```
+
+Add `--data-backend benchmark_v1` to run against the frozen research
+snapshot instead of the synthetic fixtures:
+
+```
+python -m labellens.demo_react_live --data-backend benchmark_v1 "Is Original Cheerios kosher?"
 ```
 
 If `OPENAI_API_KEY` isn't set, the demo prints a setup message and exits

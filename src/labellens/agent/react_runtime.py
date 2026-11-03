@@ -37,11 +37,15 @@ from labellens.trajectory.models import Trajectory
 
 MAX_STEPS = 6
 
-# Every action a tool call can resolve to shares one argument: product_id.
-# identify_product takes "query" instead (it's resolving identity, not
-# looking up evidence for an already-identified product). finish/abstain
-# are not tools and are handled separately, not via self.tools.
-_EVIDENCE_TOOL_ACTIONS = ("get_ingredient_evidence", "get_certification_evidence", "get_recall_evidence")
+# Every evidence tool action takes product_id. get_recall_evidence additionally
+# accepts optional scoping arguments (see _RECALL_OPTIONAL_ARGUMENTS) -- that's
+# a wider *argument* interface for one tool, not a routing decision: the Actor
+# still independently chooses whether to call this tool at all, and may omit
+# every optional argument. identify_product takes "query" instead (it's
+# resolving identity, not looking up evidence for an already-identified
+# product). finish/abstain are not tools and are handled separately.
+_EVIDENCE_TOOL_ACTIONS = ("get_ingredient_evidence", "get_certification_evidence")
+_RECALL_OPTIONAL_ARGUMENTS = ("upc", "lot", "batch", "package_type", "status")
 
 REQUIRED_ARGUMENTS: dict[str, tuple[str, ...]] = {
     "identify_product": ("query",),
@@ -53,12 +57,18 @@ REQUIRED_ARGUMENTS: dict[str, tuple[str, ...]] = {
 }
 
 
-def default_tools() -> dict[str, Tool]:
+def default_tools(backend: str = "fixture") -> dict[str, Tool]:
+    """`backend` is "fixture" (synthetic unit-test data, the default) or
+    "benchmark_v1" (the frozen research snapshot in
+    data/snapshots/benchmark_v1/). Which backend is active is a data
+    source choice made when constructing the runtime, not something the
+    Actor decides or the runtime infers from the question.
+    """
     return {
-        "identify_product": IdentifyProductTool(),
-        "get_ingredient_evidence": GetIngredientEvidenceTool(),
-        "get_certification_evidence": GetCertificationEvidenceTool(),
-        "get_recall_evidence": GetRecallEvidenceTool(),
+        "identify_product": IdentifyProductTool(backend=backend),
+        "get_ingredient_evidence": GetIngredientEvidenceTool(backend=backend),
+        "get_certification_evidence": GetCertificationEvidenceTool(backend=backend),
+        "get_recall_evidence": GetRecallEvidenceTool(backend=backend),
     }
 
 
@@ -70,9 +80,10 @@ class ReActRuntime:
         actor: ReActActor,
         tools: Optional[dict[str, Tool]] = None,
         max_steps: int = MAX_STEPS,
+        backend: str = "fixture",
     ) -> None:
         self.actor = actor
-        self.tools = tools if tools is not None else default_tools()
+        self.tools = tools if tools is not None else default_tools(backend=backend)
         self.max_steps = max_steps
 
     def run(self, query: str, output_dir: Optional[Path] = None) -> tuple[AgentState, Trajectory, Path]:
@@ -189,6 +200,13 @@ class ReActRuntime:
             return {"product_query": arguments["query"]}
         if action in _EVIDENCE_TOOL_ACTIONS:
             return {"product_id": arguments["product_id"]}
+        if action == "get_recall_evidence":
+            kwargs = {"product_id": arguments["product_id"]}
+            for optional_key in _RECALL_OPTIONAL_ARGUMENTS:
+                value = arguments.get(optional_key)
+                if value is not None:
+                    kwargs[optional_key] = value
+            return kwargs
         raise ValueError(f"no argument mapping defined for action '{action}'")
 
     @staticmethod

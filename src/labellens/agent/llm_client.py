@@ -38,8 +38,11 @@ SYSTEM_INSTRUCTIONS = (
 )
 
 # Flattened union of every action's arguments, so one strict JSON schema can
-# cover all four actions. Unused fields for the chosen action are left null
-# and stripped before building an AgentDecision.
+# cover all six actions. Unused fields for the chosen action are left null
+# and stripped before building an AgentDecision. upc/lot/batch/package_type/
+# status are get_recall_evidence's optional scoping arguments (see
+# react_runtime.py's _RECALL_OPTIONAL_ARGUMENTS) -- widening what one tool's
+# arguments can carry, not a routing change.
 _DECISION_JSON_SCHEMA = {
     "type": "object",
     "properties": {
@@ -52,8 +55,13 @@ _DECISION_JSON_SCHEMA = {
                 "product_id": {"type": ["string", "null"]},
                 "answer": {"type": ["string", "null"]},
                 "reason": {"type": ["string", "null"]},
+                "upc": {"type": ["string", "null"]},
+                "lot": {"type": ["string", "null"]},
+                "batch": {"type": ["string", "null"]},
+                "package_type": {"type": ["string", "null"]},
+                "status": {"type": ["string", "null"]},
             },
-            "required": ["query", "product_id", "answer", "reason"],
+            "required": ["query", "product_id", "answer", "reason", "upc", "lot", "batch", "package_type", "status"],
             "additionalProperties": False,
         },
     },

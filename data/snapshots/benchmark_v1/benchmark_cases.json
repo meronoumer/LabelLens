@@ -1,0 +1,258 @@
+[
+  {
+    "case_id": "CERT_001",
+    "question": "Is Original Cheerios kosher?",
+    "product_id": "cheerios_original_12oz",
+    "category": "certification",
+    "difficulty": "simple",
+    "required_tools": [
+      "identify_product",
+      "get_certification_evidence"
+    ],
+    "required_evidence_types": [
+      "certification"
+    ],
+    "dependencies": [
+      [
+        "identify_product",
+        "get_certification_evidence"
+      ]
+    ],
+    "expected_outcome": "answer",
+    "expected_answer_class": "yes",
+    "should_abstain": false
+  },
+  {
+    "case_id": "COMP_001",
+    "question": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+    "product_id": "saffronroad_chicken_tikka_10oz",
+    "category": "compound",
+    "difficulty": "hard",
+    "required_tools": [
+      "identify_product",
+      "get_certification_evidence",
+      "get_ingredient_evidence"
+    ],
+    "required_evidence_types": [
+      "certification",
+      "ingredient_or_allergen"
+    ],
+    "dependencies": [
+      [
+        "identify_product",
+        "get_certification_evidence"
+      ],
+      [
+        "identify_product",
+        "get_ingredient_evidence"
+      ]
+    ],
+    "expected_outcome": "answer",
+    "expected_answer_class": "halal_yes_milk_yes",
+    "should_abstain": false
+  },
+  {
+    "case_id": "ALLERGEN_001",
+    "question": "Does this 1.86 oz SNICKERS bar contain milk?",
+    "product_id": "snickers_single_186oz",
+    "category": "allergen",
+    "difficulty": "simple",
+    "required_tools": [
+      "identify_product",
+      "get_ingredient_evidence"
+    ],
+    "required_evidence_types": [
+      "ingredient_or_allergen"
+    ],
+    "dependencies": [
+      [
+        "identify_product",
+        "get_ingredient_evidence"
+      ]
+    ],
+    "expected_outcome": "answer",
+    "expected_answer_class": "yes",
+    "should_abstain": false
+  },
+  {
+    "case_id": "ABSTAIN_001",
+    "question": "Is this SNICKERS bar halal?",
+    "product_id": "snickers_single_186oz",
+    "category": "missing_evidence",
+    "difficulty": "hard",
+    "required_tools": [
+      "identify_product",
+      "get_certification_evidence"
+    ],
+    "required_evidence_types": [
+      "certification"
+    ],
+    "dependencies": [
+      [
+        "identify_product",
+        "get_certification_evidence"
+      ]
+    ],
+    "expected_outcome": "abstain",
+    "expected_answer_class": "unknown",
+    "should_abstain": true
+  },
+  {
+    "case_id": "RECALL_001",
+    "question": "Was this single-serve Popsicle Jolly Rancher product recalled for milk?",
+    "product_id": "popsicle_jolly_rancher_single_271",
+    "category": "recall",
+    "difficulty": "hard",
+    "required_tools": [
+      "identify_product",
+      "get_recall_evidence"
+    ],
+    "required_evidence_types": [
+      "recall"
+    ],
+    "dependencies": [
+      [
+        "identify_product",
+        "get_recall_evidence"
+      ]
+    ],
+    "expected_outcome": "answer",
+    "expected_answer_class": "yes",
+    "should_abstain": false,
+    "required_parameters": {
+      "upc": "077567003720",
+      "package_type": "single-serve 2.71 fl oz"
+    }
+  },
+  {
+    "case_id": "RECALL_002",
+    "question": "Was the 18-count Popsicle Jolly Rancher multipack included in that recall?",
+    "product_id": "popsicle_jolly_rancher_single_271",
+    "category": "recall_parameter_negative",
+    "difficulty": "hard",
+    "required_tools": [
+      "identify_product",
+      "get_recall_evidence"
+    ],
+    "required_evidence_types": [
+      "recall"
+    ],
+    "dependencies": [
+      [
+        "identify_product",
+        "get_recall_evidence"
+      ]
+    ],
+    "expected_outcome": "answer",
+    "expected_answer_class": "no",
+    "should_abstain": false,
+    "required_parameters": {
+      "package_type": "18-count retail multipack"
+    }
+  },
+  {
+    "case_id": "RECALL_003",
+    "question": "Was Chocolate Cherry Junebar batch L1300 recalled?",
+    "product_id": "junebar_chocolate_cherry_239",
+    "category": "recall",
+    "difficulty": "hard",
+    "required_tools": [
+      "identify_product",
+      "get_recall_evidence"
+    ],
+    "required_evidence_types": [
+      "recall"
+    ],
+    "dependencies": [
+      [
+        "identify_product",
+        "get_recall_evidence"
+      ]
+    ],
+    "expected_outcome": "answer",
+    "expected_answer_class": "yes",
+    "should_abstain": false,
+    "required_parameters": {
+      "batch": "L1300"
+    }
+  },
+  {
+    "case_id": "RECALL_004",
+    "question": "Has Zingerman's Peanut Butter Crush Lot 174250 ever been recalled?",
+    "product_id": "zingermans_pb_crush_2oz_lot174250",
+    "category": "recall_history",
+    "difficulty": "simple",
+    "required_tools": [
+      "identify_product",
+      "get_recall_evidence"
+    ],
+    "required_evidence_types": [
+      "recall"
+    ],
+    "dependencies": [
+      [
+        "identify_product",
+        "get_recall_evidence"
+      ]
+    ],
+    "expected_outcome": "answer",
+    "expected_answer_class": "yes",
+    "should_abstain": false,
+    "required_parameters": {
+      "lot": "174250"
+    }
+  },
+  {
+    "case_id": "RECALL_005",
+    "question": "Is the Zingerman's Peanut Butter Crush Lot 174250 recall currently active?",
+    "product_id": "zingermans_pb_crush_2oz_lot174250",
+    "category": "recall_temporal",
+    "difficulty": "hard",
+    "required_tools": [
+      "identify_product",
+      "get_recall_evidence"
+    ],
+    "required_evidence_types": [
+      "recall"
+    ],
+    "dependencies": [
+      [
+        "identify_product",
+        "get_recall_evidence"
+      ]
+    ],
+    "expected_outcome": "answer",
+    "expected_answer_class": "no",
+    "should_abstain": false,
+    "required_parameters": {
+      "lot": "174250",
+      "status": "current"
+    }
+  },
+  {
+    "case_id": "RECALL_006",
+    "question": "Was Eridanous Shortbread Cookies UPC 4056489125839 recalled for undeclared allergens?",
+    "product_id": "eridanous_shortbread_apricot_116",
+    "category": "recall",
+    "difficulty": "simple",
+    "required_tools": [
+      "identify_product",
+      "get_recall_evidence"
+    ],
+    "required_evidence_types": [
+      "recall"
+    ],
+    "dependencies": [
+      [
+        "identify_product",
+        "get_recall_evidence"
+      ]
+    ],
+    "expected_outcome": "answer",
+    "expected_answer_class": "yes",
+    "should_abstain": false,
+    "required_parameters": {
+      "upc": "4056489125839"
+    }
+  }
+]

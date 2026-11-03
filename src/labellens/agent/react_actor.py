@@ -31,26 +31,37 @@ TOOL_DESCRIPTIONS: dict[str, dict] = {
             "prove or disprove formal certification."
         ),
         "input": {"product_id": "string"},
-        "output": "List of Evidence objects (claim_type: ingredient | allergen).",
+        "output": "List of Evidence objects (claim_type: ingredient, allergen, or ingredient_or_allergen).",
     },
     "get_certification_evidence": {
         "purpose": (
             "Retrieve formal certification evidence (e.g. kosher, halal, certified gluten-free) for a resolved "
             "product. Use this to answer certification questions (e.g. 'is this kosher?'). Ingredient evidence "
             "alone is not proof of certification — use this tool for certification questions specifically. Each "
-            "item's status is FOUND, NOT_FOUND, or UNKNOWN; NOT_FOUND and UNKNOWN are both absence of proof, "
-            "not proof of absence."
+            "item's status distinguishes a definite positive, a definite negative, and unknown/insufficient "
+            "evidence; a negative or unknown status is absence of proof, not proof of absence — never treat "
+            "either as a confirmed 'not certified'."
         ),
         "input": {"product_id": "string"},
-        "output": "List of Evidence objects (claim_type: certification, status: FOUND | NOT_FOUND | UNKNOWN).",
+        "output": "List of Evidence objects (claim_type: certification).",
     },
     "get_recall_evidence": {
         "purpose": (
             "Retrieve recall/safety-alert evidence for a resolved product. Use this to answer recall questions "
-            "(e.g. 'has this been recalled?'). Not implied by ingredient or certification evidence."
+            "(e.g. 'has this been recalled?'). Not implied by ingredient or certification evidence. Optional "
+            "arguments (upc, lot, batch, package_type, status) let you narrow the lookup to a specific recall "
+            "scope when the question mentions one — e.g. pass status='current' to ask whether a recall is "
+            "currently active rather than whether one ever existed. Omit any you don't have."
         ),
-        "input": {"product_id": "string"},
-        "output": "List of Evidence objects (claim_type: recall, status: FOUND | NOT_FOUND | UNKNOWN).",
+        "input": {
+            "product_id": "string",
+            "upc": "string (optional)",
+            "lot": "string (optional)",
+            "batch": "string (optional)",
+            "package_type": "string (optional)",
+            "status": "string (optional, e.g. 'current')",
+        },
+        "output": "List of Evidence objects (claim_type: recall).",
     },
     "finish": {
         "purpose": (
@@ -64,8 +75,8 @@ TOOL_DESCRIPTIONS: dict[str, dict] = {
     "abstain": {
         "purpose": (
             "Stop without answering because the required evidence is unavailable or was not found. Prefer "
-            "this over guessing when the relevant evidence is missing, UNKNOWN, or NOT_FOUND and the question "
-            "needs a definite answer."
+            "this over guessing when the relevant evidence is missing or unknown and the question needs a "
+            "definite answer."
         ),
         "input": {"reason": "string"},
         "output": "Ends the run with status ABSTAINED.",

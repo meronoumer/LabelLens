@@ -1,0 +1,95 @@
+[
+  {
+    "evidence_id": "ing_snickers_001",
+    "product_id": "snickers_single_186oz",
+    "claim_type": "ingredient_or_allergen",
+    "status": "SUPPORTED",
+    "ingredients_summary": [
+      "milk chocolate",
+      "peanuts",
+      "skim milk",
+      "egg whites",
+      "soy"
+    ],
+    "allergen_statement": {
+      "contains": [
+        "peanuts",
+        "milk",
+        "egg",
+        "soy"
+      ],
+      "may_contain": [
+        "tree nuts"
+      ]
+    },
+    "source": {
+      "organization": "SNICKERS / Mars",
+      "source_type": "manufacturer",
+      "url": "https://www.snickers.com/products/chocolate/snickers-singles-size-chocolate-candy-bars-186-oz-bars",
+      "retrieved_at": "2026-11-02"
+    }
+  },
+  {
+    "evidence_id": "ing_oreo_001",
+    "product_id": "oreo_original_family",
+    "claim_type": "ingredient_or_allergen",
+    "status": "SUPPORTED",
+    "ingredients_summary": [
+      "wheat flour",
+      "soy-derived ingredients"
+    ],
+    "allergen_statement": {
+      "contains": [
+        "wheat",
+        "soy"
+      ],
+      "may_contain": []
+    },
+    "source": {
+      "organization": "OREO / Mondelez",
+      "source_type": "manufacturer",
+      "url": "https://www.oreo.com/products/oreo-cookie",
+      "retrieved_at": "2026-11-02"
+    }
+  },
+  {
+    "evidence_id": "ing_saffron_001",
+    "product_id": "saffronroad_chicken_tikka_10oz",
+    "claim_type": "ingredient_or_allergen",
+    "status": "SUPPORTED",
+    "ingredients_summary": [
+      "yogurt",
+      "cream"
+    ],
+    "allergen_statement": {
+      "contains": [
+        "milk"
+      ],
+      "may_contain": []
+    },
+    "source": {
+      "organization": "Saffron Road",
+      "source_type": "manufacturer",
+      "url": "https://www.saffronroad.com/products/chicken-tikka-masala",
+      "retrieved_at": "2026-11-02"
+    }
+  },
+  {
+    "evidence_id": "ing_cheerios_001",
+    "product_id": "cheerios_original_12oz",
+    "claim_type": "ingredient_or_allergen",
+    "status": "UNKNOWN",
+    "ingredients_summary": [],
+    "allergen_statement": {
+      "contains": [],
+      "may_contain": []
+    },
+    "source": {
+      "organization": "General Mills SmartLabel",
+      "source_type": "manufacturer",
+      "url": "https://smartlabel.generalmills.com/16000487727",
+      "retrieved_at": "2026-11-02"
+    },
+    "note": "Product identity is sourced; exact allergen text should be filled later if needed."
+  }
+]

@@ -1,0 +1,61 @@
+[
+  {
+    "evidence_id": "cert_cheerios_001",
+    "product_id": "cheerios_original_12oz",
+    "claim_type": "certification",
+    "certification_type": "kosher",
+    "status": "SUPPORTED",
+    "value": "pareve",
+    "source": {
+      "organization": "OU Kosher",
+      "source_type": "certifier",
+      "url": "https://oukosher.org/blessings-on-cereals/",
+      "retrieved_at": "2026-11-02"
+    }
+  },
+  {
+    "evidence_id": "cert_saffron_001",
+    "product_id": "saffronroad_chicken_tikka_10oz",
+    "claim_type": "certification",
+    "certification_type": "halal",
+    "status": "SUPPORTED",
+    "value": "halal",
+    "source": {
+      "organization": "Saffron Road",
+      "source_type": "manufacturer_claim_of_certifier",
+      "url": "https://www.saffronroad.com/pages/faq",
+      "retrieved_at": "2026-11-02"
+    },
+    "note": "Saffron Road states its products are certified Halal by IFANCA."
+  },
+  {
+    "evidence_id": "cert_snickers_halal_001",
+    "product_id": "snickers_single_186oz",
+    "claim_type": "certification",
+    "certification_type": "halal",
+    "status": "UNKNOWN",
+    "value": null,
+    "source": {
+      "organization": "LabelLens benchmark",
+      "source_type": "controlled_missing_evidence",
+      "url": null,
+      "retrieved_at": "2026-11-02"
+    },
+    "note": "Intentional UNKNOWN case. UNKNOWN must not be interpreted as NOT_SUPPORTED."
+  },
+  {
+    "evidence_id": "cert_oreo_kosher_001",
+    "product_id": "oreo_original_family",
+    "claim_type": "certification",
+    "certification_type": "kosher",
+    "status": "UNKNOWN",
+    "value": null,
+    "source": {
+      "organization": "OREO / OU Kosher",
+      "source_type": "ambiguous_provenance",
+      "url": "https://oukosher.org/companies/oreo/",
+      "retrieved_at": "2026-11-02"
+    },
+    "note": "Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved."
+  }
+]

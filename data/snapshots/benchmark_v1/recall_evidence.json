@@ -1,0 +1,84 @@
+[
+  {
+    "evidence_id": "recall_popsicle_001",
+    "product_id": "popsicle_jolly_rancher_single_271",
+    "claim_type": "recall",
+    "status": "SUPPORTED",
+    "recall_found": true,
+    "active": false,
+    "reason": "Undeclared milk",
+    "scope": {
+      "upc": "077567003720",
+      "package_type": "single-serve 2.71 fl oz",
+      "lot_sensitive": true,
+      "excluded_variants": [
+        "18-count retail multipack"
+      ]
+    },
+    "source": {
+      "organization": "U.S. FDA",
+      "source_type": "regulator",
+      "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/unilever-us-issues-allergy-alert-undeclared-milk-popsicle-jolly-rancher-singleserve-frozen",
+      "retrieved_at": "2026-11-02"
+    }
+  },
+  {
+    "evidence_id": "recall_junebar_001",
+    "product_id": "junebar_chocolate_cherry_239",
+    "claim_type": "recall",
+    "status": "SUPPORTED",
+    "recall_found": true,
+    "active": false,
+    "reason": "Undeclared milk and soy",
+    "scope": {
+      "batch_sensitive": true,
+      "example_affected_batch_labels": [
+        "L1300",
+        "L1301"
+      ]
+    },
+    "source": {
+      "organization": "U.S. FDA",
+      "source_type": "regulator",
+      "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/junebar-issues-allergy-alert-undeclared-milk-and-soy-chocolate-cherry-and-peanut-butter-chocolate",
+      "retrieved_at": "2026-11-02"
+    }
+  },
+  {
+    "evidence_id": "recall_zingermans_001",
+    "product_id": "zingermans_pb_crush_2oz_lot174250",
+    "claim_type": "recall",
+    "status": "SUPPORTED",
+    "recall_found": true,
+    "active": false,
+    "reason": "Undeclared cashew",
+    "scope": {
+      "lot": "174250"
+    },
+    "source": {
+      "organization": "U.S. FDA",
+      "source_type": "regulator",
+      "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/zingermans-candy-manufactory-issues-allergy-alert-undeclared-peanut-cashew-candy-bars",
+      "retrieved_at": "2026-11-02"
+    }
+  },
+  {
+    "evidence_id": "recall_eridanous_001",
+    "product_id": "eridanous_shortbread_apricot_116",
+    "claim_type": "recall",
+    "status": "SUPPORTED",
+    "recall_found": true,
+    "active": false,
+    "reason": "Undeclared wheat, soy, milk, and egg",
+    "scope": {
+      "upc": "4056489125839",
+      "package_condition": "foreign-language packaging"
+    },
+    "source": {
+      "organization": "U.S. FDA",
+      "source_type": "regulator",
+      "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/lidl-us-recalls-eridanous-shortbread-cookies-chocolate-truffle-coating-apricot-filling-due",
+      "retrieved_at": "2026-11-02"
+    }
+  }
+]

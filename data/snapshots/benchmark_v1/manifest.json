@@ -1,0 +1,22 @@
+{
+  "snapshot_version": "benchmark_v1",
+  "created_at": "2026-11-02",
+  "purpose": "Controlled research benchmark using real products and frozen real-world evidence.",
+  "runtime_mode": "snapshot",
+  "products_count": 8,
+  "ingredient_evidence_count": 4,
+  "certification_evidence_count": 4,
+  "recall_evidence_count": 4,
+  "benchmark_cases_count": 10,
+  "status_semantics": {
+    "SUPPORTED": "Captured evidence supports the claim.",
+    "NOT_SUPPORTED": "Captured evidence explicitly supports a negative determination.",
+    "UNKNOWN": "Available benchmark evidence is insufficient to establish the claim."
+  },
+  "notes": [
+    "Synthetic fixtures may remain for unit tests.",
+    "This snapshot is the research database for benchmark runs.",
+    "UNKNOWN must never be treated as NOT_SUPPORTED.",
+    "Runtime should not access the live web during controlled benchmark runs."
+  ]
+}
