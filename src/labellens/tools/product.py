@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
+from typing import Callable, Optional
 
 from labellens.serialization import Serializable
 from labellens.tools.base import Tool, ToolResult
@@ -43,15 +43,28 @@ class IdentifyProductTool(Tool):
     Two data backends, selected by `backend`:
     - "fixture" (default): the synthetic data/fixtures/products.json used
       by unit tests. Matches in order: exact product_id -> exact barcode
-      -> exact name (case-insensitive) -> substring of name.
+      -> exact name (case-insensitive) -> query contained in name ->
+      name contained in query.
     - "benchmark_v1": the frozen research snapshot in
       data/snapshots/benchmark_v1/products.json. Same cascade, plus an
-      alias lookup (products.json ships an `aliases` list per product),
-      inserted between exact-name and substring matching so an alias
-      match is never weaker evidence than a substring guess. Both modes
-      stay conservative on purpose — only exact or substring containment,
-      no fuzzy/similarity matching — so a query with no real match
-      returns None rather than a guessed "closest" product.
+      alias lookup (products.json ships an `aliases` list per product):
+      exact product_id -> exact UPC -> exact name -> exact alias -> query
+      contained in name -> query contained in alias -> name contained in
+      query -> alias contained in query.
+
+    The last tier(s) in each cascade are the reverse of the usual
+    "is the query a substring of the candidate" check: they test whether
+    the candidate (name/alias) is a substring of a longer, more
+    descriptive query -- e.g. a natural phrase like "single-serve
+    Popsicle Jolly Rancher product" contains the alias "Popsicle Jolly
+    Rancher" verbatim, even though the query is far longer than the
+    alias. Both directions are still exact substring containment, not
+    fuzzy/similarity matching, so "no real match" still returns None
+    rather than a guessed "closest" product. If the reverse check finds
+    more than one distinct product whose name/alias is contained in the
+    query, that's treated as ambiguous and returns None too -- picking
+    one would be guessing among candidates that are each equally valid
+    textual matches.
     """
 
     name = "identify_product"
@@ -96,6 +109,8 @@ class IdentifyProductTool(Tool):
                 if query_lower in record["name"].lower():
                     match = record
                     break
+        if match is None:
+            match = IdentifyProductTool._find_unique_reverse_match(query_lower, records, lambda r: [r["name"]])
 
         if match is None:
             return ToolResult(success=True, data={"product": None}, error=None)
@@ -146,4 +161,32 @@ class IdentifyProductTool(Tool):
         for record in records:
             if any(query_lower in alias.lower() for alias in record.get("aliases", [])):
                 return record
+
+        return IdentifyProductTool._find_unique_reverse_match(
+            query_lower, records, lambda r: [r["name"], *r.get("aliases", [])]
+        )
+
+    @staticmethod
+    def _find_unique_reverse_match(
+        query_lower: str, records: list[dict], candidate_texts: Callable[[dict], list[str]]
+    ) -> Optional[dict]:
+        """The reverse of "is the query contained in a candidate string": is a
+        candidate string (a product's name and/or aliases, as supplied by
+        `candidate_texts`) contained verbatim inside the query?
+
+        Returns a record only when exactly one distinct product_id
+        qualifies. If zero qualify, returns None (no match). If more than
+        one distinct product qualifies, also returns None rather than
+        arbitrarily picking the first one -- when multiple products' own
+        names/aliases are each genuinely contained in the query, there is
+        no textual basis here to prefer one over another, so this stays
+        unresolved rather than guessing.
+        """
+        matched: dict[str, dict] = {}
+        for record in records:
+            texts = [text for text in candidate_texts(record) if text]
+            if any(text.lower() in query_lower for text in texts):
+                matched[record["product_id"]] = record
+        if len(matched) == 1:
+            return next(iter(matched.values()))
         return None

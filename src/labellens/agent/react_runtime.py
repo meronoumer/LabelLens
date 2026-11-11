@@ -170,14 +170,14 @@ class ReActRuntime:
         evidence_ids: list[str] = []
 
         if decision.action == "identify_product":
-            observation = self._apply_identify_product_result(state, tool.name, result)
+            observation = self._apply_identify_product_result(state, tool.name, decision.arguments, result)
             if state.resolved_product is not None:
                 # Keep the saved Trajectory's product_identifier in sync
                 # with what the run actually resolved, instead of leaving
                 # it permanently blank.
                 logger.trajectory.product_identifier = state.resolved_product.product_id
         else:
-            observation, evidence_ids = self._apply_evidence_tool_result(state, tool.name, result)
+            observation, evidence_ids = self._apply_evidence_tool_result(state, tool.name, decision.arguments, result)
 
         if is_repeat_call:
             observation["repeated_call"] = True
@@ -210,13 +210,16 @@ class ReActRuntime:
         raise ValueError(f"no argument mapping defined for action '{action}'")
 
     @staticmethod
-    def _apply_identify_product_result(state: AgentState, tool_name: str, result: ToolResult) -> dict:
+    def _apply_identify_product_result(
+        state: AgentState, tool_name: str, arguments: dict, result: ToolResult
+    ) -> dict:
         product_data = result.data.get("product") if result.success else None
         if product_data is not None:
             state.resolved_product = Product.from_dict(product_data)
             state.product_identifier = state.resolved_product.product_id
         return {
             "tool_name": tool_name,
+            "arguments": arguments,
             "success": result.success,
             "result": product_data,
             "error": result.error,
@@ -224,7 +227,7 @@ class ReActRuntime:
 
     @staticmethod
     def _apply_evidence_tool_result(
-        state: AgentState, tool_name: str, result: ToolResult
+        state: AgentState, tool_name: str, arguments: dict, result: ToolResult
     ) -> tuple[dict, list[str]]:
         """Shared result-handling for every evidence tool (ingredient/certification/recall).
 
@@ -232,7 +235,11 @@ class ReActRuntime:
         so one method covers all of them. The observation includes the
         actual retrieved claim content (claim_type/value/status), not just
         a bare count — without this the Actor would have no way to reason
-        about what was actually found.
+        about what was actually found. It also includes the Actor-facing
+        `arguments` it was called with (e.g. {"product_id": ...}, or for
+        get_recall_evidence whatever optional scope keys were supplied) so
+        a later observation of the same tool is distinguishable from a
+        true repeat rather than looking identical.
         """
         evidence_dicts = result.data.get("evidence", []) if result.success else []
         new_evidence = [Evidence.from_dict(e) for e in evidence_dicts]
@@ -240,6 +247,7 @@ class ReActRuntime:
         evidence_ids = [e.evidence_id for e in new_evidence]
         observation = {
             "tool_name": tool_name,
+            "arguments": arguments,
             "success": result.success,
             "evidence_ids": evidence_ids,
             "evidence": [{"claim_type": e.claim_type, "value": e.value, "status": e.status} for e in new_evidence],

@@ -500,3 +500,167 @@ def test_agent_state_and_trajectory_share_one_canonical_run_id(tmp_path):
     assert saved["run_id"] == state.run_id
     # the state snapshots embedded in each step must also reflect the same id
     assert saved["steps"][0]["state_after"]["run_id"] == state.run_id
+
+
+# -- observation visibility: previous arguments must be visible, not just outcomes --
+#
+# Root cause from the Popsicle pilot investigation: the Actor could see that
+# identify_product had failed N times, but never what query string it had
+# already tried, since observations omitted the arguments used. This made
+# exact/near-duplicate retries far more likely. These tests confirm the fix:
+# every observation now carries the Actor-facing arguments it was called
+# with, so prior attempts are distinguishable from each other.
+
+
+def test_failed_identify_product_observation_exposes_the_attempted_query(tmp_path):
+    script = [
+        {
+            "decision_summary": "try to identify",
+            "action": "identify_product",
+            "arguments": {"query": "single-serve Popsicle Jolly Rancher product"},
+        },
+        {"decision_summary": "give up", "action": "abstain", "arguments": {"reason": "could not identify"}},
+    ]
+    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+
+    failed_observation = state.observations[0]
+    assert failed_observation["tool_name"] == "identify_product"
+    assert failed_observation["result"] is None
+    assert failed_observation["arguments"] == {"query": "single-serve Popsicle Jolly Rancher product"}
+
+
+def test_successive_identify_product_failures_remain_distinguishable_by_argument(tmp_path):
+    # Mirrors the pilot's actual sequence of three distinct query strings --
+    # each observation must retain its own query, not collapse into
+    # identical-looking entries.
+    queries = [
+        "single-serve Popsicle Jolly Rancher product",
+        "single-serve Popsicle Jolly Rancher ice pop",
+        "single-serve Popsicle Jolly Rancher ice pop product",
+    ]
+    script = [
+        {"decision_summary": f"attempt {i + 1}", "action": "identify_product", "arguments": {"query": q}}
+        for i, q in enumerate(queries)
+    ] + [{"decision_summary": "give up", "action": "abstain", "arguments": {"reason": "could not identify"}}]
+    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+
+    observed_queries = [obs["arguments"]["query"] for obs in state.observations]
+    assert observed_queries == queries  # all three distinct, in order, none lost
+
+
+def test_successful_identify_product_observation_also_retains_its_arguments(tmp_path):
+    script = [
+        {"decision_summary": "identify", "action": "identify_product", "arguments": {"query": "product_001"}},
+        {"decision_summary": "done", "action": "finish", "arguments": {"answer": "ok"}},
+    ]
+    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+
+    observation = state.observations[0]
+    assert observation["result"] is not None
+    assert observation["arguments"] == {"query": "product_001"}
+
+
+def test_evidence_tool_observations_also_retain_their_arguments(tmp_path):
+    script = [
+        {"decision_summary": "identify", "action": "identify_product", "arguments": {"query": "product_001"}},
+        {
+            "decision_summary": "need evidence",
+            "action": "get_ingredient_evidence",
+            "arguments": {"product_id": "product_001"},
+        },
+        {"decision_summary": "done", "action": "finish", "arguments": {"answer": "ok"}},
+    ]
+    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+
+    ingredient_observation = state.observations[1]
+    assert ingredient_observation["tool_name"] == "get_ingredient_evidence"
+    assert ingredient_observation["arguments"] == {"product_id": "product_001"}
+
+
+def test_recall_tool_observation_retains_optional_scoping_arguments(tmp_path):
+    from labellens.tools.certification import GetCertificationEvidenceTool
+    from labellens.tools.ingredients import GetIngredientEvidenceTool
+    from labellens.tools.product import IdentifyProductTool
+    from labellens.tools.recalls import GetRecallEvidenceTool
+
+    tools = {
+        "identify_product": IdentifyProductTool(backend="benchmark_v1"),
+        "get_ingredient_evidence": GetIngredientEvidenceTool(backend="benchmark_v1"),
+        "get_certification_evidence": GetCertificationEvidenceTool(backend="benchmark_v1"),
+        "get_recall_evidence": GetRecallEvidenceTool(backend="benchmark_v1"),
+    }
+    script = [
+        {
+            "decision_summary": "identify",
+            "action": "identify_product",
+            "arguments": {"query": "Zingerman's Peanut Butter Crush"},
+        },
+        {
+            "decision_summary": "scoped recall lookup",
+            "action": "get_recall_evidence",
+            "arguments": {
+                "product_id": "zingermans_pb_crush_2oz_lot174250",
+                "lot": "174250",
+                "status": "current",
+            },
+        },
+        {"decision_summary": "done", "action": "finish", "arguments": {"answer": "ok"}},
+    ]
+    state, trajectory, saved_path = make_runtime(script, tools=tools).run(QUERY, output_dir=tmp_path)
+
+    recall_observation = state.observations[1]
+    assert recall_observation["arguments"] == {
+        "product_id": "zingermans_pb_crush_2oz_lot174250",
+        "lot": "174250",
+        "status": "current",
+    }
+
+
+def test_actor_prompt_context_includes_previous_arguments_for_identify_product_retries():
+    # The Actor's *next* decide() call must actually receive the arguments
+    # of prior attempts via prompt_context["observations"] -- not just have
+    # them sit unused in AgentState.
+    script = [
+        {
+            "decision_summary": "attempt 1",
+            "action": "identify_product",
+            "arguments": {"query": "single-serve Popsicle Jolly Rancher product"},
+        },
+        {
+            "decision_summary": "attempt 2",
+            "action": "identify_product",
+            "arguments": {"query": "single-serve Popsicle Jolly Rancher ice pop"},
+        },
+        {"decision_summary": "give up", "action": "abstain", "arguments": {"reason": "could not identify"}},
+    ]
+
+    received_contexts: list[dict] = []
+    client = MockLLMClient(script)
+    original_generate = client.generate_decision
+
+    def recording_generate(prompt_context: dict):
+        # prompt_context["observations"] is state.observations itself (passed
+        # by reference, mutated in place as the run proceeds) -- snapshot it
+        # now, or every recorded entry would end up showing the final list.
+        received_contexts.append({**prompt_context, "observations": list(prompt_context["observations"])})
+        return original_generate(prompt_context)
+
+    client.generate_decision = recording_generate  # type: ignore[method-assign]
+
+    actor = ReActActor(client)
+    runtime = ReActRuntime(actor)
+    runtime.run(QUERY)
+
+    # The decision for attempt 2 must have been able to see attempt 1's query.
+    context_before_attempt_2 = received_contexts[1]
+    prior_observations = context_before_attempt_2["observations"]
+    assert len(prior_observations) == 1
+    assert prior_observations[0]["arguments"] == {"query": "single-serve Popsicle Jolly Rancher product"}
+
+    # And the final decision (abstain) must have been able to see both.
+    context_before_abstain = received_contexts[2]
+    prior_queries = [obs["arguments"]["query"] for obs in context_before_abstain["observations"]]
+    assert prior_queries == [
+        "single-serve Popsicle Jolly Rancher product",
+        "single-serve Popsicle Jolly Rancher ice pop",
+    ]

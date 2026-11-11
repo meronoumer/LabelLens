@@ -64,6 +64,89 @@ def test_identify_does_not_hallucinate_a_match_for_an_unrelated_query():
     assert result.data["product"] is None
 
 
+# -- regression: reverse containment (candidate contained in query) ---------
+#
+# Pilot bug: natural Actor queries like "single-serve Popsicle Jolly
+# Rancher product" failed because matching only checked query-in-candidate,
+# never candidate-in-query, even though the stored alias "Popsicle Jolly
+# Rancher" appears verbatim inside the query.
+
+
+def test_exact_alias_still_resolves_popsicle():
+    # sanity check: this already worked before the fix (tier 4, exact
+    # alias match) -- confirms the fix didn't disturb the existing tiers.
+    result = identify_tool().execute(product_query="Popsicle Jolly Rancher")
+    assert result.data["product"]["product_id"] == POPSICLE_ID
+
+
+def test_natural_query_with_alias_embedded_resolves_popsicle():
+    result = identify_tool().execute(product_query="single-serve Popsicle Jolly Rancher product")
+    assert result.data["product"]["product_id"] == POPSICLE_ID
+
+
+def test_another_natural_phrasing_with_alias_embedded_resolves_popsicle():
+    result = identify_tool().execute(product_query="single-serve Popsicle Jolly Rancher ice pop")
+    assert result.data["product"]["product_id"] == POPSICLE_ID
+
+
+def test_longer_natural_phrasing_with_alias_embedded_resolves_popsicle():
+    result = identify_tool().execute(product_query="single-serve Popsicle Jolly Rancher ice pop product")
+    assert result.data["product"]["product_id"] == POPSICLE_ID
+
+
+def test_unrelated_text_still_does_not_resolve_after_the_fix():
+    result = identify_tool().execute(
+        product_query="I went grocery shopping today and bought several items for the week"
+    )
+    assert result.data["product"] is None
+
+
+def test_reverse_containment_fixture_mode_also_resolves_a_natural_phrase():
+    # requirement #3: the same general fix applies to fixture-mode matching,
+    # which has no alias concept, only a reverse name check.
+    result = IdentifyProductTool(backend="fixture").execute(
+        product_query="is the example protein bar safe for someone with a nut allergy"
+    )
+    assert result.data["product"]["product_id"] == "product_001"  # "Example Protein Bar"
+
+
+def test_ambiguous_reverse_containment_does_not_arbitrarily_pick_a_product():
+    # Two synthetic records whose names are both verbatim substrings of
+    # the same query -- neither is a stronger match than the other via
+    # reverse containment, so this must return no match, not a guess.
+    records = [
+        {"product_id": "p1", "name": "Rancher Snack Bar", "aliases": []},
+        {"product_id": "p2", "name": "Jolly Pop", "aliases": []},
+    ]
+    match = IdentifyProductTool._match_benchmark_record(
+        "is the Rancher Snack Bar or the Jolly Pop recalled", records
+    )
+    assert match is None
+
+
+def test_ambiguous_reverse_containment_via_aliases_does_not_arbitrarily_pick_a_product():
+    records = [
+        {"product_id": "p1", "name": "Alpha Product", "aliases": ["Red Bar"]},
+        {"product_id": "p2", "name": "Beta Product", "aliases": ["Blue Bar"]},
+    ]
+    match = IdentifyProductTool._match_benchmark_record("does the Red Bar or Blue Bar contain milk", records)
+    assert match is None
+
+
+def test_reverse_containment_matching_the_same_product_twice_is_not_ambiguous():
+    # Matching both the name AND an alias of the SAME product is one
+    # distinct match, not two -- must still resolve, not be treated as
+    # ambiguous.
+    records = [
+        {"product_id": "p1", "name": "Jolly Rancher Frozen Confection Pop", "aliases": ["Popsicle Jolly Rancher"]},
+    ]
+    match = IdentifyProductTool._match_benchmark_record(
+        "the Jolly Rancher Frozen Confection Pop, also called Popsicle Jolly Rancher, was recalled", records
+    )
+    assert match is not None
+    assert match["product_id"] == "p1"
+
+
 # -- requirement #12: Cheerios identified + certification retrieved ----------
 
 
