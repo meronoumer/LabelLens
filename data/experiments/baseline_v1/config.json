@@ -1,0 +1,135 @@
+{
+  "record_type": "baseline_reproducibility_config",
+  "experiment_id": "baseline_v1",
+  "created_at_utc": "2026-11-11T21:54:35.459583+00:00",
+  "note": "Frozen snapshot of the LabelLens configuration for Experiment 1. No Actor behavior, prompts, tool descriptions, runtime rules, or benchmark data were modified to create this record.",
+  "git": {
+    "commit_sha": "6926b078de65b1ce517464f9632ff63dd31a2724",
+    "branch": "main",
+    "working_tree_clean": true,
+    "uncommitted_changes": []
+  },
+  "benchmark": {
+    "snapshot_version": "benchmark_v1",
+    "snapshot_created_at": "2026-11-02",
+    "runtime_mode": "snapshot",
+    "products_count": 8,
+    "ingredient_evidence_count": 4,
+    "certification_evidence_count": 4,
+    "recall_evidence_count": 4,
+    "benchmark_cases_count": 10,
+    "status_semantics": {
+      "SUPPORTED": "Captured evidence supports the claim.",
+      "NOT_SUPPORTED": "Captured evidence explicitly supports a negative determination.",
+      "UNKNOWN": "Available benchmark evidence is insufficient to establish the claim."
+    },
+    "manifest_path": "data/snapshots/benchmark_v1/manifest.json"
+  },
+  "data_backend": {
+    "code_default": "fixture",
+    "available_backends": [
+      "fixture",
+      "benchmark_v1"
+    ],
+    "note": "ReActRuntime/default_tools() default to backend='fixture' (synthetic unit-test data) unless backend='benchmark_v1' is explicitly passed. No experiment harness yet fixes which backend Experiment 1 runs will use -- record this explicitly per run."
+  },
+  "llm": {
+    "default_model": "gpt-6-luna",
+    "model_env_var": "LABELLENS_LLM_MODEL",
+    "model_env_var_set": false,
+    "model_env_var_value": null,
+    "effective_model_at_record_time": "gpt-6-luna",
+    "provider": "openai",
+    "api": "Responses API (not Assistants API)",
+    "structured_output": "strict json_schema (text.format)",
+    "openai_api_key_env_var": "OPENAI_API_KEY",
+    "openai_api_key_set": false,
+    "openai_sdk_version_installed": "3.49.0"
+  },
+  "actor": {
+    "allowed_actions": [
+      "abstain",
+      "finish",
+      "get_certification_evidence",
+      "get_ingredient_evidence",
+      "get_recall_evidence",
+      "identify_product"
+    ],
+    "max_steps": 6,
+    "system_instructions_sha256": "c099b8240a3699c3bbbe38246fea78b5de6f0860039f4cd38b294252528a53da",
+    "system_instructions_char_length": 1164,
+    "system_instructions_source": "src/labellens/agent/llm_client.py:SYSTEM_INSTRUCTIONS",
+    "system_instructions_verbatim": "You are the LabelLens Actor. Your job is to decide exactly one next action. Use external tools rather than guessing facts. Do not claim information that has not been observed. Evidence from one kind of tool must not be treated as proof for a different kind of claim \u2014 ingredient evidence does not prove or disprove formal certification, and neither proves or disproves a recall. A compound question may require more than one evidence tool before you have enough to finish. Normally resolve product identity with identify_product before requesting evidence, unless the product is already known. If required evidence is unavailable, abstain. Finish only when the available evidence is sufficient. Respond with exactly one JSON object: `decision_summary` is a short, high-level explanation of what information or action is needed next, suitable for research logging \u2014 it is not a chain-of-thought and must not contain private step-by-step reasoning. `action` is exactly one of: abstain, finish, get_certification_evidence, get_ingredient_evidence, get_recall_evidence, identify_product. `arguments` holds only the argument(s) that action needs; leave the others null.",
+    "tool_descriptions_sha256": "c7a941338510eed3d8e9d707eab3348eaec95c84bd394cfe1453a59556c56201",
+    "tool_descriptions_source": "src/labellens/agent/react_actor.py:TOOL_DESCRIPTIONS",
+    "tool_descriptions_verbatim": {
+      "identify_product": {
+        "purpose": "Resolve a product name, ID, or barcode into a Product. Usually the first action when the product is not yet known.",
+        "input": {
+          "query": "string"
+        },
+        "output": "Product or no match."
+      },
+      "get_ingredient_evidence": {
+        "purpose": "Retrieve structured ingredient and allergen evidence for a resolved product. Use this to answer ingredient/allergen questions (e.g. 'does this contain milk/peanuts?'). This evidence does not prove or disprove formal certification.",
+        "input": {
+          "product_id": "string"
+        },
+        "output": "List of Evidence objects (claim_type: ingredient, allergen, or ingredient_or_allergen)."
+      },
+      "get_certification_evidence": {
+        "purpose": "Retrieve formal certification evidence (e.g. kosher, halal, certified gluten-free) for a resolved product. Use this to answer certification questions (e.g. 'is this kosher?'). Ingredient evidence alone is not proof of certification \u2014 use this tool for certification questions specifically. Each item's status distinguishes a definite positive, a definite negative, and unknown/insufficient evidence; a negative or unknown status is absence of proof, not proof of absence \u2014 never treat either as a confirmed 'not certified'.",
+        "input": {
+          "product_id": "string"
+        },
+        "output": "List of Evidence objects (claim_type: certification)."
+      },
+      "get_recall_evidence": {
+        "purpose": "Retrieve recall/safety-alert evidence for a resolved product. Use this to answer recall questions (e.g. 'has this been recalled?'). Not implied by ingredient or certification evidence. Optional arguments (upc, lot, batch, package_type, status) let you narrow the lookup to a specific recall scope when the question mentions one \u2014 e.g. pass status='current' to ask whether a recall is currently active rather than whether one ever existed. Omit any you don't have.",
+        "input": {
+          "product_id": "string",
+          "upc": "string (optional)",
+          "lot": "string (optional)",
+          "batch": "string (optional)",
+          "package_type": "string (optional)",
+          "status": "string (optional, e.g. 'current')"
+        },
+        "output": "List of Evidence objects (claim_type: recall)."
+      },
+      "finish": {
+        "purpose": "Give a final evidence-grounded answer and stop. Only finish once the evidence actually collected is sufficient to answer the question asked \u2014 a compound question may require more than one evidence tool before this is appropriate.",
+        "input": {
+          "answer": "string"
+        },
+        "output": "Ends the run with status ANSWERED."
+      },
+      "abstain": {
+        "purpose": "Stop without answering because the required evidence is unavailable or was not found. Prefer this over guessing when the relevant evidence is missing or unknown and the question needs a definite answer.",
+        "input": {
+          "reason": "string"
+        },
+        "output": "Ends the run with status ABSTAINED."
+      }
+    }
+  },
+  "environment": {
+    "python_version": "3.11.9",
+    "platform": "darwin",
+    "requires_python": ">=3.11",
+    "installed_packages": {
+      "openai": "3.49.0",
+      "pytest": "9.2.0"
+    },
+    "pyproject_dependencies": [
+      "openai>=1.50.0"
+    ]
+  },
+  "test_result": {
+    "command": "pytest -q",
+    "total": 110,
+    "passed": 110,
+    "failed": 0,
+    "skipped": 0,
+    "result": "all tests passed"
+  }
+}
