@@ -1,0 +1,841 @@
+{
+  "run_id": "run_92434bcdbc6d",
+  "query": "Is Original Cheerios kosher?",
+  "product_identifier": "cheerios_original_12oz",
+  "steps": [
+    {
+      "step_id": "step_9ce249019d",
+      "timestamp": "2026-11-16T00:10:03.241792+00:00",
+      "action": "run_started",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": null,
+      "state_after": {
+        "run_id": "run_92434bcdbc6d",
+        "query": "Is Original Cheerios kosher?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 0,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_c819a3e898",
+      "timestamp": "2026-11-16T00:10:07.187093+00:00",
+      "action": "actor_decision: Resolve the product identity before retrieving kosher certification evidence.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "identify_product",
+        "arguments": {
+          "query": "Original Cheerios"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_92434bcdbc6d",
+        "query": "Is Original Cheerios kosher?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_92434bcdbc6d",
+        "query": "Is Original Cheerios kosher?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_0c14133c19",
+      "timestamp": "2026-11-16T00:10:07.188681+00:00",
+      "action": "tool_call: identify_product",
+      "tool_name": "identify_product",
+      "tool_input": {
+        "product_query": "Original Cheerios"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "product": {
+            "product_id": "cheerios_original_12oz",
+            "name": "Original Cheerios Heart Healthy Cereal",
+            "brand": "Cheerios",
+            "barcode": "00016000487727"
+          }
+        },
+        "error": null
+      },
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_92434bcdbc6d",
+        "query": "Is Original Cheerios kosher?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_92434bcdbc6d",
+        "query": "Is Original Cheerios kosher?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_85c0ec6bc3",
+      "timestamp": "2026-11-16T00:10:09.314756+00:00",
+      "action": "actor_decision: The product is identified; retrieve formal kosher certification evidence before answering.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "get_certification_evidence",
+        "arguments": {
+          "product_id": "cheerios_original_12oz"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_92434bcdbc6d",
+        "query": "Is Original Cheerios kosher?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_92434bcdbc6d",
+        "query": "Is Original Cheerios kosher?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_bc5b873dea",
+      "timestamp": "2026-11-16T00:10:09.317495+00:00",
+      "action": "tool_call: get_certification_evidence",
+      "tool_name": "get_certification_evidence",
+      "tool_input": {
+        "product_id": "cheerios_original_12oz"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "evidence": [
+            {
+              "evidence_id": "ev_5540796648",
+              "claim_type": "certification",
+              "value": "kosher certification is supported (pareve).",
+              "status": "SUPPORTED",
+              "product_id": "cheerios_original_12oz",
+              "source_name": "OU Kosher",
+              "source_type": "certifier",
+              "source_reference": "https://oukosher.org/blessings-on-cereals/",
+              "tool_name": "get_certification_evidence",
+              "retrieved_at": "2026-11-16T00:10:09.316082+00:00",
+              "raw_data": {
+                "evidence_id": "cert_cheerios_001",
+                "product_id": "cheerios_original_12oz",
+                "claim_type": "certification",
+                "certification_type": "kosher",
+                "status": "SUPPORTED",
+                "value": "pareve",
+                "source": {
+                  "organization": "OU Kosher",
+                  "source_type": "certifier",
+                  "url": "https://oukosher.org/blessings-on-cereals/",
+                  "retrieved_at": "2026-11-02"
+                }
+              }
+            }
+          ]
+        },
+        "error": null
+      },
+      "evidence_ids_created": [
+        "ev_5540796648"
+      ],
+      "state_before": {
+        "run_id": "run_92434bcdbc6d",
+        "query": "Is Original Cheerios kosher?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_92434bcdbc6d",
+        "query": "Is Original Cheerios kosher?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_5540796648",
+            "claim_type": "certification",
+            "value": "kosher certification is supported (pareve).",
+            "status": "SUPPORTED",
+            "product_id": "cheerios_original_12oz",
+            "source_name": "OU Kosher",
+            "source_type": "certifier",
+            "source_reference": "https://oukosher.org/blessings-on-cereals/",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-11-16T00:10:09.316082+00:00",
+            "raw_data": {
+              "evidence_id": "cert_cheerios_001",
+              "product_id": "cheerios_original_12oz",
+              "claim_type": "certification",
+              "certification_type": "kosher",
+              "status": "SUPPORTED",
+              "value": "pareve",
+              "source": {
+                "organization": "OU Kosher",
+                "source_type": "certifier",
+                "url": "https://oukosher.org/blessings-on-cereals/",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "cheerios_original_12oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_5540796648"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "kosher certification is supported (pareve).",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_98ea497a28",
+      "timestamp": "2026-11-16T00:10:11.588207+00:00",
+      "action": "actor_decision: Certification evidence supports that the identified Original Cheerios product is kosher (pareve); provide the evidence-grounded answer.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "finish",
+        "arguments": {
+          "answer": "Yes. The certification evidence supports that Original Cheerios is kosher (pareve)."
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_92434bcdbc6d",
+        "query": "Is Original Cheerios kosher?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_5540796648",
+            "claim_type": "certification",
+            "value": "kosher certification is supported (pareve).",
+            "status": "SUPPORTED",
+            "product_id": "cheerios_original_12oz",
+            "source_name": "OU Kosher",
+            "source_type": "certifier",
+            "source_reference": "https://oukosher.org/blessings-on-cereals/",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-11-16T00:10:09.316082+00:00",
+            "raw_data": {
+              "evidence_id": "cert_cheerios_001",
+              "product_id": "cheerios_original_12oz",
+              "claim_type": "certification",
+              "certification_type": "kosher",
+              "status": "SUPPORTED",
+              "value": "pareve",
+              "source": {
+                "organization": "OU Kosher",
+                "source_type": "certifier",
+                "url": "https://oukosher.org/blessings-on-cereals/",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "cheerios_original_12oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_5540796648"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "kosher certification is supported (pareve).",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_92434bcdbc6d",
+        "query": "Is Original Cheerios kosher?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_5540796648",
+            "claim_type": "certification",
+            "value": "kosher certification is supported (pareve).",
+            "status": "SUPPORTED",
+            "product_id": "cheerios_original_12oz",
+            "source_name": "OU Kosher",
+            "source_type": "certifier",
+            "source_reference": "https://oukosher.org/blessings-on-cereals/",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-11-16T00:10:09.316082+00:00",
+            "raw_data": {
+              "evidence_id": "cert_cheerios_001",
+              "product_id": "cheerios_original_12oz",
+              "claim_type": "certification",
+              "certification_type": "kosher",
+              "status": "SUPPORTED",
+              "value": "pareve",
+              "source": {
+                "organization": "OU Kosher",
+                "source_type": "certifier",
+                "url": "https://oukosher.org/blessings-on-cereals/",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "cheerios_original_12oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_5540796648"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "kosher certification is supported (pareve).",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_a1256a6ccf",
+      "timestamp": "2026-11-16T00:10:11.588683+00:00",
+      "action": "finish",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_92434bcdbc6d",
+        "query": "Is Original Cheerios kosher?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_5540796648",
+            "claim_type": "certification",
+            "value": "kosher certification is supported (pareve).",
+            "status": "SUPPORTED",
+            "product_id": "cheerios_original_12oz",
+            "source_name": "OU Kosher",
+            "source_type": "certifier",
+            "source_reference": "https://oukosher.org/blessings-on-cereals/",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-11-16T00:10:09.316082+00:00",
+            "raw_data": {
+              "evidence_id": "cert_cheerios_001",
+              "product_id": "cheerios_original_12oz",
+              "claim_type": "certification",
+              "certification_type": "kosher",
+              "status": "SUPPORTED",
+              "value": "pareve",
+              "source": {
+                "organization": "OU Kosher",
+                "source_type": "certifier",
+                "url": "https://oukosher.org/blessings-on-cereals/",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "cheerios_original_12oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_5540796648"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "kosher certification is supported (pareve).",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_92434bcdbc6d",
+        "query": "Is Original Cheerios kosher?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_5540796648",
+            "claim_type": "certification",
+            "value": "kosher certification is supported (pareve).",
+            "status": "SUPPORTED",
+            "product_id": "cheerios_original_12oz",
+            "source_name": "OU Kosher",
+            "source_type": "certifier",
+            "source_reference": "https://oukosher.org/blessings-on-cereals/",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-11-16T00:10:09.316082+00:00",
+            "raw_data": {
+              "evidence_id": "cert_cheerios_001",
+              "product_id": "cheerios_original_12oz",
+              "claim_type": "certification",
+              "certification_type": "kosher",
+              "status": "SUPPORTED",
+              "value": "pareve",
+              "source": {
+                "organization": "OU Kosher",
+                "source_type": "certifier",
+                "url": "https://oukosher.org/blessings-on-cereals/",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "answered",
+        "final_answer": "Yes. The certification evidence supports that Original Cheerios is kosher (pareve).",
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "cheerios_original_12oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_5540796648"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "kosher certification is supported (pareve).",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": "finish"
+      },
+      "error": null
+    }
+  ],
+  "tools_used": [
+    "identify_product",
+    "get_certification_evidence"
+  ],
+  "evidence_ids": [
+    "ev_5540796648"
+  ],
+  "final_status": "answered",
+  "final_answer": "Yes. The certification evidence supports that Original Cheerios is kosher (pareve).",
+  "evaluation": null
+}

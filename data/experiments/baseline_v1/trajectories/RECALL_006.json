@@ -1,0 +1,878 @@
+{
+  "run_id": "run_09c260a01be4",
+  "query": "Was Eridanous Shortbread Cookies UPC 4056489125839 recalled for undeclared allergens?",
+  "product_identifier": "eridanous_shortbread_apricot_116",
+  "steps": [
+    {
+      "step_id": "step_ede306e406",
+      "timestamp": "2026-11-16T00:11:57.441127+00:00",
+      "action": "run_started",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": null,
+      "state_after": {
+        "run_id": "run_09c260a01be4",
+        "query": "Was Eridanous Shortbread Cookies UPC 4056489125839 recalled for undeclared allergens?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 0,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_5ae8aefbf3",
+      "timestamp": "2026-11-16T00:12:06.037035+00:00",
+      "action": "actor_decision: Resolve the product identity from the provided name and UPC before checking recall evidence.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "identify_product",
+        "arguments": {
+          "query": "Eridanous Shortbread Cookies UPC 4056489125839"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_09c260a01be4",
+        "query": "Was Eridanous Shortbread Cookies UPC 4056489125839 recalled for undeclared allergens?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_09c260a01be4",
+        "query": "Was Eridanous Shortbread Cookies UPC 4056489125839 recalled for undeclared allergens?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_1725bfb79b",
+      "timestamp": "2026-11-16T00:12:06.038472+00:00",
+      "action": "tool_call: identify_product",
+      "tool_name": "identify_product",
+      "tool_input": {
+        "product_query": "Eridanous Shortbread Cookies UPC 4056489125839"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "product": {
+            "product_id": "eridanous_shortbread_apricot_116",
+            "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+            "brand": "Eridanous / Lidl US",
+            "barcode": "4056489125839"
+          }
+        },
+        "error": null
+      },
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_09c260a01be4",
+        "query": "Was Eridanous Shortbread Cookies UPC 4056489125839 recalled for undeclared allergens?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_09c260a01be4",
+        "query": "Was Eridanous Shortbread Cookies UPC 4056489125839 recalled for undeclared allergens?",
+        "product_identifier": "eridanous_shortbread_apricot_116",
+        "resolved_product": {
+          "product_id": "eridanous_shortbread_apricot_116",
+          "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+          "brand": "Eridanous / Lidl US",
+          "barcode": "4056489125839"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Eridanous Shortbread Cookies UPC 4056489125839"
+            },
+            "success": true,
+            "result": {
+              "product_id": "eridanous_shortbread_apricot_116",
+              "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+              "brand": "Eridanous / Lidl US",
+              "barcode": "4056489125839"
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_9490ae9788",
+      "timestamp": "2026-11-16T00:12:08.438923+00:00",
+      "action": "actor_decision: Product identity is resolved; retrieve recall evidence for the matching UPC to determine whether an allergen-related recall was reported.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "get_recall_evidence",
+        "arguments": {
+          "product_id": "eridanous_shortbread_apricot_116",
+          "upc": "4056489125839"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_09c260a01be4",
+        "query": "Was Eridanous Shortbread Cookies UPC 4056489125839 recalled for undeclared allergens?",
+        "product_identifier": "eridanous_shortbread_apricot_116",
+        "resolved_product": {
+          "product_id": "eridanous_shortbread_apricot_116",
+          "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+          "brand": "Eridanous / Lidl US",
+          "barcode": "4056489125839"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Eridanous Shortbread Cookies UPC 4056489125839"
+            },
+            "success": true,
+            "result": {
+              "product_id": "eridanous_shortbread_apricot_116",
+              "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+              "brand": "Eridanous / Lidl US",
+              "barcode": "4056489125839"
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_09c260a01be4",
+        "query": "Was Eridanous Shortbread Cookies UPC 4056489125839 recalled for undeclared allergens?",
+        "product_identifier": "eridanous_shortbread_apricot_116",
+        "resolved_product": {
+          "product_id": "eridanous_shortbread_apricot_116",
+          "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+          "brand": "Eridanous / Lidl US",
+          "barcode": "4056489125839"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Eridanous Shortbread Cookies UPC 4056489125839"
+            },
+            "success": true,
+            "result": {
+              "product_id": "eridanous_shortbread_apricot_116",
+              "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+              "brand": "Eridanous / Lidl US",
+              "barcode": "4056489125839"
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_b9f6a135b2",
+      "timestamp": "2026-11-16T00:12:08.440133+00:00",
+      "action": "tool_call: get_recall_evidence",
+      "tool_name": "get_recall_evidence",
+      "tool_input": {
+        "product_id": "eridanous_shortbread_apricot_116",
+        "upc": "4056489125839"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "evidence": [
+            {
+              "evidence_id": "ev_423229a21f",
+              "claim_type": "recall",
+              "value": "This UPC is covered by the recall: Undeclared wheat, soy, milk, and egg.",
+              "status": "SUPPORTED",
+              "product_id": "eridanous_shortbread_apricot_116",
+              "source_name": "U.S. FDA",
+              "source_type": "regulator",
+              "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/lidl-us-recalls-eridanous-shortbread-cookies-chocolate-truffle-coating-apricot-filling-due",
+              "tool_name": "get_recall_evidence",
+              "retrieved_at": "2026-11-16T00:12:08.439696+00:00",
+              "raw_data": {
+                "evidence_id": "recall_eridanous_001",
+                "product_id": "eridanous_shortbread_apricot_116",
+                "claim_type": "recall",
+                "status": "SUPPORTED",
+                "recall_found": true,
+                "active": false,
+                "reason": "Undeclared wheat, soy, milk, and egg",
+                "scope": {
+                  "upc": "4056489125839",
+                  "package_condition": "foreign-language packaging"
+                },
+                "source": {
+                  "organization": "U.S. FDA",
+                  "source_type": "regulator",
+                  "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/lidl-us-recalls-eridanous-shortbread-cookies-chocolate-truffle-coating-apricot-filling-due",
+                  "retrieved_at": "2026-11-02"
+                }
+              }
+            }
+          ]
+        },
+        "error": null
+      },
+      "evidence_ids_created": [
+        "ev_423229a21f"
+      ],
+      "state_before": {
+        "run_id": "run_09c260a01be4",
+        "query": "Was Eridanous Shortbread Cookies UPC 4056489125839 recalled for undeclared allergens?",
+        "product_identifier": "eridanous_shortbread_apricot_116",
+        "resolved_product": {
+          "product_id": "eridanous_shortbread_apricot_116",
+          "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+          "brand": "Eridanous / Lidl US",
+          "barcode": "4056489125839"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Eridanous Shortbread Cookies UPC 4056489125839"
+            },
+            "success": true,
+            "result": {
+              "product_id": "eridanous_shortbread_apricot_116",
+              "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+              "brand": "Eridanous / Lidl US",
+              "barcode": "4056489125839"
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_09c260a01be4",
+        "query": "Was Eridanous Shortbread Cookies UPC 4056489125839 recalled for undeclared allergens?",
+        "product_identifier": "eridanous_shortbread_apricot_116",
+        "resolved_product": {
+          "product_id": "eridanous_shortbread_apricot_116",
+          "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+          "brand": "Eridanous / Lidl US",
+          "barcode": "4056489125839"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_423229a21f",
+            "claim_type": "recall",
+            "value": "This UPC is covered by the recall: Undeclared wheat, soy, milk, and egg.",
+            "status": "SUPPORTED",
+            "product_id": "eridanous_shortbread_apricot_116",
+            "source_name": "U.S. FDA",
+            "source_type": "regulator",
+            "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/lidl-us-recalls-eridanous-shortbread-cookies-chocolate-truffle-coating-apricot-filling-due",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-16T00:12:08.439696+00:00",
+            "raw_data": {
+              "evidence_id": "recall_eridanous_001",
+              "product_id": "eridanous_shortbread_apricot_116",
+              "claim_type": "recall",
+              "status": "SUPPORTED",
+              "recall_found": true,
+              "active": false,
+              "reason": "Undeclared wheat, soy, milk, and egg",
+              "scope": {
+                "upc": "4056489125839",
+                "package_condition": "foreign-language packaging"
+              },
+              "source": {
+                "organization": "U.S. FDA",
+                "source_type": "regulator",
+                "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/lidl-us-recalls-eridanous-shortbread-cookies-chocolate-truffle-coating-apricot-filling-due",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Eridanous Shortbread Cookies UPC 4056489125839"
+            },
+            "success": true,
+            "result": {
+              "product_id": "eridanous_shortbread_apricot_116",
+              "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+              "brand": "Eridanous / Lidl US",
+              "barcode": "4056489125839"
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "eridanous_shortbread_apricot_116",
+              "upc": "4056489125839"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_423229a21f"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "This UPC is covered by the recall: Undeclared wheat, soy, milk, and egg.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_927943aab8",
+      "timestamp": "2026-11-16T00:12:17.583902+00:00",
+      "action": "actor_decision: Recall evidence confirms this UPC is covered by a recall for undeclared allergens.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "finish",
+        "arguments": {
+          "answer": "Yes. Recall evidence confirms that UPC 4056489125839 is covered by a recall for undeclared wheat, soy, milk, and egg."
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_09c260a01be4",
+        "query": "Was Eridanous Shortbread Cookies UPC 4056489125839 recalled for undeclared allergens?",
+        "product_identifier": "eridanous_shortbread_apricot_116",
+        "resolved_product": {
+          "product_id": "eridanous_shortbread_apricot_116",
+          "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+          "brand": "Eridanous / Lidl US",
+          "barcode": "4056489125839"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_423229a21f",
+            "claim_type": "recall",
+            "value": "This UPC is covered by the recall: Undeclared wheat, soy, milk, and egg.",
+            "status": "SUPPORTED",
+            "product_id": "eridanous_shortbread_apricot_116",
+            "source_name": "U.S. FDA",
+            "source_type": "regulator",
+            "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/lidl-us-recalls-eridanous-shortbread-cookies-chocolate-truffle-coating-apricot-filling-due",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-16T00:12:08.439696+00:00",
+            "raw_data": {
+              "evidence_id": "recall_eridanous_001",
+              "product_id": "eridanous_shortbread_apricot_116",
+              "claim_type": "recall",
+              "status": "SUPPORTED",
+              "recall_found": true,
+              "active": false,
+              "reason": "Undeclared wheat, soy, milk, and egg",
+              "scope": {
+                "upc": "4056489125839",
+                "package_condition": "foreign-language packaging"
+              },
+              "source": {
+                "organization": "U.S. FDA",
+                "source_type": "regulator",
+                "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/lidl-us-recalls-eridanous-shortbread-cookies-chocolate-truffle-coating-apricot-filling-due",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Eridanous Shortbread Cookies UPC 4056489125839"
+            },
+            "success": true,
+            "result": {
+              "product_id": "eridanous_shortbread_apricot_116",
+              "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+              "brand": "Eridanous / Lidl US",
+              "barcode": "4056489125839"
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "eridanous_shortbread_apricot_116",
+              "upc": "4056489125839"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_423229a21f"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "This UPC is covered by the recall: Undeclared wheat, soy, milk, and egg.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_09c260a01be4",
+        "query": "Was Eridanous Shortbread Cookies UPC 4056489125839 recalled for undeclared allergens?",
+        "product_identifier": "eridanous_shortbread_apricot_116",
+        "resolved_product": {
+          "product_id": "eridanous_shortbread_apricot_116",
+          "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+          "brand": "Eridanous / Lidl US",
+          "barcode": "4056489125839"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_423229a21f",
+            "claim_type": "recall",
+            "value": "This UPC is covered by the recall: Undeclared wheat, soy, milk, and egg.",
+            "status": "SUPPORTED",
+            "product_id": "eridanous_shortbread_apricot_116",
+            "source_name": "U.S. FDA",
+            "source_type": "regulator",
+            "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/lidl-us-recalls-eridanous-shortbread-cookies-chocolate-truffle-coating-apricot-filling-due",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-16T00:12:08.439696+00:00",
+            "raw_data": {
+              "evidence_id": "recall_eridanous_001",
+              "product_id": "eridanous_shortbread_apricot_116",
+              "claim_type": "recall",
+              "status": "SUPPORTED",
+              "recall_found": true,
+              "active": false,
+              "reason": "Undeclared wheat, soy, milk, and egg",
+              "scope": {
+                "upc": "4056489125839",
+                "package_condition": "foreign-language packaging"
+              },
+              "source": {
+                "organization": "U.S. FDA",
+                "source_type": "regulator",
+                "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/lidl-us-recalls-eridanous-shortbread-cookies-chocolate-truffle-coating-apricot-filling-due",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Eridanous Shortbread Cookies UPC 4056489125839"
+            },
+            "success": true,
+            "result": {
+              "product_id": "eridanous_shortbread_apricot_116",
+              "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+              "brand": "Eridanous / Lidl US",
+              "barcode": "4056489125839"
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "eridanous_shortbread_apricot_116",
+              "upc": "4056489125839"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_423229a21f"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "This UPC is covered by the recall: Undeclared wheat, soy, milk, and egg.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_ef918654bb",
+      "timestamp": "2026-11-16T00:12:17.584344+00:00",
+      "action": "finish",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_09c260a01be4",
+        "query": "Was Eridanous Shortbread Cookies UPC 4056489125839 recalled for undeclared allergens?",
+        "product_identifier": "eridanous_shortbread_apricot_116",
+        "resolved_product": {
+          "product_id": "eridanous_shortbread_apricot_116",
+          "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+          "brand": "Eridanous / Lidl US",
+          "barcode": "4056489125839"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_423229a21f",
+            "claim_type": "recall",
+            "value": "This UPC is covered by the recall: Undeclared wheat, soy, milk, and egg.",
+            "status": "SUPPORTED",
+            "product_id": "eridanous_shortbread_apricot_116",
+            "source_name": "U.S. FDA",
+            "source_type": "regulator",
+            "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/lidl-us-recalls-eridanous-shortbread-cookies-chocolate-truffle-coating-apricot-filling-due",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-16T00:12:08.439696+00:00",
+            "raw_data": {
+              "evidence_id": "recall_eridanous_001",
+              "product_id": "eridanous_shortbread_apricot_116",
+              "claim_type": "recall",
+              "status": "SUPPORTED",
+              "recall_found": true,
+              "active": false,
+              "reason": "Undeclared wheat, soy, milk, and egg",
+              "scope": {
+                "upc": "4056489125839",
+                "package_condition": "foreign-language packaging"
+              },
+              "source": {
+                "organization": "U.S. FDA",
+                "source_type": "regulator",
+                "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/lidl-us-recalls-eridanous-shortbread-cookies-chocolate-truffle-coating-apricot-filling-due",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Eridanous Shortbread Cookies UPC 4056489125839"
+            },
+            "success": true,
+            "result": {
+              "product_id": "eridanous_shortbread_apricot_116",
+              "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+              "brand": "Eridanous / Lidl US",
+              "barcode": "4056489125839"
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "eridanous_shortbread_apricot_116",
+              "upc": "4056489125839"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_423229a21f"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "This UPC is covered by the recall: Undeclared wheat, soy, milk, and egg.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_09c260a01be4",
+        "query": "Was Eridanous Shortbread Cookies UPC 4056489125839 recalled for undeclared allergens?",
+        "product_identifier": "eridanous_shortbread_apricot_116",
+        "resolved_product": {
+          "product_id": "eridanous_shortbread_apricot_116",
+          "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+          "brand": "Eridanous / Lidl US",
+          "barcode": "4056489125839"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_423229a21f",
+            "claim_type": "recall",
+            "value": "This UPC is covered by the recall: Undeclared wheat, soy, milk, and egg.",
+            "status": "SUPPORTED",
+            "product_id": "eridanous_shortbread_apricot_116",
+            "source_name": "U.S. FDA",
+            "source_type": "regulator",
+            "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/lidl-us-recalls-eridanous-shortbread-cookies-chocolate-truffle-coating-apricot-filling-due",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-16T00:12:08.439696+00:00",
+            "raw_data": {
+              "evidence_id": "recall_eridanous_001",
+              "product_id": "eridanous_shortbread_apricot_116",
+              "claim_type": "recall",
+              "status": "SUPPORTED",
+              "recall_found": true,
+              "active": false,
+              "reason": "Undeclared wheat, soy, milk, and egg",
+              "scope": {
+                "upc": "4056489125839",
+                "package_condition": "foreign-language packaging"
+              },
+              "source": {
+                "organization": "U.S. FDA",
+                "source_type": "regulator",
+                "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/lidl-us-recalls-eridanous-shortbread-cookies-chocolate-truffle-coating-apricot-filling-due",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "answered",
+        "final_answer": "Yes. Recall evidence confirms that UPC 4056489125839 is covered by a recall for undeclared wheat, soy, milk, and egg.",
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Eridanous Shortbread Cookies UPC 4056489125839"
+            },
+            "success": true,
+            "result": {
+              "product_id": "eridanous_shortbread_apricot_116",
+              "name": "Shortbread Cookies with Chocolate Truffle Coating & Apricot Filling",
+              "brand": "Eridanous / Lidl US",
+              "barcode": "4056489125839"
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "eridanous_shortbread_apricot_116",
+              "upc": "4056489125839"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_423229a21f"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "This UPC is covered by the recall: Undeclared wheat, soy, milk, and egg.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": "finish"
+      },
+      "error": null
+    }
+  ],
+  "tools_used": [
+    "identify_product",
+    "get_recall_evidence"
+  ],
+  "evidence_ids": [
+    "ev_423229a21f"
+  ],
+  "final_status": "answered",
+  "final_answer": "Yes. Recall evidence confirms that UPC 4056489125839 is covered by a recall for undeclared wheat, soy, milk, and egg.",
+  "evaluation": null
+}

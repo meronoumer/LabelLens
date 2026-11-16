@@ -1,0 +1,879 @@
+{
+  "run_id": "run_c8ab3e402edb",
+  "query": "Is the Zingerman's Peanut Butter Crush Lot 174250 recall currently active?",
+  "product_identifier": "zingermans_pb_crush_2oz_lot174250",
+  "steps": [
+    {
+      "step_id": "step_d520011d13",
+      "timestamp": "2026-11-16T00:11:42.765249+00:00",
+      "action": "run_started",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": null,
+      "state_after": {
+        "run_id": "run_c8ab3e402edb",
+        "query": "Is the Zingerman's Peanut Butter Crush Lot 174250 recall currently active?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 0,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_d6ab0b7757",
+      "timestamp": "2026-11-16T00:11:45.273188+00:00",
+      "action": "actor_decision: Resolve the product identity before checking recall status for the specified lot.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "identify_product",
+        "arguments": {
+          "query": "Zingerman's Peanut Butter Crush"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_c8ab3e402edb",
+        "query": "Is the Zingerman's Peanut Butter Crush Lot 174250 recall currently active?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_c8ab3e402edb",
+        "query": "Is the Zingerman's Peanut Butter Crush Lot 174250 recall currently active?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_c74be699c2",
+      "timestamp": "2026-11-16T00:11:45.274676+00:00",
+      "action": "tool_call: identify_product",
+      "tool_name": "identify_product",
+      "tool_input": {
+        "product_query": "Zingerman's Peanut Butter Crush"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "product": {
+            "product_id": "zingermans_pb_crush_2oz_lot174250",
+            "name": "Peanut Butter Crush Full Size Bar",
+            "brand": "Zingerman's Candy Manufactory",
+            "barcode": null
+          }
+        },
+        "error": null
+      },
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_c8ab3e402edb",
+        "query": "Is the Zingerman's Peanut Butter Crush Lot 174250 recall currently active?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_c8ab3e402edb",
+        "query": "Is the Zingerman's Peanut Butter Crush Lot 174250 recall currently active?",
+        "product_identifier": "zingermans_pb_crush_2oz_lot174250",
+        "resolved_product": {
+          "product_id": "zingermans_pb_crush_2oz_lot174250",
+          "name": "Peanut Butter Crush Full Size Bar",
+          "brand": "Zingerman's Candy Manufactory",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Zingerman's Peanut Butter Crush"
+            },
+            "success": true,
+            "result": {
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "name": "Peanut Butter Crush Full Size Bar",
+              "brand": "Zingerman's Candy Manufactory",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_5d1b8ad666",
+      "timestamp": "2026-11-16T00:11:54.953195+00:00",
+      "action": "actor_decision: The product is resolved; retrieve current recall evidence narrowed to lot 174250.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "get_recall_evidence",
+        "arguments": {
+          "product_id": "zingermans_pb_crush_2oz_lot174250",
+          "lot": "174250",
+          "status": "current"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_c8ab3e402edb",
+        "query": "Is the Zingerman's Peanut Butter Crush Lot 174250 recall currently active?",
+        "product_identifier": "zingermans_pb_crush_2oz_lot174250",
+        "resolved_product": {
+          "product_id": "zingermans_pb_crush_2oz_lot174250",
+          "name": "Peanut Butter Crush Full Size Bar",
+          "brand": "Zingerman's Candy Manufactory",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Zingerman's Peanut Butter Crush"
+            },
+            "success": true,
+            "result": {
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "name": "Peanut Butter Crush Full Size Bar",
+              "brand": "Zingerman's Candy Manufactory",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_c8ab3e402edb",
+        "query": "Is the Zingerman's Peanut Butter Crush Lot 174250 recall currently active?",
+        "product_identifier": "zingermans_pb_crush_2oz_lot174250",
+        "resolved_product": {
+          "product_id": "zingermans_pb_crush_2oz_lot174250",
+          "name": "Peanut Butter Crush Full Size Bar",
+          "brand": "Zingerman's Candy Manufactory",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Zingerman's Peanut Butter Crush"
+            },
+            "success": true,
+            "result": {
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "name": "Peanut Butter Crush Full Size Bar",
+              "brand": "Zingerman's Candy Manufactory",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_31d27e0c36",
+      "timestamp": "2026-11-16T00:11:54.954634+00:00",
+      "action": "tool_call: get_recall_evidence",
+      "tool_name": "get_recall_evidence",
+      "tool_input": {
+        "product_id": "zingermans_pb_crush_2oz_lot174250",
+        "lot": "174250",
+        "status": "current"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "evidence": [
+            {
+              "evidence_id": "ev_42f8fddc3a",
+              "claim_type": "recall",
+              "value": "A recall for Undeclared cashew exists on record but is not currently active (historical).",
+              "status": "NOT_SUPPORTED",
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "source_name": "U.S. FDA",
+              "source_type": "regulator",
+              "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/zingermans-candy-manufactory-issues-allergy-alert-undeclared-peanut-cashew-candy-bars",
+              "tool_name": "get_recall_evidence",
+              "retrieved_at": "2026-11-16T00:11:54.953848+00:00",
+              "raw_data": {
+                "evidence_id": "recall_zingermans_001",
+                "product_id": "zingermans_pb_crush_2oz_lot174250",
+                "claim_type": "recall",
+                "status": "SUPPORTED",
+                "recall_found": true,
+                "active": false,
+                "reason": "Undeclared cashew",
+                "scope": {
+                  "lot": "174250"
+                },
+                "source": {
+                  "organization": "U.S. FDA",
+                  "source_type": "regulator",
+                  "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/zingermans-candy-manufactory-issues-allergy-alert-undeclared-peanut-cashew-candy-bars",
+                  "retrieved_at": "2026-11-02"
+                }
+              }
+            }
+          ]
+        },
+        "error": null
+      },
+      "evidence_ids_created": [
+        "ev_42f8fddc3a"
+      ],
+      "state_before": {
+        "run_id": "run_c8ab3e402edb",
+        "query": "Is the Zingerman's Peanut Butter Crush Lot 174250 recall currently active?",
+        "product_identifier": "zingermans_pb_crush_2oz_lot174250",
+        "resolved_product": {
+          "product_id": "zingermans_pb_crush_2oz_lot174250",
+          "name": "Peanut Butter Crush Full Size Bar",
+          "brand": "Zingerman's Candy Manufactory",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Zingerman's Peanut Butter Crush"
+            },
+            "success": true,
+            "result": {
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "name": "Peanut Butter Crush Full Size Bar",
+              "brand": "Zingerman's Candy Manufactory",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_c8ab3e402edb",
+        "query": "Is the Zingerman's Peanut Butter Crush Lot 174250 recall currently active?",
+        "product_identifier": "zingermans_pb_crush_2oz_lot174250",
+        "resolved_product": {
+          "product_id": "zingermans_pb_crush_2oz_lot174250",
+          "name": "Peanut Butter Crush Full Size Bar",
+          "brand": "Zingerman's Candy Manufactory",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_42f8fddc3a",
+            "claim_type": "recall",
+            "value": "A recall for Undeclared cashew exists on record but is not currently active (historical).",
+            "status": "NOT_SUPPORTED",
+            "product_id": "zingermans_pb_crush_2oz_lot174250",
+            "source_name": "U.S. FDA",
+            "source_type": "regulator",
+            "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/zingermans-candy-manufactory-issues-allergy-alert-undeclared-peanut-cashew-candy-bars",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-16T00:11:54.953848+00:00",
+            "raw_data": {
+              "evidence_id": "recall_zingermans_001",
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "claim_type": "recall",
+              "status": "SUPPORTED",
+              "recall_found": true,
+              "active": false,
+              "reason": "Undeclared cashew",
+              "scope": {
+                "lot": "174250"
+              },
+              "source": {
+                "organization": "U.S. FDA",
+                "source_type": "regulator",
+                "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/zingermans-candy-manufactory-issues-allergy-alert-undeclared-peanut-cashew-candy-bars",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Zingerman's Peanut Butter Crush"
+            },
+            "success": true,
+            "result": {
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "name": "Peanut Butter Crush Full Size Bar",
+              "brand": "Zingerman's Candy Manufactory",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "lot": "174250",
+              "status": "current"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_42f8fddc3a"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "A recall for Undeclared cashew exists on record but is not currently active (historical).",
+                "status": "NOT_SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_53f7eeb804",
+      "timestamp": "2026-11-16T00:11:57.431806+00:00",
+      "action": "actor_decision: The lot-specific current recall evidence indicates the recorded recall is historical and not active, so the question can be answered.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "finish",
+        "arguments": {
+          "answer": "The available lot-specific evidence says the recall for undeclared cashew is historical and is not currently active."
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_c8ab3e402edb",
+        "query": "Is the Zingerman's Peanut Butter Crush Lot 174250 recall currently active?",
+        "product_identifier": "zingermans_pb_crush_2oz_lot174250",
+        "resolved_product": {
+          "product_id": "zingermans_pb_crush_2oz_lot174250",
+          "name": "Peanut Butter Crush Full Size Bar",
+          "brand": "Zingerman's Candy Manufactory",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_42f8fddc3a",
+            "claim_type": "recall",
+            "value": "A recall for Undeclared cashew exists on record but is not currently active (historical).",
+            "status": "NOT_SUPPORTED",
+            "product_id": "zingermans_pb_crush_2oz_lot174250",
+            "source_name": "U.S. FDA",
+            "source_type": "regulator",
+            "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/zingermans-candy-manufactory-issues-allergy-alert-undeclared-peanut-cashew-candy-bars",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-16T00:11:54.953848+00:00",
+            "raw_data": {
+              "evidence_id": "recall_zingermans_001",
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "claim_type": "recall",
+              "status": "SUPPORTED",
+              "recall_found": true,
+              "active": false,
+              "reason": "Undeclared cashew",
+              "scope": {
+                "lot": "174250"
+              },
+              "source": {
+                "organization": "U.S. FDA",
+                "source_type": "regulator",
+                "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/zingermans-candy-manufactory-issues-allergy-alert-undeclared-peanut-cashew-candy-bars",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Zingerman's Peanut Butter Crush"
+            },
+            "success": true,
+            "result": {
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "name": "Peanut Butter Crush Full Size Bar",
+              "brand": "Zingerman's Candy Manufactory",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "lot": "174250",
+              "status": "current"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_42f8fddc3a"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "A recall for Undeclared cashew exists on record but is not currently active (historical).",
+                "status": "NOT_SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_c8ab3e402edb",
+        "query": "Is the Zingerman's Peanut Butter Crush Lot 174250 recall currently active?",
+        "product_identifier": "zingermans_pb_crush_2oz_lot174250",
+        "resolved_product": {
+          "product_id": "zingermans_pb_crush_2oz_lot174250",
+          "name": "Peanut Butter Crush Full Size Bar",
+          "brand": "Zingerman's Candy Manufactory",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_42f8fddc3a",
+            "claim_type": "recall",
+            "value": "A recall for Undeclared cashew exists on record but is not currently active (historical).",
+            "status": "NOT_SUPPORTED",
+            "product_id": "zingermans_pb_crush_2oz_lot174250",
+            "source_name": "U.S. FDA",
+            "source_type": "regulator",
+            "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/zingermans-candy-manufactory-issues-allergy-alert-undeclared-peanut-cashew-candy-bars",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-16T00:11:54.953848+00:00",
+            "raw_data": {
+              "evidence_id": "recall_zingermans_001",
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "claim_type": "recall",
+              "status": "SUPPORTED",
+              "recall_found": true,
+              "active": false,
+              "reason": "Undeclared cashew",
+              "scope": {
+                "lot": "174250"
+              },
+              "source": {
+                "organization": "U.S. FDA",
+                "source_type": "regulator",
+                "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/zingermans-candy-manufactory-issues-allergy-alert-undeclared-peanut-cashew-candy-bars",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Zingerman's Peanut Butter Crush"
+            },
+            "success": true,
+            "result": {
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "name": "Peanut Butter Crush Full Size Bar",
+              "brand": "Zingerman's Candy Manufactory",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "lot": "174250",
+              "status": "current"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_42f8fddc3a"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "A recall for Undeclared cashew exists on record but is not currently active (historical).",
+                "status": "NOT_SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_a07cf95d5d",
+      "timestamp": "2026-11-16T00:11:57.432119+00:00",
+      "action": "finish",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_c8ab3e402edb",
+        "query": "Is the Zingerman's Peanut Butter Crush Lot 174250 recall currently active?",
+        "product_identifier": "zingermans_pb_crush_2oz_lot174250",
+        "resolved_product": {
+          "product_id": "zingermans_pb_crush_2oz_lot174250",
+          "name": "Peanut Butter Crush Full Size Bar",
+          "brand": "Zingerman's Candy Manufactory",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_42f8fddc3a",
+            "claim_type": "recall",
+            "value": "A recall for Undeclared cashew exists on record but is not currently active (historical).",
+            "status": "NOT_SUPPORTED",
+            "product_id": "zingermans_pb_crush_2oz_lot174250",
+            "source_name": "U.S. FDA",
+            "source_type": "regulator",
+            "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/zingermans-candy-manufactory-issues-allergy-alert-undeclared-peanut-cashew-candy-bars",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-16T00:11:54.953848+00:00",
+            "raw_data": {
+              "evidence_id": "recall_zingermans_001",
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "claim_type": "recall",
+              "status": "SUPPORTED",
+              "recall_found": true,
+              "active": false,
+              "reason": "Undeclared cashew",
+              "scope": {
+                "lot": "174250"
+              },
+              "source": {
+                "organization": "U.S. FDA",
+                "source_type": "regulator",
+                "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/zingermans-candy-manufactory-issues-allergy-alert-undeclared-peanut-cashew-candy-bars",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Zingerman's Peanut Butter Crush"
+            },
+            "success": true,
+            "result": {
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "name": "Peanut Butter Crush Full Size Bar",
+              "brand": "Zingerman's Candy Manufactory",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "lot": "174250",
+              "status": "current"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_42f8fddc3a"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "A recall for Undeclared cashew exists on record but is not currently active (historical).",
+                "status": "NOT_SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_c8ab3e402edb",
+        "query": "Is the Zingerman's Peanut Butter Crush Lot 174250 recall currently active?",
+        "product_identifier": "zingermans_pb_crush_2oz_lot174250",
+        "resolved_product": {
+          "product_id": "zingermans_pb_crush_2oz_lot174250",
+          "name": "Peanut Butter Crush Full Size Bar",
+          "brand": "Zingerman's Candy Manufactory",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_42f8fddc3a",
+            "claim_type": "recall",
+            "value": "A recall for Undeclared cashew exists on record but is not currently active (historical).",
+            "status": "NOT_SUPPORTED",
+            "product_id": "zingermans_pb_crush_2oz_lot174250",
+            "source_name": "U.S. FDA",
+            "source_type": "regulator",
+            "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/zingermans-candy-manufactory-issues-allergy-alert-undeclared-peanut-cashew-candy-bars",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-16T00:11:54.953848+00:00",
+            "raw_data": {
+              "evidence_id": "recall_zingermans_001",
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "claim_type": "recall",
+              "status": "SUPPORTED",
+              "recall_found": true,
+              "active": false,
+              "reason": "Undeclared cashew",
+              "scope": {
+                "lot": "174250"
+              },
+              "source": {
+                "organization": "U.S. FDA",
+                "source_type": "regulator",
+                "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/zingermans-candy-manufactory-issues-allergy-alert-undeclared-peanut-cashew-candy-bars",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "answered",
+        "final_answer": "The available lot-specific evidence says the recall for undeclared cashew is historical and is not currently active.",
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Zingerman's Peanut Butter Crush"
+            },
+            "success": true,
+            "result": {
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "name": "Peanut Butter Crush Full Size Bar",
+              "brand": "Zingerman's Candy Manufactory",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "zingermans_pb_crush_2oz_lot174250",
+              "lot": "174250",
+              "status": "current"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_42f8fddc3a"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "A recall for Undeclared cashew exists on record but is not currently active (historical).",
+                "status": "NOT_SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": "finish"
+      },
+      "error": null
+    }
+  ],
+  "tools_used": [
+    "identify_product",
+    "get_recall_evidence"
+  ],
+  "evidence_ids": [
+    "ev_42f8fddc3a"
+  ],
+  "final_status": "answered",
+  "final_answer": "The available lot-specific evidence says the recall for undeclared cashew is historical and is not currently active.",
+  "evaluation": null
+}

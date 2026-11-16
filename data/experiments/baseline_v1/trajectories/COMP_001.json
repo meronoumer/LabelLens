@@ -1,0 +1,1540 @@
+{
+  "run_id": "run_2f7b66fb1e17",
+  "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+  "product_identifier": "saffronroad_chicken_tikka_10oz",
+  "steps": [
+    {
+      "step_id": "step_fc5cba484c",
+      "timestamp": "2026-11-16T00:10:11.599144+00:00",
+      "action": "run_started",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": null,
+      "state_after": {
+        "run_id": "run_2f7b66fb1e17",
+        "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 0,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_7519c1f39a",
+      "timestamp": "2026-11-16T00:10:13.639848+00:00",
+      "action": "actor_decision: Resolve the product identity before checking its halal certification and milk content.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "identify_product",
+        "arguments": {
+          "query": "Saffron Road Chicken Tikka Masala"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_2f7b66fb1e17",
+        "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_2f7b66fb1e17",
+        "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_3c47d880b0",
+      "timestamp": "2026-11-16T00:10:13.640434+00:00",
+      "action": "tool_call: identify_product",
+      "tool_name": "identify_product",
+      "tool_input": {
+        "product_query": "Saffron Road Chicken Tikka Masala"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "product": {
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "name": "Chicken Tikka Masala",
+            "brand": "Saffron Road",
+            "barcode": null
+          }
+        },
+        "error": null
+      },
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_2f7b66fb1e17",
+        "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_2f7b66fb1e17",
+        "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_6878730236",
+      "timestamp": "2026-11-16T00:10:16.767337+00:00",
+      "action": "actor_decision: The product is identified; retrieve formal halal certification evidence first, then check ingredient evidence for milk.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "get_certification_evidence",
+        "arguments": {
+          "product_id": "saffronroad_chicken_tikka_10oz"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_2f7b66fb1e17",
+        "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_2f7b66fb1e17",
+        "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_e7c8bb98a4",
+      "timestamp": "2026-11-16T00:10:16.769039+00:00",
+      "action": "tool_call: get_certification_evidence",
+      "tool_name": "get_certification_evidence",
+      "tool_input": {
+        "product_id": "saffronroad_chicken_tikka_10oz"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "evidence": [
+            {
+              "evidence_id": "ev_d64ada3e22",
+              "claim_type": "certification",
+              "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+              "status": "SUPPORTED",
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "source_name": "Saffron Road",
+              "source_type": "manufacturer_claim_of_certifier",
+              "source_reference": "https://www.saffronroad.com/pages/faq",
+              "tool_name": "get_certification_evidence",
+              "retrieved_at": "2026-11-16T00:10:16.768073+00:00",
+              "raw_data": {
+                "evidence_id": "cert_saffron_001",
+                "product_id": "saffronroad_chicken_tikka_10oz",
+                "claim_type": "certification",
+                "certification_type": "halal",
+                "status": "SUPPORTED",
+                "value": "halal",
+                "source": {
+                  "organization": "Saffron Road",
+                  "source_type": "manufacturer_claim_of_certifier",
+                  "url": "https://www.saffronroad.com/pages/faq",
+                  "retrieved_at": "2026-11-02"
+                },
+                "note": "Saffron Road states its products are certified Halal by IFANCA."
+              }
+            }
+          ]
+        },
+        "error": null
+      },
+      "evidence_ids_created": [
+        "ev_d64ada3e22"
+      ],
+      "state_before": {
+        "run_id": "run_2f7b66fb1e17",
+        "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_2f7b66fb1e17",
+        "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_d64ada3e22",
+            "claim_type": "certification",
+            "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+            "status": "SUPPORTED",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "Saffron Road",
+            "source_type": "manufacturer_claim_of_certifier",
+            "source_reference": "https://www.saffronroad.com/pages/faq",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-11-16T00:10:16.768073+00:00",
+            "raw_data": {
+              "evidence_id": "cert_saffron_001",
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "claim_type": "certification",
+              "certification_type": "halal",
+              "status": "SUPPORTED",
+              "value": "halal",
+              "source": {
+                "organization": "Saffron Road",
+                "source_type": "manufacturer_claim_of_certifier",
+                "url": "https://www.saffronroad.com/pages/faq",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Saffron Road states its products are certified Halal by IFANCA."
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_d64ada3e22"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_ad9dd88d24",
+      "timestamp": "2026-11-16T00:10:18.972812+00:00",
+      "action": "actor_decision: Halal certification is supported; ingredient evidence is still needed to determine whether the product contains milk.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "get_ingredient_evidence",
+        "arguments": {
+          "product_id": "saffronroad_chicken_tikka_10oz"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_2f7b66fb1e17",
+        "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_d64ada3e22",
+            "claim_type": "certification",
+            "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+            "status": "SUPPORTED",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "Saffron Road",
+            "source_type": "manufacturer_claim_of_certifier",
+            "source_reference": "https://www.saffronroad.com/pages/faq",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-11-16T00:10:16.768073+00:00",
+            "raw_data": {
+              "evidence_id": "cert_saffron_001",
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "claim_type": "certification",
+              "certification_type": "halal",
+              "status": "SUPPORTED",
+              "value": "halal",
+              "source": {
+                "organization": "Saffron Road",
+                "source_type": "manufacturer_claim_of_certifier",
+                "url": "https://www.saffronroad.com/pages/faq",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Saffron Road states its products are certified Halal by IFANCA."
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_d64ada3e22"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_2f7b66fb1e17",
+        "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_d64ada3e22",
+            "claim_type": "certification",
+            "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+            "status": "SUPPORTED",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "Saffron Road",
+            "source_type": "manufacturer_claim_of_certifier",
+            "source_reference": "https://www.saffronroad.com/pages/faq",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-11-16T00:10:16.768073+00:00",
+            "raw_data": {
+              "evidence_id": "cert_saffron_001",
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "claim_type": "certification",
+              "certification_type": "halal",
+              "status": "SUPPORTED",
+              "value": "halal",
+              "source": {
+                "organization": "Saffron Road",
+                "source_type": "manufacturer_claim_of_certifier",
+                "url": "https://www.saffronroad.com/pages/faq",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Saffron Road states its products are certified Halal by IFANCA."
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_d64ada3e22"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_d0daa9e71f",
+      "timestamp": "2026-11-16T00:10:18.975822+00:00",
+      "action": "tool_call: get_ingredient_evidence",
+      "tool_name": "get_ingredient_evidence",
+      "tool_input": {
+        "product_id": "saffronroad_chicken_tikka_10oz"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "evidence": [
+            {
+              "evidence_id": "ev_58396b8667",
+              "claim_type": "ingredient_or_allergen",
+              "value": "Ingredients include: yogurt, cream. Contains: milk.",
+              "status": "SUPPORTED",
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "source_name": "Saffron Road",
+              "source_type": "manufacturer",
+              "source_reference": "https://www.saffronroad.com/products/chicken-tikka-masala",
+              "tool_name": "get_ingredient_evidence",
+              "retrieved_at": "2026-11-16T00:10:18.974520+00:00",
+              "raw_data": {
+                "evidence_id": "ing_saffron_001",
+                "product_id": "saffronroad_chicken_tikka_10oz",
+                "claim_type": "ingredient_or_allergen",
+                "status": "SUPPORTED",
+                "ingredients_summary": [
+                  "yogurt",
+                  "cream"
+                ],
+                "allergen_statement": {
+                  "contains": [
+                    "milk"
+                  ],
+                  "may_contain": []
+                },
+                "source": {
+                  "organization": "Saffron Road",
+                  "source_type": "manufacturer",
+                  "url": "https://www.saffronroad.com/products/chicken-tikka-masala",
+                  "retrieved_at": "2026-11-02"
+                }
+              }
+            }
+          ]
+        },
+        "error": null
+      },
+      "evidence_ids_created": [
+        "ev_58396b8667"
+      ],
+      "state_before": {
+        "run_id": "run_2f7b66fb1e17",
+        "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_d64ada3e22",
+            "claim_type": "certification",
+            "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+            "status": "SUPPORTED",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "Saffron Road",
+            "source_type": "manufacturer_claim_of_certifier",
+            "source_reference": "https://www.saffronroad.com/pages/faq",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-11-16T00:10:16.768073+00:00",
+            "raw_data": {
+              "evidence_id": "cert_saffron_001",
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "claim_type": "certification",
+              "certification_type": "halal",
+              "status": "SUPPORTED",
+              "value": "halal",
+              "source": {
+                "organization": "Saffron Road",
+                "source_type": "manufacturer_claim_of_certifier",
+                "url": "https://www.saffronroad.com/pages/faq",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Saffron Road states its products are certified Halal by IFANCA."
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_d64ada3e22"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_2f7b66fb1e17",
+        "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence",
+          "get_ingredient_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_d64ada3e22",
+            "claim_type": "certification",
+            "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+            "status": "SUPPORTED",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "Saffron Road",
+            "source_type": "manufacturer_claim_of_certifier",
+            "source_reference": "https://www.saffronroad.com/pages/faq",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-11-16T00:10:16.768073+00:00",
+            "raw_data": {
+              "evidence_id": "cert_saffron_001",
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "claim_type": "certification",
+              "certification_type": "halal",
+              "status": "SUPPORTED",
+              "value": "halal",
+              "source": {
+                "organization": "Saffron Road",
+                "source_type": "manufacturer_claim_of_certifier",
+                "url": "https://www.saffronroad.com/pages/faq",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Saffron Road states its products are certified Halal by IFANCA."
+            }
+          },
+          {
+            "evidence_id": "ev_58396b8667",
+            "claim_type": "ingredient_or_allergen",
+            "value": "Ingredients include: yogurt, cream. Contains: milk.",
+            "status": "SUPPORTED",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "Saffron Road",
+            "source_type": "manufacturer",
+            "source_reference": "https://www.saffronroad.com/products/chicken-tikka-masala",
+            "tool_name": "get_ingredient_evidence",
+            "retrieved_at": "2026-11-16T00:10:18.974520+00:00",
+            "raw_data": {
+              "evidence_id": "ing_saffron_001",
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "claim_type": "ingredient_or_allergen",
+              "status": "SUPPORTED",
+              "ingredients_summary": [
+                "yogurt",
+                "cream"
+              ],
+              "allergen_statement": {
+                "contains": [
+                  "milk"
+                ],
+                "may_contain": []
+              },
+              "source": {
+                "organization": "Saffron Road",
+                "source_type": "manufacturer",
+                "url": "https://www.saffronroad.com/products/chicken-tikka-masala",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_d64ada3e22"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          },
+          {
+            "tool_name": "get_ingredient_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_58396b8667"
+            ],
+            "evidence": [
+              {
+                "claim_type": "ingredient_or_allergen",
+                "value": "Ingredients include: yogurt, cream. Contains: milk.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_8e3da47c45",
+      "timestamp": "2026-11-16T00:10:21.508210+00:00",
+      "action": "actor_decision: Retrieved evidence supports halal certification and confirms milk is present.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "finish",
+        "arguments": {
+          "answer": "Yes. The available evidence supports that Saffron Road Chicken Tikka Masala is halal certified, and it contains milk (including yogurt and cream)."
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_2f7b66fb1e17",
+        "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence",
+          "get_ingredient_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_d64ada3e22",
+            "claim_type": "certification",
+            "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+            "status": "SUPPORTED",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "Saffron Road",
+            "source_type": "manufacturer_claim_of_certifier",
+            "source_reference": "https://www.saffronroad.com/pages/faq",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-11-16T00:10:16.768073+00:00",
+            "raw_data": {
+              "evidence_id": "cert_saffron_001",
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "claim_type": "certification",
+              "certification_type": "halal",
+              "status": "SUPPORTED",
+              "value": "halal",
+              "source": {
+                "organization": "Saffron Road",
+                "source_type": "manufacturer_claim_of_certifier",
+                "url": "https://www.saffronroad.com/pages/faq",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Saffron Road states its products are certified Halal by IFANCA."
+            }
+          },
+          {
+            "evidence_id": "ev_58396b8667",
+            "claim_type": "ingredient_or_allergen",
+            "value": "Ingredients include: yogurt, cream. Contains: milk.",
+            "status": "SUPPORTED",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "Saffron Road",
+            "source_type": "manufacturer",
+            "source_reference": "https://www.saffronroad.com/products/chicken-tikka-masala",
+            "tool_name": "get_ingredient_evidence",
+            "retrieved_at": "2026-11-16T00:10:18.974520+00:00",
+            "raw_data": {
+              "evidence_id": "ing_saffron_001",
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "claim_type": "ingredient_or_allergen",
+              "status": "SUPPORTED",
+              "ingredients_summary": [
+                "yogurt",
+                "cream"
+              ],
+              "allergen_statement": {
+                "contains": [
+                  "milk"
+                ],
+                "may_contain": []
+              },
+              "source": {
+                "organization": "Saffron Road",
+                "source_type": "manufacturer",
+                "url": "https://www.saffronroad.com/products/chicken-tikka-masala",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 4,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_d64ada3e22"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          },
+          {
+            "tool_name": "get_ingredient_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_58396b8667"
+            ],
+            "evidence": [
+              {
+                "claim_type": "ingredient_or_allergen",
+                "value": "Ingredients include: yogurt, cream. Contains: milk.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_2f7b66fb1e17",
+        "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence",
+          "get_ingredient_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_d64ada3e22",
+            "claim_type": "certification",
+            "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+            "status": "SUPPORTED",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "Saffron Road",
+            "source_type": "manufacturer_claim_of_certifier",
+            "source_reference": "https://www.saffronroad.com/pages/faq",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-11-16T00:10:16.768073+00:00",
+            "raw_data": {
+              "evidence_id": "cert_saffron_001",
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "claim_type": "certification",
+              "certification_type": "halal",
+              "status": "SUPPORTED",
+              "value": "halal",
+              "source": {
+                "organization": "Saffron Road",
+                "source_type": "manufacturer_claim_of_certifier",
+                "url": "https://www.saffronroad.com/pages/faq",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Saffron Road states its products are certified Halal by IFANCA."
+            }
+          },
+          {
+            "evidence_id": "ev_58396b8667",
+            "claim_type": "ingredient_or_allergen",
+            "value": "Ingredients include: yogurt, cream. Contains: milk.",
+            "status": "SUPPORTED",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "Saffron Road",
+            "source_type": "manufacturer",
+            "source_reference": "https://www.saffronroad.com/products/chicken-tikka-masala",
+            "tool_name": "get_ingredient_evidence",
+            "retrieved_at": "2026-11-16T00:10:18.974520+00:00",
+            "raw_data": {
+              "evidence_id": "ing_saffron_001",
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "claim_type": "ingredient_or_allergen",
+              "status": "SUPPORTED",
+              "ingredients_summary": [
+                "yogurt",
+                "cream"
+              ],
+              "allergen_statement": {
+                "contains": [
+                  "milk"
+                ],
+                "may_contain": []
+              },
+              "source": {
+                "organization": "Saffron Road",
+                "source_type": "manufacturer",
+                "url": "https://www.saffronroad.com/products/chicken-tikka-masala",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 4,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_d64ada3e22"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          },
+          {
+            "tool_name": "get_ingredient_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_58396b8667"
+            ],
+            "evidence": [
+              {
+                "claim_type": "ingredient_or_allergen",
+                "value": "Ingredients include: yogurt, cream. Contains: milk.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_fed8188d10",
+      "timestamp": "2026-11-16T00:10:21.508846+00:00",
+      "action": "finish",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_2f7b66fb1e17",
+        "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence",
+          "get_ingredient_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_d64ada3e22",
+            "claim_type": "certification",
+            "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+            "status": "SUPPORTED",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "Saffron Road",
+            "source_type": "manufacturer_claim_of_certifier",
+            "source_reference": "https://www.saffronroad.com/pages/faq",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-11-16T00:10:16.768073+00:00",
+            "raw_data": {
+              "evidence_id": "cert_saffron_001",
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "claim_type": "certification",
+              "certification_type": "halal",
+              "status": "SUPPORTED",
+              "value": "halal",
+              "source": {
+                "organization": "Saffron Road",
+                "source_type": "manufacturer_claim_of_certifier",
+                "url": "https://www.saffronroad.com/pages/faq",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Saffron Road states its products are certified Halal by IFANCA."
+            }
+          },
+          {
+            "evidence_id": "ev_58396b8667",
+            "claim_type": "ingredient_or_allergen",
+            "value": "Ingredients include: yogurt, cream. Contains: milk.",
+            "status": "SUPPORTED",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "Saffron Road",
+            "source_type": "manufacturer",
+            "source_reference": "https://www.saffronroad.com/products/chicken-tikka-masala",
+            "tool_name": "get_ingredient_evidence",
+            "retrieved_at": "2026-11-16T00:10:18.974520+00:00",
+            "raw_data": {
+              "evidence_id": "ing_saffron_001",
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "claim_type": "ingredient_or_allergen",
+              "status": "SUPPORTED",
+              "ingredients_summary": [
+                "yogurt",
+                "cream"
+              ],
+              "allergen_statement": {
+                "contains": [
+                  "milk"
+                ],
+                "may_contain": []
+              },
+              "source": {
+                "organization": "Saffron Road",
+                "source_type": "manufacturer",
+                "url": "https://www.saffronroad.com/products/chicken-tikka-masala",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 4,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_d64ada3e22"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          },
+          {
+            "tool_name": "get_ingredient_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_58396b8667"
+            ],
+            "evidence": [
+              {
+                "claim_type": "ingredient_or_allergen",
+                "value": "Ingredients include: yogurt, cream. Contains: milk.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_2f7b66fb1e17",
+        "query": "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence",
+          "get_ingredient_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_d64ada3e22",
+            "claim_type": "certification",
+            "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+            "status": "SUPPORTED",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "Saffron Road",
+            "source_type": "manufacturer_claim_of_certifier",
+            "source_reference": "https://www.saffronroad.com/pages/faq",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-11-16T00:10:16.768073+00:00",
+            "raw_data": {
+              "evidence_id": "cert_saffron_001",
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "claim_type": "certification",
+              "certification_type": "halal",
+              "status": "SUPPORTED",
+              "value": "halal",
+              "source": {
+                "organization": "Saffron Road",
+                "source_type": "manufacturer_claim_of_certifier",
+                "url": "https://www.saffronroad.com/pages/faq",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Saffron Road states its products are certified Halal by IFANCA."
+            }
+          },
+          {
+            "evidence_id": "ev_58396b8667",
+            "claim_type": "ingredient_or_allergen",
+            "value": "Ingredients include: yogurt, cream. Contains: milk.",
+            "status": "SUPPORTED",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "Saffron Road",
+            "source_type": "manufacturer",
+            "source_reference": "https://www.saffronroad.com/products/chicken-tikka-masala",
+            "tool_name": "get_ingredient_evidence",
+            "retrieved_at": "2026-11-16T00:10:18.974520+00:00",
+            "raw_data": {
+              "evidence_id": "ing_saffron_001",
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "claim_type": "ingredient_or_allergen",
+              "status": "SUPPORTED",
+              "ingredients_summary": [
+                "yogurt",
+                "cream"
+              ],
+              "allergen_statement": {
+                "contains": [
+                  "milk"
+                ],
+                "may_contain": []
+              },
+              "source": {
+                "organization": "Saffron Road",
+                "source_type": "manufacturer",
+                "url": "https://www.saffronroad.com/products/chicken-tikka-masala",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "answered",
+        "final_answer": "Yes. The available evidence supports that Saffron Road Chicken Tikka Masala is halal certified, and it contains milk (including yogurt and cream).",
+        "trajectory_step_ids": [],
+        "current_step": 4,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_d64ada3e22"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "halal certification is supported (halal). Saffron Road states its products are certified Halal by IFANCA.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          },
+          {
+            "tool_name": "get_ingredient_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_58396b8667"
+            ],
+            "evidence": [
+              {
+                "claim_type": "ingredient_or_allergen",
+                "value": "Ingredients include: yogurt, cream. Contains: milk.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": "finish"
+      },
+      "error": null
+    }
+  ],
+  "tools_used": [
+    "identify_product",
+    "get_certification_evidence",
+    "get_ingredient_evidence"
+  ],
+  "evidence_ids": [
+    "ev_d64ada3e22",
+    "ev_58396b8667"
+  ],
+  "final_status": "answered",
+  "final_answer": "Yes. The available evidence supports that Saffron Road Chicken Tikka Masala is halal certified, and it contains milk (including yogurt and cream).",
+  "evaluation": null
+}
