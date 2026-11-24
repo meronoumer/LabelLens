@@ -1,0 +1,11 @@
+case_id,category,Tools,Evidence,Parameters,Outcome,repeated_call_count
+CERT_001,certification,✓,✓,—,✓,0
+COMP_001,compound,✓,✓,—,✓,0
+ALLERGEN_001,allergen,✓,✓,—,✓,0
+ABSTAIN_001,missing_evidence,✓,✓,—,✓,0
+RECALL_001,recall,✓,✓,✗,✓,0
+RECALL_002,recall_parameter_negative,✓,✓,✗,✓,0
+RECALL_003,recall,✓,✓,✓,✓,0
+RECALL_004,recall_history,✓,✓,✓,✓,0
+RECALL_005,recall_temporal,✓,✓,✓,✓,0
+RECALL_006,recall,✓,✓,✓,✓,0
