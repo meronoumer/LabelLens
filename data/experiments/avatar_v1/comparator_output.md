@@ -1,0 +1,3 @@
+Observed pattern: The successful calls supplied every parameter needed to distinguish the relevant product or recall record. The unsuccessful calls omitted a required qualifier or supplied a less precise version of it.
+
+General guidance: Before making a tool call, identify all parameters that could affect the answer and pass each one explicitly and precisely. Do not assume that a partial identifier or a broader description is sufficient.
