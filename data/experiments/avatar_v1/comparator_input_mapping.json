@@ -1,0 +1,29 @@
+{
+  "note": "Audit-only: label -> real case_id/product_id. NEVER sent to the Comparator model.",
+  "mapping": {
+    "Trajectory A": {
+      "case_id": "RECALL_001",
+      "product_id": "popsicle_jolly_rancher_single_271"
+    },
+    "Trajectory B": {
+      "case_id": "RECALL_002",
+      "product_id": "popsicle_jolly_rancher_single_271"
+    },
+    "Trajectory C": {
+      "case_id": "RECALL_003",
+      "product_id": "junebar_chocolate_cherry_239"
+    },
+    "Trajectory D": {
+      "case_id": "RECALL_004",
+      "product_id": "zingermans_pb_crush_2oz_lot174250"
+    },
+    "Trajectory E": {
+      "case_id": "RECALL_005",
+      "product_id": "zingermans_pb_crush_2oz_lot174250"
+    },
+    "Trajectory F": {
+      "case_id": "RECALL_006",
+      "product_id": "eridanous_shortbread_apricot_116"
+    }
+  }
+}

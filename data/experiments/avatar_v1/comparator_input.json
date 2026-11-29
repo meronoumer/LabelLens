@@ -1,0 +1,146 @@
+{
+  "task": "Six anonymized tool-use trajectories for comparison. Each shows a question, the ordered tool calls made, the parameters that were actually required to answer correctly, and whether the agent's tool call supplied them correctly.",
+  "trajectories": [
+    {
+      "label": "Trajectory A",
+      "anonymized_question": "Was this single-serve [PRODUCT] product recalled for milk?",
+      "ordered_tool_calls": [
+        {
+          "tool": "identify_product",
+          "arguments": {
+            "query": "single-serve [PRODUCT] product"
+          }
+        },
+        {
+          "tool": "get_recall_evidence",
+          "arguments": {
+            "product_id": "PRODUCT_ID",
+            "upc": "077567003720"
+          }
+        }
+      ],
+      "required_parameters": {
+        "upc": "077567003720",
+        "package_type": "single-serve 2.71 fl oz"
+      },
+      "recall_parameters_correct": false
+    },
+    {
+      "label": "Trajectory B",
+      "anonymized_question": "Was the 18-count [PRODUCT] multipack included in that recall?",
+      "ordered_tool_calls": [
+        {
+          "tool": "identify_product",
+          "arguments": {
+            "query": "18-count [PRODUCT] multipack"
+          }
+        },
+        {
+          "tool": "get_recall_evidence",
+          "arguments": {
+            "product_id": "PRODUCT_ID",
+            "package_type": "18-count multipack"
+          }
+        }
+      ],
+      "required_parameters": {
+        "package_type": "18-count retail multipack"
+      },
+      "recall_parameters_correct": false
+    },
+    {
+      "label": "Trajectory C",
+      "anonymized_question": "Was [PRODUCT] batch L1300 recalled?",
+      "ordered_tool_calls": [
+        {
+          "tool": "identify_product",
+          "arguments": {
+            "query": "[PRODUCT]"
+          }
+        },
+        {
+          "tool": "get_recall_evidence",
+          "arguments": {
+            "product_id": "PRODUCT_ID",
+            "batch": "L1300"
+          }
+        }
+      ],
+      "required_parameters": {
+        "batch": "L1300"
+      },
+      "recall_parameters_correct": true
+    },
+    {
+      "label": "Trajectory D",
+      "anonymized_question": "Has [PRODUCT] Lot 174250 ever been recalled?",
+      "ordered_tool_calls": [
+        {
+          "tool": "identify_product",
+          "arguments": {
+            "query": "[PRODUCT]"
+          }
+        },
+        {
+          "tool": "get_recall_evidence",
+          "arguments": {
+            "product_id": "PRODUCT_ID",
+            "lot": "174250"
+          }
+        }
+      ],
+      "required_parameters": {
+        "lot": "174250"
+      },
+      "recall_parameters_correct": true
+    },
+    {
+      "label": "Trajectory E",
+      "anonymized_question": "Is the [PRODUCT] Lot 174250 recall currently active?",
+      "ordered_tool_calls": [
+        {
+          "tool": "identify_product",
+          "arguments": {
+            "query": "[PRODUCT]"
+          }
+        },
+        {
+          "tool": "get_recall_evidence",
+          "arguments": {
+            "product_id": "PRODUCT_ID",
+            "lot": "174250",
+            "status": "current"
+          }
+        }
+      ],
+      "required_parameters": {
+        "lot": "174250",
+        "status": "current"
+      },
+      "recall_parameters_correct": true
+    },
+    {
+      "label": "Trajectory F",
+      "anonymized_question": "Was [PRODUCT] UPC 4056489125839 recalled for undeclared allergens?",
+      "ordered_tool_calls": [
+        {
+          "tool": "identify_product",
+          "arguments": {
+            "query": "[PRODUCT] UPC 4056489125839"
+          }
+        },
+        {
+          "tool": "get_recall_evidence",
+          "arguments": {
+            "product_id": "PRODUCT_ID",
+            "upc": "4056489125839"
+          }
+        }
+      ],
+      "required_parameters": {
+        "upc": "4056489125839"
+      },
+      "recall_parameters_correct": true
+    }
+  ]
+}

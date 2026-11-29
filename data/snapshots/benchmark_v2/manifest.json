@@ -1,0 +1,29 @@
+{
+  "snapshot_version": "benchmark_v2",
+  "created_at": "2026-11-23",
+  "purpose": "Held-out evaluation set for the AvaTaR-inspired baseline-vs-optimized Actor comparison (avatar_v1). Tests whether tool-use generalizes to new questions, not whether benchmark_v1 can be re-solved.",
+  "runtime_mode": "snapshot",
+  "evidence_source": "benchmark_v1",
+  "evidence_source_note": "benchmark_v2 introduces NO new products, ingredient evidence, certification evidence, or recall evidence. Every case here is answerable from data/snapshots/benchmark_v1/{products,ingredient_evidence,certification_evidence,recall_evidence}.json, which remain byte-for-byte unchanged. Load benchmark_v2's cases from this directory's benchmark_cases.json, but keep backend=\"benchmark_v1\" when constructing tools, so evidence is read from the original frozen files.",
+  "cases_count": 8,
+  "recall_cases_count": 5,
+  "non_recall_cases_count": 3,
+  "status_semantics": {
+    "SUPPORTED": "Captured evidence supports the claim.",
+    "NOT_SUPPORTED": "Captured evidence explicitly supports a negative determination.",
+    "UNKNOWN": "Available benchmark evidence is insufficient to establish the claim."
+  },
+  "non_overlap_with_benchmark_v1": [
+    "No question text, product, or (product, claim_type) pair in benchmark_v2 repeats a benchmark_v1 case.",
+    "RECALL2_001/002 test a mismatched parameter value (batch/lot not on file) -- benchmark_v1 never tests a mismatch, only a clean match (RECALL_001/003/004/006) or an explicit exclusion (RECALL_002).",
+    "RECALL2_003/005 each combine two scoping parameters in one question (batch+status, upc+status) -- benchmark_v1's only multi-parameter case (RECALL_005) combines lot+status on one product only.",
+    "RECALL2_004 asks about a product with zero recall records on file at all -- no benchmark_v1 case tests this path.",
+    "ALLERGEN2_001/CERT2_001 use OREO, which never appears in any benchmark_v1 case despite having on-file ingredient and certification evidence.",
+    "ALLERGEN2_002 tests ingredient-tool-triggered abstention (Cheerios' ingredient evidence is UNKNOWN); benchmark_v1's only abstention case (ABSTAIN_001) is certification-triggered."
+  ],
+  "r2_3_design_note": "An earlier draft of this benchmark used a Popsicle status=current question for this slot, which only repeated RECALL_005's exact mechanism (temporal check via the `active` field) on a different product -- not a new dimension. RECALL2_003 replaces it with a genuinely stronger case: Junebar batch+status=current, which requires the Actor to preserve a *specific* detail (the batch) alongside a *second*, mechanically decisive parameter (status), on a parameter-type pairing (batch+status) not tested anywhere in benchmark_v1 or elsewhere in benchmark_v2 (RECALL2_005 tests upc+status, a different pairing).",
+  "known_tool_behavior_notes": [
+    "Only one product in the frozen snapshot (Popsicle) has an `excluded_variants` list. A second, independent test of exclusion-handling on a different product is not possible without adding new evidence -- not done here, per instruction.",
+    "get_recall_evidence's scope-matching logic checks package_type before status=current, and returns as soon as a package_type match/exclusion is found -- so a question combining package_type with status=current on Popsicle would be resolved by the package_type branch without the status check ever running, producing a result that does not actually answer the temporal part of the question. This is a property of the frozen, unmodified recall tool, not a benchmark_v2 case design choice -- noted here, and deliberately avoided when selecting RECALL2_003/005's parameter combinations, rather than worked around."
+  ]
+}

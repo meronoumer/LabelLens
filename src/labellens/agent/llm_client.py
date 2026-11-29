@@ -116,6 +116,14 @@ class OpenAILLMClient(LLMClient):
       - OPENAI_API_KEY: required. Read directly; never hard-coded, never logged.
       - LABELLENS_LLM_MODEL: optional, defaults to DEFAULT_MODEL ("gpt-6-luna").
 
+    `instructions` is an optional constructor override of the system
+    prompt, defaulting to the frozen `SYSTEM_INSTRUCTIONS` constant when
+    not given. This exists solely so an experiment can construct an
+    "optimized Actor" that differs from the baseline Actor *only* in its
+    instructions — model, tools, runtime, and this class's own logic are
+    unchanged either way. Nothing about default behavior changes when
+    this argument is omitted.
+
     Uses the Responses API's structured-output support (`text.format` with a
     strict json_schema) so the model's reply is already JSON-schema-valid by
     construction. `generate_decision` still re-validates it through the same
@@ -129,17 +137,23 @@ class OpenAILLMClient(LLMClient):
     runtime does not catch them.
     """
 
-    def __init__(self, model: Optional[str] = None, client: Optional[OpenAI] = None) -> None:
+    def __init__(
+        self,
+        model: Optional[str] = None,
+        client: Optional[OpenAI] = None,
+        instructions: Optional[str] = None,
+    ) -> None:
         api_key = os.environ.get("OPENAI_API_KEY")
         if not api_key:
             raise RuntimeError("OpenAILLMClient requires the OPENAI_API_KEY environment variable to be set.")
         self.model = model or os.environ.get("LABELLENS_LLM_MODEL") or DEFAULT_MODEL
         self.client = client if client is not None else OpenAI(api_key=api_key)
+        self.instructions = instructions or SYSTEM_INSTRUCTIONS
 
     def generate_decision(self, prompt_context: dict) -> AgentDecision:
         response = self.client.responses.create(
             model=self.model,
-            instructions=SYSTEM_INSTRUCTIONS,
+            instructions=self.instructions,
             input=json.dumps(prompt_context),
             text=_DECISION_RESPONSE_FORMAT,
         )

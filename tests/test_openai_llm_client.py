@@ -82,6 +82,39 @@ def test_missing_api_key_raises_without_touching_the_network(monkeypatch):
         OpenAILLMClient(client=FakeOpenAI(fake_response({})))
 
 
+# -- instructions override: the one hook an "optimized Actor" needs ---------
+
+
+def test_default_instructions_are_the_frozen_system_instructions_when_not_overridden(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+
+    client = OpenAILLMClient(client=FakeOpenAI(fake_response({})))
+
+    assert client.instructions == SYSTEM_INSTRUCTIONS
+
+
+def test_instructions_override_is_used_instead_of_the_default(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    custom_instructions = SYSTEM_INSTRUCTIONS + " Extra guidance appended for this experiment."
+
+    client = OpenAILLMClient(client=FakeOpenAI(fake_response({})), instructions=custom_instructions)
+
+    assert client.instructions == custom_instructions
+    assert client.instructions != SYSTEM_INSTRUCTIONS
+
+
+def test_generate_decision_sends_the_overridden_instructions_to_the_api(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    custom_instructions = "Custom system prompt for this test only."
+    raw = {"decision_summary": "x", "action": "finish", "arguments": {"answer": "ok"}}
+    fake_client = FakeOpenAI(fake_response(raw))
+    client = OpenAILLMClient(client=fake_client, instructions=custom_instructions)
+
+    client.generate_decision({"query": "q"})
+
+    assert fake_client.responses.calls[0]["instructions"] == custom_instructions
+
+
 # -- request construction ---------------------------------------------------
 
 
