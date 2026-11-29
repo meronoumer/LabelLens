@@ -1,0 +1,765 @@
+{
+  "run_id": "run_f76152a0f6bb",
+  "query": "Has Saffron Road Chicken Tikka Masala ever been recalled?",
+  "product_identifier": "saffronroad_chicken_tikka_10oz",
+  "steps": [
+    {
+      "step_id": "step_a450935495",
+      "timestamp": "2026-11-29T21:31:48.819378+00:00",
+      "action": "run_started",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": null,
+      "state_after": {
+        "run_id": "run_f76152a0f6bb",
+        "query": "Has Saffron Road Chicken Tikka Masala ever been recalled?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 0,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_8c3780a7e9",
+      "timestamp": "2026-11-29T21:31:50.349941+00:00",
+      "action": "actor_decision: Resolve the product identity before checking its recall history.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "identify_product",
+        "arguments": {
+          "query": "Saffron Road Chicken Tikka Masala"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_f76152a0f6bb",
+        "query": "Has Saffron Road Chicken Tikka Masala ever been recalled?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_f76152a0f6bb",
+        "query": "Has Saffron Road Chicken Tikka Masala ever been recalled?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_5ddf66daa4",
+      "timestamp": "2026-11-29T21:31:50.350603+00:00",
+      "action": "tool_call: identify_product",
+      "tool_name": "identify_product",
+      "tool_input": {
+        "product_query": "Saffron Road Chicken Tikka Masala"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "product": {
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "name": "Chicken Tikka Masala",
+            "brand": "Saffron Road",
+            "barcode": null
+          }
+        },
+        "error": null
+      },
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_f76152a0f6bb",
+        "query": "Has Saffron Road Chicken Tikka Masala ever been recalled?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_f76152a0f6bb",
+        "query": "Has Saffron Road Chicken Tikka Masala ever been recalled?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_327b885797",
+      "timestamp": "2026-11-29T21:31:51.797804+00:00",
+      "action": "actor_decision: The product is identified; retrieve recall evidence to determine whether it has ever been recalled.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "get_recall_evidence",
+        "arguments": {
+          "product_id": "saffronroad_chicken_tikka_10oz"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_f76152a0f6bb",
+        "query": "Has Saffron Road Chicken Tikka Masala ever been recalled?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_f76152a0f6bb",
+        "query": "Has Saffron Road Chicken Tikka Masala ever been recalled?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_914df3e719",
+      "timestamp": "2026-11-29T21:31:51.798619+00:00",
+      "action": "tool_call: get_recall_evidence",
+      "tool_name": "get_recall_evidence",
+      "tool_input": {
+        "product_id": "saffronroad_chicken_tikka_10oz"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "evidence": [
+            {
+              "evidence_id": "ev_9e04e2f8e5",
+              "claim_type": "recall",
+              "value": "No recall evidence is available for this product in benchmark_v1.",
+              "status": "UNKNOWN",
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "source_name": "benchmark_v1_snapshot",
+              "source_type": "no_matching_record",
+              "source_reference": "/Users/moumer/LabelLens/data/snapshots/benchmark_v1/recall_evidence.json",
+              "tool_name": "get_recall_evidence",
+              "retrieved_at": "2026-11-29T21:31:51.798169+00:00",
+              "raw_data": null
+            }
+          ]
+        },
+        "error": null
+      },
+      "evidence_ids_created": [
+        "ev_9e04e2f8e5"
+      ],
+      "state_before": {
+        "run_id": "run_f76152a0f6bb",
+        "query": "Has Saffron Road Chicken Tikka Masala ever been recalled?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_f76152a0f6bb",
+        "query": "Has Saffron Road Chicken Tikka Masala ever been recalled?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_9e04e2f8e5",
+            "claim_type": "recall",
+            "value": "No recall evidence is available for this product in benchmark_v1.",
+            "status": "UNKNOWN",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "benchmark_v1_snapshot",
+            "source_type": "no_matching_record",
+            "source_reference": "/Users/moumer/LabelLens/data/snapshots/benchmark_v1/recall_evidence.json",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-29T21:31:51.798169+00:00",
+            "raw_data": null
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_9e04e2f8e5"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "No recall evidence is available for this product in benchmark_v1.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_87772a2ffe",
+      "timestamp": "2026-11-29T21:31:53.605955+00:00",
+      "action": "actor_decision: The recall lookup returned unknown, so there is not enough evidence to determine whether this product has ever been recalled.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "abstain",
+        "arguments": {
+          "reason": "The available recall evidence is marked UNKNOWN and does not establish whether Saffron Road Chicken Tikka Masala has ever been recalled."
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_f76152a0f6bb",
+        "query": "Has Saffron Road Chicken Tikka Masala ever been recalled?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_9e04e2f8e5",
+            "claim_type": "recall",
+            "value": "No recall evidence is available for this product in benchmark_v1.",
+            "status": "UNKNOWN",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "benchmark_v1_snapshot",
+            "source_type": "no_matching_record",
+            "source_reference": "/Users/moumer/LabelLens/data/snapshots/benchmark_v1/recall_evidence.json",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-29T21:31:51.798169+00:00",
+            "raw_data": null
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_9e04e2f8e5"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "No recall evidence is available for this product in benchmark_v1.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_f76152a0f6bb",
+        "query": "Has Saffron Road Chicken Tikka Masala ever been recalled?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_9e04e2f8e5",
+            "claim_type": "recall",
+            "value": "No recall evidence is available for this product in benchmark_v1.",
+            "status": "UNKNOWN",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "benchmark_v1_snapshot",
+            "source_type": "no_matching_record",
+            "source_reference": "/Users/moumer/LabelLens/data/snapshots/benchmark_v1/recall_evidence.json",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-29T21:31:51.798169+00:00",
+            "raw_data": null
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_9e04e2f8e5"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "No recall evidence is available for this product in benchmark_v1.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_f747df5186",
+      "timestamp": "2026-11-29T21:31:53.606103+00:00",
+      "action": "abstain",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_f76152a0f6bb",
+        "query": "Has Saffron Road Chicken Tikka Masala ever been recalled?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_9e04e2f8e5",
+            "claim_type": "recall",
+            "value": "No recall evidence is available for this product in benchmark_v1.",
+            "status": "UNKNOWN",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "benchmark_v1_snapshot",
+            "source_type": "no_matching_record",
+            "source_reference": "/Users/moumer/LabelLens/data/snapshots/benchmark_v1/recall_evidence.json",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-29T21:31:51.798169+00:00",
+            "raw_data": null
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_9e04e2f8e5"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "No recall evidence is available for this product in benchmark_v1.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_f76152a0f6bb",
+        "query": "Has Saffron Road Chicken Tikka Masala ever been recalled?",
+        "product_identifier": "saffronroad_chicken_tikka_10oz",
+        "resolved_product": {
+          "product_id": "saffronroad_chicken_tikka_10oz",
+          "name": "Chicken Tikka Masala",
+          "brand": "Saffron Road",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_9e04e2f8e5",
+            "claim_type": "recall",
+            "value": "No recall evidence is available for this product in benchmark_v1.",
+            "status": "UNKNOWN",
+            "product_id": "saffronroad_chicken_tikka_10oz",
+            "source_name": "benchmark_v1_snapshot",
+            "source_type": "no_matching_record",
+            "source_reference": "/Users/moumer/LabelLens/data/snapshots/benchmark_v1/recall_evidence.json",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-29T21:31:51.798169+00:00",
+            "raw_data": null
+          }
+        ],
+        "missing_evidence": [
+          "The available recall evidence is marked UNKNOWN and does not establish whether Saffron Road Chicken Tikka Masala has ever been recalled."
+        ],
+        "conflicts": [],
+        "status": "abstained",
+        "final_answer": "The available recall evidence is marked UNKNOWN and does not establish whether Saffron Road Chicken Tikka Masala has ever been recalled.",
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Saffron Road Chicken Tikka Masala"
+            },
+            "success": true,
+            "result": {
+              "product_id": "saffronroad_chicken_tikka_10oz",
+              "name": "Chicken Tikka Masala",
+              "brand": "Saffron Road",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "saffronroad_chicken_tikka_10oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_9e04e2f8e5"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "No recall evidence is available for this product in benchmark_v1.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": "abstain"
+      },
+      "error": null
+    }
+  ],
+  "tools_used": [
+    "identify_product",
+    "get_recall_evidence"
+  ],
+  "evidence_ids": [
+    "ev_9e04e2f8e5"
+  ],
+  "final_status": "abstained",
+  "final_answer": "The available recall evidence is marked UNKNOWN and does not establish whether Saffron Road Chicken Tikka Masala has ever been recalled.",
+  "evaluation": null
+}

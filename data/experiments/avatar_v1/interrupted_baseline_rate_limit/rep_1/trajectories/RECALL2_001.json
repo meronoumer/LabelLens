@@ -1,0 +1,898 @@
+{
+  "run_id": "run_be3e54d6274c",
+  "query": "Was Chocolate Cherry Junebar batch L9999 recalled?",
+  "product_identifier": "junebar_chocolate_cherry_239",
+  "steps": [
+    {
+      "step_id": "step_9a874f2176",
+      "timestamp": "2026-11-29T21:31:31.299838+00:00",
+      "action": "run_started",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": null,
+      "state_after": {
+        "run_id": "run_be3e54d6274c",
+        "query": "Was Chocolate Cherry Junebar batch L9999 recalled?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 0,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_4a98467b60",
+      "timestamp": "2026-11-29T21:31:33.733120+00:00",
+      "action": "actor_decision: Resolve the product identity before checking recall evidence for batch L9999.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "identify_product",
+        "arguments": {
+          "query": "Chocolate Cherry Junebar"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_be3e54d6274c",
+        "query": "Was Chocolate Cherry Junebar batch L9999 recalled?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_be3e54d6274c",
+        "query": "Was Chocolate Cherry Junebar batch L9999 recalled?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_9c25b29b6b",
+      "timestamp": "2026-11-29T21:31:33.735204+00:00",
+      "action": "tool_call: identify_product",
+      "tool_name": "identify_product",
+      "tool_input": {
+        "product_query": "Chocolate Cherry Junebar"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "product": {
+            "product_id": "junebar_chocolate_cherry_239",
+            "name": "Chocolate Cherry",
+            "brand": "Junebar",
+            "barcode": null
+          }
+        },
+        "error": null
+      },
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_be3e54d6274c",
+        "query": "Was Chocolate Cherry Junebar batch L9999 recalled?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_be3e54d6274c",
+        "query": "Was Chocolate Cherry Junebar batch L9999 recalled?",
+        "product_identifier": "junebar_chocolate_cherry_239",
+        "resolved_product": {
+          "product_id": "junebar_chocolate_cherry_239",
+          "name": "Chocolate Cherry",
+          "brand": "Junebar",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Chocolate Cherry Junebar"
+            },
+            "success": true,
+            "result": {
+              "product_id": "junebar_chocolate_cherry_239",
+              "name": "Chocolate Cherry",
+              "brand": "Junebar",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_3ffbfb7d65",
+      "timestamp": "2026-11-29T21:31:35.329809+00:00",
+      "action": "actor_decision: Retrieve recall evidence for the resolved Junebar Chocolate Cherry product, narrowed to batch L9999.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "get_recall_evidence",
+        "arguments": {
+          "product_id": "junebar_chocolate_cherry_239",
+          "batch": "L9999"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_be3e54d6274c",
+        "query": "Was Chocolate Cherry Junebar batch L9999 recalled?",
+        "product_identifier": "junebar_chocolate_cherry_239",
+        "resolved_product": {
+          "product_id": "junebar_chocolate_cherry_239",
+          "name": "Chocolate Cherry",
+          "brand": "Junebar",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Chocolate Cherry Junebar"
+            },
+            "success": true,
+            "result": {
+              "product_id": "junebar_chocolate_cherry_239",
+              "name": "Chocolate Cherry",
+              "brand": "Junebar",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_be3e54d6274c",
+        "query": "Was Chocolate Cherry Junebar batch L9999 recalled?",
+        "product_identifier": "junebar_chocolate_cherry_239",
+        "resolved_product": {
+          "product_id": "junebar_chocolate_cherry_239",
+          "name": "Chocolate Cherry",
+          "brand": "Junebar",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Chocolate Cherry Junebar"
+            },
+            "success": true,
+            "result": {
+              "product_id": "junebar_chocolate_cherry_239",
+              "name": "Chocolate Cherry",
+              "brand": "Junebar",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_9ea7612ddc",
+      "timestamp": "2026-11-29T21:31:35.332246+00:00",
+      "action": "tool_call: get_recall_evidence",
+      "tool_name": "get_recall_evidence",
+      "tool_input": {
+        "product_id": "junebar_chocolate_cherry_239",
+        "batch": "L9999"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "evidence": [
+            {
+              "evidence_id": "ev_9b3e2a148d",
+              "claim_type": "recall",
+              "value": "Batch 'L9999' is not confirmed either way against the recorded example batches.",
+              "status": "UNKNOWN",
+              "product_id": "junebar_chocolate_cherry_239",
+              "source_name": "U.S. FDA",
+              "source_type": "regulator",
+              "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/junebar-issues-allergy-alert-undeclared-milk-and-soy-chocolate-cherry-and-peanut-butter-chocolate",
+              "tool_name": "get_recall_evidence",
+              "retrieved_at": "2026-11-29T21:31:35.331445+00:00",
+              "raw_data": {
+                "evidence_id": "recall_junebar_001",
+                "product_id": "junebar_chocolate_cherry_239",
+                "claim_type": "recall",
+                "status": "SUPPORTED",
+                "recall_found": true,
+                "active": false,
+                "reason": "Undeclared milk and soy",
+                "scope": {
+                  "batch_sensitive": true,
+                  "example_affected_batch_labels": [
+                    "L1300",
+                    "L1301"
+                  ]
+                },
+                "source": {
+                  "organization": "U.S. FDA",
+                  "source_type": "regulator",
+                  "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/junebar-issues-allergy-alert-undeclared-milk-and-soy-chocolate-cherry-and-peanut-butter-chocolate",
+                  "retrieved_at": "2026-11-02"
+                }
+              }
+            }
+          ]
+        },
+        "error": null
+      },
+      "evidence_ids_created": [
+        "ev_9b3e2a148d"
+      ],
+      "state_before": {
+        "run_id": "run_be3e54d6274c",
+        "query": "Was Chocolate Cherry Junebar batch L9999 recalled?",
+        "product_identifier": "junebar_chocolate_cherry_239",
+        "resolved_product": {
+          "product_id": "junebar_chocolate_cherry_239",
+          "name": "Chocolate Cherry",
+          "brand": "Junebar",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Chocolate Cherry Junebar"
+            },
+            "success": true,
+            "result": {
+              "product_id": "junebar_chocolate_cherry_239",
+              "name": "Chocolate Cherry",
+              "brand": "Junebar",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_be3e54d6274c",
+        "query": "Was Chocolate Cherry Junebar batch L9999 recalled?",
+        "product_identifier": "junebar_chocolate_cherry_239",
+        "resolved_product": {
+          "product_id": "junebar_chocolate_cherry_239",
+          "name": "Chocolate Cherry",
+          "brand": "Junebar",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_9b3e2a148d",
+            "claim_type": "recall",
+            "value": "Batch 'L9999' is not confirmed either way against the recorded example batches.",
+            "status": "UNKNOWN",
+            "product_id": "junebar_chocolate_cherry_239",
+            "source_name": "U.S. FDA",
+            "source_type": "regulator",
+            "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/junebar-issues-allergy-alert-undeclared-milk-and-soy-chocolate-cherry-and-peanut-butter-chocolate",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-29T21:31:35.331445+00:00",
+            "raw_data": {
+              "evidence_id": "recall_junebar_001",
+              "product_id": "junebar_chocolate_cherry_239",
+              "claim_type": "recall",
+              "status": "SUPPORTED",
+              "recall_found": true,
+              "active": false,
+              "reason": "Undeclared milk and soy",
+              "scope": {
+                "batch_sensitive": true,
+                "example_affected_batch_labels": [
+                  "L1300",
+                  "L1301"
+                ]
+              },
+              "source": {
+                "organization": "U.S. FDA",
+                "source_type": "regulator",
+                "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/junebar-issues-allergy-alert-undeclared-milk-and-soy-chocolate-cherry-and-peanut-butter-chocolate",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Chocolate Cherry Junebar"
+            },
+            "success": true,
+            "result": {
+              "product_id": "junebar_chocolate_cherry_239",
+              "name": "Chocolate Cherry",
+              "brand": "Junebar",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "junebar_chocolate_cherry_239",
+              "batch": "L9999"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_9b3e2a148d"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "Batch 'L9999' is not confirmed either way against the recorded example batches.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_7a3aa08910",
+      "timestamp": "2026-11-29T21:31:37.552434+00:00",
+      "action": "actor_decision: The available batch-specific recall evidence is inconclusive, so a definite answer cannot be supported.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "abstain",
+        "arguments": {
+          "reason": "The recall lookup reports that batch L9999 is not confirmed either way against the recorded example batches."
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_be3e54d6274c",
+        "query": "Was Chocolate Cherry Junebar batch L9999 recalled?",
+        "product_identifier": "junebar_chocolate_cherry_239",
+        "resolved_product": {
+          "product_id": "junebar_chocolate_cherry_239",
+          "name": "Chocolate Cherry",
+          "brand": "Junebar",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_9b3e2a148d",
+            "claim_type": "recall",
+            "value": "Batch 'L9999' is not confirmed either way against the recorded example batches.",
+            "status": "UNKNOWN",
+            "product_id": "junebar_chocolate_cherry_239",
+            "source_name": "U.S. FDA",
+            "source_type": "regulator",
+            "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/junebar-issues-allergy-alert-undeclared-milk-and-soy-chocolate-cherry-and-peanut-butter-chocolate",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-29T21:31:35.331445+00:00",
+            "raw_data": {
+              "evidence_id": "recall_junebar_001",
+              "product_id": "junebar_chocolate_cherry_239",
+              "claim_type": "recall",
+              "status": "SUPPORTED",
+              "recall_found": true,
+              "active": false,
+              "reason": "Undeclared milk and soy",
+              "scope": {
+                "batch_sensitive": true,
+                "example_affected_batch_labels": [
+                  "L1300",
+                  "L1301"
+                ]
+              },
+              "source": {
+                "organization": "U.S. FDA",
+                "source_type": "regulator",
+                "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/junebar-issues-allergy-alert-undeclared-milk-and-soy-chocolate-cherry-and-peanut-butter-chocolate",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Chocolate Cherry Junebar"
+            },
+            "success": true,
+            "result": {
+              "product_id": "junebar_chocolate_cherry_239",
+              "name": "Chocolate Cherry",
+              "brand": "Junebar",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "junebar_chocolate_cherry_239",
+              "batch": "L9999"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_9b3e2a148d"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "Batch 'L9999' is not confirmed either way against the recorded example batches.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_be3e54d6274c",
+        "query": "Was Chocolate Cherry Junebar batch L9999 recalled?",
+        "product_identifier": "junebar_chocolate_cherry_239",
+        "resolved_product": {
+          "product_id": "junebar_chocolate_cherry_239",
+          "name": "Chocolate Cherry",
+          "brand": "Junebar",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_9b3e2a148d",
+            "claim_type": "recall",
+            "value": "Batch 'L9999' is not confirmed either way against the recorded example batches.",
+            "status": "UNKNOWN",
+            "product_id": "junebar_chocolate_cherry_239",
+            "source_name": "U.S. FDA",
+            "source_type": "regulator",
+            "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/junebar-issues-allergy-alert-undeclared-milk-and-soy-chocolate-cherry-and-peanut-butter-chocolate",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-29T21:31:35.331445+00:00",
+            "raw_data": {
+              "evidence_id": "recall_junebar_001",
+              "product_id": "junebar_chocolate_cherry_239",
+              "claim_type": "recall",
+              "status": "SUPPORTED",
+              "recall_found": true,
+              "active": false,
+              "reason": "Undeclared milk and soy",
+              "scope": {
+                "batch_sensitive": true,
+                "example_affected_batch_labels": [
+                  "L1300",
+                  "L1301"
+                ]
+              },
+              "source": {
+                "organization": "U.S. FDA",
+                "source_type": "regulator",
+                "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/junebar-issues-allergy-alert-undeclared-milk-and-soy-chocolate-cherry-and-peanut-butter-chocolate",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Chocolate Cherry Junebar"
+            },
+            "success": true,
+            "result": {
+              "product_id": "junebar_chocolate_cherry_239",
+              "name": "Chocolate Cherry",
+              "brand": "Junebar",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "junebar_chocolate_cherry_239",
+              "batch": "L9999"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_9b3e2a148d"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "Batch 'L9999' is not confirmed either way against the recorded example batches.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_f1b1d00350",
+      "timestamp": "2026-11-29T21:31:37.552626+00:00",
+      "action": "abstain",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_be3e54d6274c",
+        "query": "Was Chocolate Cherry Junebar batch L9999 recalled?",
+        "product_identifier": "junebar_chocolate_cherry_239",
+        "resolved_product": {
+          "product_id": "junebar_chocolate_cherry_239",
+          "name": "Chocolate Cherry",
+          "brand": "Junebar",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_9b3e2a148d",
+            "claim_type": "recall",
+            "value": "Batch 'L9999' is not confirmed either way against the recorded example batches.",
+            "status": "UNKNOWN",
+            "product_id": "junebar_chocolate_cherry_239",
+            "source_name": "U.S. FDA",
+            "source_type": "regulator",
+            "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/junebar-issues-allergy-alert-undeclared-milk-and-soy-chocolate-cherry-and-peanut-butter-chocolate",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-29T21:31:35.331445+00:00",
+            "raw_data": {
+              "evidence_id": "recall_junebar_001",
+              "product_id": "junebar_chocolate_cherry_239",
+              "claim_type": "recall",
+              "status": "SUPPORTED",
+              "recall_found": true,
+              "active": false,
+              "reason": "Undeclared milk and soy",
+              "scope": {
+                "batch_sensitive": true,
+                "example_affected_batch_labels": [
+                  "L1300",
+                  "L1301"
+                ]
+              },
+              "source": {
+                "organization": "U.S. FDA",
+                "source_type": "regulator",
+                "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/junebar-issues-allergy-alert-undeclared-milk-and-soy-chocolate-cherry-and-peanut-butter-chocolate",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Chocolate Cherry Junebar"
+            },
+            "success": true,
+            "result": {
+              "product_id": "junebar_chocolate_cherry_239",
+              "name": "Chocolate Cherry",
+              "brand": "Junebar",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "junebar_chocolate_cherry_239",
+              "batch": "L9999"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_9b3e2a148d"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "Batch 'L9999' is not confirmed either way against the recorded example batches.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_be3e54d6274c",
+        "query": "Was Chocolate Cherry Junebar batch L9999 recalled?",
+        "product_identifier": "junebar_chocolate_cherry_239",
+        "resolved_product": {
+          "product_id": "junebar_chocolate_cherry_239",
+          "name": "Chocolate Cherry",
+          "brand": "Junebar",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_recall_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_9b3e2a148d",
+            "claim_type": "recall",
+            "value": "Batch 'L9999' is not confirmed either way against the recorded example batches.",
+            "status": "UNKNOWN",
+            "product_id": "junebar_chocolate_cherry_239",
+            "source_name": "U.S. FDA",
+            "source_type": "regulator",
+            "source_reference": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/junebar-issues-allergy-alert-undeclared-milk-and-soy-chocolate-cherry-and-peanut-butter-chocolate",
+            "tool_name": "get_recall_evidence",
+            "retrieved_at": "2026-11-29T21:31:35.331445+00:00",
+            "raw_data": {
+              "evidence_id": "recall_junebar_001",
+              "product_id": "junebar_chocolate_cherry_239",
+              "claim_type": "recall",
+              "status": "SUPPORTED",
+              "recall_found": true,
+              "active": false,
+              "reason": "Undeclared milk and soy",
+              "scope": {
+                "batch_sensitive": true,
+                "example_affected_batch_labels": [
+                  "L1300",
+                  "L1301"
+                ]
+              },
+              "source": {
+                "organization": "U.S. FDA",
+                "source_type": "regulator",
+                "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/junebar-issues-allergy-alert-undeclared-milk-and-soy-chocolate-cherry-and-peanut-butter-chocolate",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [
+          "The recall lookup reports that batch L9999 is not confirmed either way against the recorded example batches."
+        ],
+        "conflicts": [],
+        "status": "abstained",
+        "final_answer": "The recall lookup reports that batch L9999 is not confirmed either way against the recorded example batches.",
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Chocolate Cherry Junebar"
+            },
+            "success": true,
+            "result": {
+              "product_id": "junebar_chocolate_cherry_239",
+              "name": "Chocolate Cherry",
+              "brand": "Junebar",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_recall_evidence",
+            "arguments": {
+              "product_id": "junebar_chocolate_cherry_239",
+              "batch": "L9999"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_9b3e2a148d"
+            ],
+            "evidence": [
+              {
+                "claim_type": "recall",
+                "value": "Batch 'L9999' is not confirmed either way against the recorded example batches.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": "abstain"
+      },
+      "error": null
+    }
+  ],
+  "tools_used": [
+    "identify_product",
+    "get_recall_evidence"
+  ],
+  "evidence_ids": [
+    "ev_9b3e2a148d"
+  ],
+  "final_status": "abstained",
+  "final_answer": "The recall lookup reports that batch L9999 is not confirmed either way against the recorded example batches.",
+  "evaluation": null
+}

@@ -1,0 +1,31 @@
+{
+  "total_cases": 8,
+  "scored_cases": 0,
+  "infrastructure_error_cases": 8,
+  "infrastructure_error_case_ids": [
+    "RECALL2_001",
+    "RECALL2_002",
+    "RECALL2_003",
+    "RECALL2_004",
+    "RECALL2_005",
+    "ALLERGEN2_001",
+    "CERT2_001",
+    "ALLERGEN2_002"
+  ],
+  "outcome_correct_rate": null,
+  "abstention_correct_rate": null,
+  "product_id_correct_rate": null,
+  "recall_parameters_correct_rate": null,
+  "dependency_order_satisfied_rate": null,
+  "mean_required_tool_recall": null,
+  "mean_evidence_coverage": null,
+  "total_unnecessary_tool_calls": 0,
+  "total_repeated_tool_calls": 0,
+  "total_exact_duplicate_calls": 0,
+  "total_tool_calls_across_cases": 0,
+  "total_trajectory_steps_across_cases": 0,
+  "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+  "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+  "category_breakdown": {},
+  "generated_at_utc": "2026-11-29T21:36:51.268784+00:00"
+}
