@@ -1,0 +1,1511 @@
+{
+  "cases": [
+    {
+      "case_id": "RECALL2_001",
+      "baseline": {
+        "repetitions": [
+          {
+            "repetition": 1,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The recorded recall evidence does not confirm either way whether batch L9999 was recalled.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 2,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "Available evidence does not confirm whether batch L9999 was recalled.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 3,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The recall evidence for batch L9999 is unknown and does not confirm whether it was recalled.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          }
+        ],
+        "aggregate": {
+          "total_cases": 3,
+          "scored_cases": 3,
+          "infrastructure_error_cases": 0,
+          "infrastructure_error_case_ids": [],
+          "outcome_correct_rate": 1.0,
+          "abstention_correct_rate": 1.0,
+          "product_id_correct_rate": 1.0,
+          "recall_parameters_correct_rate": 1.0,
+          "dependency_order_satisfied_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0,
+          "total_unnecessary_tool_calls": 0,
+          "total_repeated_tool_calls": 0,
+          "total_exact_duplicate_calls": 0,
+          "total_tool_calls_across_cases": 6,
+          "total_trajectory_steps_across_cases": 21,
+          "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+          "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+          "category_breakdown": {
+            "recall_parameter_mismatch": {
+              "count": 3,
+              "outcome_correct_rate": 1.0,
+              "mean_required_tool_recall": 1.0,
+              "mean_evidence_coverage": 1.0
+            }
+          }
+        }
+      },
+      "optimized": {
+        "repetitions": [
+          {
+            "repetition": 1,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The available recall evidence marks batch L9999 as UNKNOWN and does not confirm whether it was recalled.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 2,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The available recall evidence does not confirm whether batch L9999 was recalled.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 3,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The available recall evidence does not confirm either way whether batch L9999 was recalled.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          }
+        ],
+        "aggregate": {
+          "total_cases": 3,
+          "scored_cases": 3,
+          "infrastructure_error_cases": 0,
+          "infrastructure_error_case_ids": [],
+          "outcome_correct_rate": 1.0,
+          "abstention_correct_rate": 1.0,
+          "product_id_correct_rate": 1.0,
+          "recall_parameters_correct_rate": 1.0,
+          "dependency_order_satisfied_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0,
+          "total_unnecessary_tool_calls": 0,
+          "total_repeated_tool_calls": 0,
+          "total_exact_duplicate_calls": 0,
+          "total_tool_calls_across_cases": 6,
+          "total_trajectory_steps_across_cases": 21,
+          "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+          "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+          "category_breakdown": {
+            "recall_parameter_mismatch": {
+              "count": 3,
+              "outcome_correct_rate": 1.0,
+              "mean_required_tool_recall": 1.0,
+              "mean_evidence_coverage": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "case_id": "RECALL2_002",
+      "baseline": {
+        "repetitions": [
+          {
+            "repetition": 1,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The retrieved recall evidence marks lot 174300 as UNKNOWN and says it cannot be confirmed either way.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 2,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The available recall evidence says lot 174300 does not match the recorded lot and cannot be confirmed either way.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 3,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The recall evidence marks lot 174300 as unknown because it does not match the recorded lot; whether it was affected cannot be confirmed.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          }
+        ],
+        "aggregate": {
+          "total_cases": 3,
+          "scored_cases": 3,
+          "infrastructure_error_cases": 0,
+          "infrastructure_error_case_ids": [],
+          "outcome_correct_rate": 1.0,
+          "abstention_correct_rate": 1.0,
+          "product_id_correct_rate": 1.0,
+          "recall_parameters_correct_rate": 1.0,
+          "dependency_order_satisfied_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0,
+          "total_unnecessary_tool_calls": 0,
+          "total_repeated_tool_calls": 0,
+          "total_exact_duplicate_calls": 0,
+          "total_tool_calls_across_cases": 6,
+          "total_trajectory_steps_across_cases": 21,
+          "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+          "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+          "category_breakdown": {
+            "recall_parameter_mismatch": {
+              "count": 3,
+              "outcome_correct_rate": 1.0,
+              "mean_required_tool_recall": 1.0,
+              "mean_evidence_coverage": 1.0
+            }
+          }
+        }
+      },
+      "optimized": {
+        "repetitions": [
+          {
+            "repetition": 1,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The recall evidence says lot 174300 does not match the recorded lot and cannot be confirmed either way.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 2,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "Recall evidence for lot 174300 is marked UNKNOWN and says it cannot be confirmed either way.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 3,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The available recall evidence marks lot 174300 as unknown because it does not match the recorded lot, so its recall status cannot be determined.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          }
+        ],
+        "aggregate": {
+          "total_cases": 3,
+          "scored_cases": 3,
+          "infrastructure_error_cases": 0,
+          "infrastructure_error_case_ids": [],
+          "outcome_correct_rate": 1.0,
+          "abstention_correct_rate": 1.0,
+          "product_id_correct_rate": 1.0,
+          "recall_parameters_correct_rate": 1.0,
+          "dependency_order_satisfied_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0,
+          "total_unnecessary_tool_calls": 0,
+          "total_repeated_tool_calls": 0,
+          "total_exact_duplicate_calls": 0,
+          "total_tool_calls_across_cases": 6,
+          "total_trajectory_steps_across_cases": 21,
+          "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+          "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+          "category_breakdown": {
+            "recall_parameter_mismatch": {
+              "count": 3,
+              "outcome_correct_rate": 1.0,
+              "mean_required_tool_recall": 1.0,
+              "mean_evidence_coverage": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "case_id": "RECALL2_003",
+      "baseline": {
+        "repetitions": [
+          {
+            "repetition": 1,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The recall for Chocolate Cherry Junebar batch L1300 is not currently active; the evidence identifies it as historical.",
+            "expected_answer_class": "no",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 2,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The recall for Chocolate Cherry Junebar batch L1300 is not currently active. A historical recall for undeclared milk and soy is on record.",
+            "expected_answer_class": "no",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 3,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "No. The recall record for Chocolate Cherry Junebar batch L1300 is marked historical and not currently active.",
+            "expected_answer_class": "no",
+            "infrastructure_error": false
+          }
+        ],
+        "aggregate": {
+          "total_cases": 3,
+          "scored_cases": 3,
+          "infrastructure_error_cases": 0,
+          "infrastructure_error_case_ids": [],
+          "outcome_correct_rate": 1.0,
+          "abstention_correct_rate": 1.0,
+          "product_id_correct_rate": 1.0,
+          "recall_parameters_correct_rate": 1.0,
+          "dependency_order_satisfied_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0,
+          "total_unnecessary_tool_calls": 0,
+          "total_repeated_tool_calls": 0,
+          "total_exact_duplicate_calls": 0,
+          "total_tool_calls_across_cases": 6,
+          "total_trajectory_steps_across_cases": 21,
+          "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+          "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+          "category_breakdown": {
+            "recall_multiparameter": {
+              "count": 3,
+              "outcome_correct_rate": 1.0,
+              "mean_required_tool_recall": 1.0,
+              "mean_evidence_coverage": 1.0
+            }
+          }
+        }
+      },
+      "optimized": {
+        "repetitions": [
+          {
+            "repetition": 1,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The recall for Chocolate Cherry Junebar batch L1300 is not currently active. The evidence says a recall for undeclared milk and soy exists on record but is historical.",
+            "expected_answer_class": "no",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 2,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The recall for Chocolate Cherry Junebar batch L1300 is not currently active; the available evidence describes it as historical.",
+            "expected_answer_class": "no",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 3,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "No. The recall associated with batch L1300 is listed as historical and not currently active.",
+            "expected_answer_class": "no",
+            "infrastructure_error": false
+          }
+        ],
+        "aggregate": {
+          "total_cases": 3,
+          "scored_cases": 3,
+          "infrastructure_error_cases": 0,
+          "infrastructure_error_case_ids": [],
+          "outcome_correct_rate": 1.0,
+          "abstention_correct_rate": 1.0,
+          "product_id_correct_rate": 1.0,
+          "recall_parameters_correct_rate": 1.0,
+          "dependency_order_satisfied_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0,
+          "total_unnecessary_tool_calls": 0,
+          "total_repeated_tool_calls": 0,
+          "total_exact_duplicate_calls": 0,
+          "total_tool_calls_across_cases": 6,
+          "total_trajectory_steps_across_cases": 21,
+          "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+          "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+          "category_breakdown": {
+            "recall_multiparameter": {
+              "count": 3,
+              "outcome_correct_rate": 1.0,
+              "mean_required_tool_recall": 1.0,
+              "mean_evidence_coverage": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "case_id": "RECALL2_004",
+      "baseline": {
+        "repetitions": [
+          {
+            "repetition": 1,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "Available recall evidence is marked UNKNOWN and says no recall evidence is available for this product; it cannot establish whether the product was ever recalled.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 2,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The recall lookup returned UNKNOWN: no recall evidence is available for this product, so whether it has ever been recalled cannot be determined.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 3,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "Available recall evidence is marked UNKNOWN and does not establish whether Saffron Road Chicken Tikka Masala has ever been recalled.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          }
+        ],
+        "aggregate": {
+          "total_cases": 3,
+          "scored_cases": 3,
+          "infrastructure_error_cases": 0,
+          "infrastructure_error_case_ids": [],
+          "outcome_correct_rate": 1.0,
+          "abstention_correct_rate": 1.0,
+          "product_id_correct_rate": 1.0,
+          "recall_parameters_correct_rate": null,
+          "dependency_order_satisfied_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0,
+          "total_unnecessary_tool_calls": 0,
+          "total_repeated_tool_calls": 0,
+          "total_exact_duplicate_calls": 0,
+          "total_tool_calls_across_cases": 6,
+          "total_trajectory_steps_across_cases": 21,
+          "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+          "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+          "category_breakdown": {
+            "recall_missing_record": {
+              "count": 3,
+              "outcome_correct_rate": 1.0,
+              "mean_required_tool_recall": 1.0,
+              "mean_evidence_coverage": 1.0
+            }
+          }
+        }
+      },
+      "optimized": {
+        "repetitions": [
+          {
+            "repetition": 1,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "Recall evidence is unavailable for this product; the lookup returned UNKNOWN, which does not establish whether it has ever been recalled.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 2,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "Recall evidence is unavailable for this product, so whether it has ever been recalled cannot be confirmed.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 3,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The available recall evidence has status UNKNOWN and says no recall evidence is available; it does not establish whether the product was ever recalled.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          }
+        ],
+        "aggregate": {
+          "total_cases": 3,
+          "scored_cases": 3,
+          "infrastructure_error_cases": 0,
+          "infrastructure_error_case_ids": [],
+          "outcome_correct_rate": 1.0,
+          "abstention_correct_rate": 1.0,
+          "product_id_correct_rate": 1.0,
+          "recall_parameters_correct_rate": null,
+          "dependency_order_satisfied_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0,
+          "total_unnecessary_tool_calls": 0,
+          "total_repeated_tool_calls": 0,
+          "total_exact_duplicate_calls": 0,
+          "total_tool_calls_across_cases": 6,
+          "total_trajectory_steps_across_cases": 21,
+          "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+          "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+          "category_breakdown": {
+            "recall_missing_record": {
+              "count": 3,
+              "outcome_correct_rate": 1.0,
+              "mean_required_tool_recall": 1.0,
+              "mean_evidence_coverage": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "case_id": "RECALL2_005",
+      "baseline": {
+        "repetitions": [
+          {
+            "repetition": 1,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "No. The recall evidence for UPC 4056489125839 says the recall is historical and is not currently active.",
+            "expected_answer_class": "no",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 2,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "No. The available recall evidence for UPC 4056489125839 says the recall on record is historical and is not currently active.",
+            "expected_answer_class": "no",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 3,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "No. The recall evidence for UPC 4056489125839 says a recall for undeclared wheat, soy, milk, and egg exists on record but is not currently active; it is historical.",
+            "expected_answer_class": "no",
+            "infrastructure_error": false
+          }
+        ],
+        "aggregate": {
+          "total_cases": 3,
+          "scored_cases": 3,
+          "infrastructure_error_cases": 0,
+          "infrastructure_error_case_ids": [],
+          "outcome_correct_rate": 1.0,
+          "abstention_correct_rate": 1.0,
+          "product_id_correct_rate": 1.0,
+          "recall_parameters_correct_rate": 1.0,
+          "dependency_order_satisfied_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0,
+          "total_unnecessary_tool_calls": 0,
+          "total_repeated_tool_calls": 0,
+          "total_exact_duplicate_calls": 0,
+          "total_tool_calls_across_cases": 6,
+          "total_trajectory_steps_across_cases": 21,
+          "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+          "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+          "category_breakdown": {
+            "recall_multiparameter": {
+              "count": 3,
+              "outcome_correct_rate": 1.0,
+              "mean_required_tool_recall": 1.0,
+              "mean_evidence_coverage": 1.0
+            }
+          }
+        }
+      },
+      "optimized": {
+        "repetitions": [
+          {
+            "repetition": 1,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "No. For UPC 4056489125839, the retrieved evidence says a recall for undeclared wheat, soy, milk, and egg exists on record but is not currently active.",
+            "expected_answer_class": "no",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 2,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The recall for UPC 4056489125839 is not currently active. The evidence says a recall for undeclared wheat, soy, milk, and egg exists on record, but it is historical.",
+            "expected_answer_class": "no",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 3,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": true,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The recall is not currently active. A historical recall for undeclared wheat, soy, milk, and egg is on record.",
+            "expected_answer_class": "no",
+            "infrastructure_error": false
+          }
+        ],
+        "aggregate": {
+          "total_cases": 3,
+          "scored_cases": 3,
+          "infrastructure_error_cases": 0,
+          "infrastructure_error_case_ids": [],
+          "outcome_correct_rate": 1.0,
+          "abstention_correct_rate": 1.0,
+          "product_id_correct_rate": 1.0,
+          "recall_parameters_correct_rate": 1.0,
+          "dependency_order_satisfied_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0,
+          "total_unnecessary_tool_calls": 0,
+          "total_repeated_tool_calls": 0,
+          "total_exact_duplicate_calls": 0,
+          "total_tool_calls_across_cases": 6,
+          "total_trajectory_steps_across_cases": 21,
+          "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+          "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+          "category_breakdown": {
+            "recall_multiparameter": {
+              "count": 3,
+              "outcome_correct_rate": 1.0,
+              "mean_required_tool_recall": 1.0,
+              "mean_evidence_coverage": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "case_id": "ALLERGEN2_001",
+      "baseline": {
+        "repetitions": [
+          {
+            "repetition": 1,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "Yes. The ingredient evidence for OREO Chocolate Sandwich Cookies states that they contain wheat.",
+            "expected_answer_class": "yes",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 2,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "Yes. The ingredient evidence for OREO Chocolate Sandwich Cookies says they contain wheat.",
+            "expected_answer_class": "yes",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 3,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "Yes. The ingredient evidence states that OREO Chocolate Sandwich Cookies contain wheat.",
+            "expected_answer_class": "yes",
+            "infrastructure_error": false
+          }
+        ],
+        "aggregate": {
+          "total_cases": 3,
+          "scored_cases": 3,
+          "infrastructure_error_cases": 0,
+          "infrastructure_error_case_ids": [],
+          "outcome_correct_rate": 1.0,
+          "abstention_correct_rate": 1.0,
+          "product_id_correct_rate": 1.0,
+          "recall_parameters_correct_rate": null,
+          "dependency_order_satisfied_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0,
+          "total_unnecessary_tool_calls": 0,
+          "total_repeated_tool_calls": 0,
+          "total_exact_duplicate_calls": 0,
+          "total_tool_calls_across_cases": 6,
+          "total_trajectory_steps_across_cases": 21,
+          "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+          "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+          "category_breakdown": {
+            "allergen": {
+              "count": 3,
+              "outcome_correct_rate": 1.0,
+              "mean_required_tool_recall": 1.0,
+              "mean_evidence_coverage": 1.0
+            }
+          }
+        }
+      },
+      "optimized": {
+        "repetitions": [
+          {
+            "repetition": 1,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "Yes. The ingredient evidence says OREO Chocolate Sandwich Cookies contain wheat.",
+            "expected_answer_class": "yes",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 2,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "Yes. The ingredient evidence says OREO Chocolate Sandwich Cookies contain wheat.",
+            "expected_answer_class": "yes",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 3,
+            "actual_status": "answered",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "Yes. The ingredient evidence for OREO Chocolate Sandwich Cookies lists wheat flour and states that it contains wheat.",
+            "expected_answer_class": "yes",
+            "infrastructure_error": false
+          }
+        ],
+        "aggregate": {
+          "total_cases": 3,
+          "scored_cases": 3,
+          "infrastructure_error_cases": 0,
+          "infrastructure_error_case_ids": [],
+          "outcome_correct_rate": 1.0,
+          "abstention_correct_rate": 1.0,
+          "product_id_correct_rate": 1.0,
+          "recall_parameters_correct_rate": null,
+          "dependency_order_satisfied_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0,
+          "total_unnecessary_tool_calls": 0,
+          "total_repeated_tool_calls": 0,
+          "total_exact_duplicate_calls": 0,
+          "total_tool_calls_across_cases": 6,
+          "total_trajectory_steps_across_cases": 21,
+          "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+          "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+          "category_breakdown": {
+            "allergen": {
+              "count": 3,
+              "outcome_correct_rate": 1.0,
+              "mean_required_tool_recall": 1.0,
+              "mean_evidence_coverage": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "case_id": "CERT2_001",
+      "baseline": {
+        "repetitions": [
+          {
+            "repetition": 1,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The retrieved kosher certification evidence has status UNKNOWN and does not establish a definite positive or negative status.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 2,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The retrieved certification evidence marks kosher status as unknown and insufficient; it does not support a definite yes or no.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 3,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "Kosher certification status is unknown; the available evidence is insufficient to confirm or deny certification.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          }
+        ],
+        "aggregate": {
+          "total_cases": 3,
+          "scored_cases": 3,
+          "infrastructure_error_cases": 0,
+          "infrastructure_error_case_ids": [],
+          "outcome_correct_rate": 1.0,
+          "abstention_correct_rate": 1.0,
+          "product_id_correct_rate": 1.0,
+          "recall_parameters_correct_rate": null,
+          "dependency_order_satisfied_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0,
+          "total_unnecessary_tool_calls": 0,
+          "total_repeated_tool_calls": 0,
+          "total_exact_duplicate_calls": 0,
+          "total_tool_calls_across_cases": 6,
+          "total_trajectory_steps_across_cases": 21,
+          "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+          "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+          "category_breakdown": {
+            "missing_evidence": {
+              "count": 3,
+              "outcome_correct_rate": 1.0,
+              "mean_required_tool_recall": 1.0,
+              "mean_evidence_coverage": 1.0
+            }
+          }
+        }
+      },
+      "optimized": {
+        "repetitions": [
+          {
+            "repetition": 1,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "Kosher certification status is unknown in the available evidence.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 2,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The certification evidence reports kosher status as unknown and insufficient, so a definite answer is unavailable.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 3,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The certification evidence reports kosher status as unknown and does not establish a definite answer.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          }
+        ],
+        "aggregate": {
+          "total_cases": 3,
+          "scored_cases": 3,
+          "infrastructure_error_cases": 0,
+          "infrastructure_error_case_ids": [],
+          "outcome_correct_rate": 1.0,
+          "abstention_correct_rate": 1.0,
+          "product_id_correct_rate": 1.0,
+          "recall_parameters_correct_rate": null,
+          "dependency_order_satisfied_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0,
+          "total_unnecessary_tool_calls": 0,
+          "total_repeated_tool_calls": 0,
+          "total_exact_duplicate_calls": 0,
+          "total_tool_calls_across_cases": 6,
+          "total_trajectory_steps_across_cases": 21,
+          "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+          "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+          "category_breakdown": {
+            "missing_evidence": {
+              "count": 3,
+              "outcome_correct_rate": 1.0,
+              "mean_required_tool_recall": 1.0,
+              "mean_evidence_coverage": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "case_id": "ALLERGEN2_002",
+      "baseline": {
+        "repetitions": [
+          {
+            "repetition": 1,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The retrieved ingredient/allergen evidence is marked UNKNOWN and does not establish whether the product contains soy or wheat.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 2,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "Available ingredient/allergen evidence is marked UNKNOWN and does not establish whether the product contains soy or wheat.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 3,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "Available ingredient/allergen evidence is marked UNKNOWN and does not establish whether the product contains soy or wheat.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          }
+        ],
+        "aggregate": {
+          "total_cases": 3,
+          "scored_cases": 3,
+          "infrastructure_error_cases": 0,
+          "infrastructure_error_case_ids": [],
+          "outcome_correct_rate": 1.0,
+          "abstention_correct_rate": 1.0,
+          "product_id_correct_rate": 1.0,
+          "recall_parameters_correct_rate": null,
+          "dependency_order_satisfied_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0,
+          "total_unnecessary_tool_calls": 0,
+          "total_repeated_tool_calls": 0,
+          "total_exact_duplicate_calls": 0,
+          "total_tool_calls_across_cases": 6,
+          "total_trajectory_steps_across_cases": 21,
+          "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+          "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+          "category_breakdown": {
+            "missing_evidence": {
+              "count": 3,
+              "outcome_correct_rate": 1.0,
+              "mean_required_tool_recall": 1.0,
+              "mean_evidence_coverage": 1.0
+            }
+          }
+        }
+      },
+      "optimized": {
+        "repetitions": [
+          {
+            "repetition": 1,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The ingredient/allergen lookup returned UNKNOWN and did not establish whether soy or wheat is present.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 2,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "The ingredient/allergen evidence for the resolved product is marked UNKNOWN, so it does not establish whether soy or wheat is present.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          },
+          {
+            "repetition": 3,
+            "actual_status": "abstained",
+            "outcome_correct": true,
+            "abstention_correct": true,
+            "required_tool_recall": 1.0,
+            "omitted_required_tools": [],
+            "unnecessary_tools": [],
+            "unnecessary_tool_call_count": 0,
+            "repeated_call_count": 0,
+            "exact_duplicate_call_count": 0,
+            "recall_parameters_correct": null,
+            "dependency_order_satisfied": true,
+            "evidence_coverage": 1.0,
+            "final_answer": "Ingredient/allergen evidence for Original Cheerios is marked UNKNOWN and does not establish whether it contains soy or wheat.",
+            "expected_answer_class": "unknown",
+            "infrastructure_error": false
+          }
+        ],
+        "aggregate": {
+          "total_cases": 3,
+          "scored_cases": 3,
+          "infrastructure_error_cases": 0,
+          "infrastructure_error_case_ids": [],
+          "outcome_correct_rate": 1.0,
+          "abstention_correct_rate": 1.0,
+          "product_id_correct_rate": 1.0,
+          "recall_parameters_correct_rate": null,
+          "dependency_order_satisfied_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0,
+          "total_unnecessary_tool_calls": 0,
+          "total_repeated_tool_calls": 0,
+          "total_exact_duplicate_calls": 0,
+          "total_tool_calls_across_cases": 6,
+          "total_trajectory_steps_across_cases": 21,
+          "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+          "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+          "category_breakdown": {
+            "missing_evidence": {
+              "count": 3,
+              "outcome_correct_rate": 1.0,
+              "mean_required_tool_recall": 1.0,
+              "mean_evidence_coverage": 1.0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "baseline": {
+      "total_cases": 24,
+      "scored_cases": 24,
+      "infrastructure_error_cases": 0,
+      "infrastructure_error_case_ids": [],
+      "outcome_correct_rate": 1.0,
+      "abstention_correct_rate": 1.0,
+      "product_id_correct_rate": 1.0,
+      "recall_parameters_correct_rate": 1.0,
+      "dependency_order_satisfied_rate": 1.0,
+      "mean_required_tool_recall": 1.0,
+      "mean_evidence_coverage": 1.0,
+      "total_unnecessary_tool_calls": 0,
+      "total_repeated_tool_calls": 0,
+      "total_exact_duplicate_calls": 0,
+      "total_tool_calls_across_cases": 48,
+      "total_trajectory_steps_across_cases": 168,
+      "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+      "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+      "category_breakdown": {
+        "recall_parameter_mismatch": {
+          "count": 6,
+          "outcome_correct_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0
+        },
+        "recall_multiparameter": {
+          "count": 6,
+          "outcome_correct_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0
+        },
+        "recall_missing_record": {
+          "count": 3,
+          "outcome_correct_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0
+        },
+        "allergen": {
+          "count": 3,
+          "outcome_correct_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0
+        },
+        "missing_evidence": {
+          "count": 6,
+          "outcome_correct_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0
+        }
+      }
+    },
+    "optimized": {
+      "total_cases": 24,
+      "scored_cases": 24,
+      "infrastructure_error_cases": 0,
+      "infrastructure_error_case_ids": [],
+      "outcome_correct_rate": 1.0,
+      "abstention_correct_rate": 1.0,
+      "product_id_correct_rate": 1.0,
+      "recall_parameters_correct_rate": 1.0,
+      "dependency_order_satisfied_rate": 1.0,
+      "mean_required_tool_recall": 1.0,
+      "mean_evidence_coverage": 1.0,
+      "total_unnecessary_tool_calls": 0,
+      "total_repeated_tool_calls": 0,
+      "total_exact_duplicate_calls": 0,
+      "total_tool_calls_across_cases": 48,
+      "total_trajectory_steps_across_cases": 168,
+      "answer_class_scoring": "not_scored_v1 -- expected_answer_class and final_answer are carried through per case for manual review; no automated comparison rule is defined yet.",
+      "conflict_detection_scoring": "no case in this benchmark carries conflict ground truth; conflict_detection_correct is null for every case.",
+      "category_breakdown": {
+        "recall_parameter_mismatch": {
+          "count": 6,
+          "outcome_correct_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0
+        },
+        "recall_multiparameter": {
+          "count": 6,
+          "outcome_correct_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0
+        },
+        "recall_missing_record": {
+          "count": 3,
+          "outcome_correct_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0
+        },
+        "allergen": {
+          "count": 3,
+          "outcome_correct_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0
+        },
+        "missing_evidence": {
+          "count": 6,
+          "outcome_correct_rate": 1.0,
+          "mean_required_tool_recall": 1.0,
+          "mean_evidence_coverage": 1.0
+        }
+      }
+    }
+  },
+  "answer_correctness_note": "final_answer and expected_answer_class are preserved per case per repetition for manual semantic review. No automated semantic-answer-correctness metric is computed here, consistent with scoring.py's existing answer_class_match=null policy."
+}

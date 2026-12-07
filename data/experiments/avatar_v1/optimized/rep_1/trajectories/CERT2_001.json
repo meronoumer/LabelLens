@@ -1,0 +1,849 @@
+{
+  "run_id": "run_3bca7f89dcde",
+  "query": "Is OREO kosher?",
+  "product_identifier": "oreo_original_family",
+  "steps": [
+    {
+      "step_id": "step_fff4b851e0",
+      "timestamp": "2026-12-01T05:32:36.692212+00:00",
+      "action": "run_started",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": null,
+      "state_after": {
+        "run_id": "run_3bca7f89dcde",
+        "query": "Is OREO kosher?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 0,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_345d85f5b0",
+      "timestamp": "2026-12-01T05:32:38.054133+00:00",
+      "action": "actor_decision: Resolve the OREO product before checking its kosher certification.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "identify_product",
+        "arguments": {
+          "query": "OREO"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_3bca7f89dcde",
+        "query": "Is OREO kosher?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_3bca7f89dcde",
+        "query": "Is OREO kosher?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_955d8a4095",
+      "timestamp": "2026-12-01T05:32:38.055019+00:00",
+      "action": "tool_call: identify_product",
+      "tool_name": "identify_product",
+      "tool_input": {
+        "product_query": "OREO"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "product": {
+            "product_id": "oreo_original_family",
+            "name": "OREO Chocolate Sandwich Cookies",
+            "brand": "OREO",
+            "barcode": null
+          }
+        },
+        "error": null
+      },
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_3bca7f89dcde",
+        "query": "Is OREO kosher?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_3bca7f89dcde",
+        "query": "Is OREO kosher?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_457ca340d6",
+      "timestamp": "2026-12-01T05:32:39.225226+00:00",
+      "action": "actor_decision: The product is identified; retrieve formal kosher certification evidence for it.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "get_certification_evidence",
+        "arguments": {
+          "product_id": "oreo_original_family"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_3bca7f89dcde",
+        "query": "Is OREO kosher?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_3bca7f89dcde",
+        "query": "Is OREO kosher?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_fea4c95b47",
+      "timestamp": "2026-12-01T05:32:39.227670+00:00",
+      "action": "tool_call: get_certification_evidence",
+      "tool_name": "get_certification_evidence",
+      "tool_input": {
+        "product_id": "oreo_original_family"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "evidence": [
+            {
+              "evidence_id": "ev_b45d1fc4a7",
+              "claim_type": "certification",
+              "value": "kosher certification status is unknown (insufficient evidence). Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved.",
+              "status": "UNKNOWN",
+              "product_id": "oreo_original_family",
+              "source_name": "OREO / OU Kosher",
+              "source_type": "ambiguous_provenance",
+              "source_reference": "https://oukosher.org/companies/oreo/",
+              "tool_name": "get_certification_evidence",
+              "retrieved_at": "2026-12-01T05:32:39.226835+00:00",
+              "raw_data": {
+                "evidence_id": "cert_oreo_kosher_001",
+                "product_id": "oreo_original_family",
+                "claim_type": "certification",
+                "certification_type": "kosher",
+                "status": "UNKNOWN",
+                "value": null,
+                "source": {
+                  "organization": "OREO / OU Kosher",
+                  "source_type": "ambiguous_provenance",
+                  "url": "https://oukosher.org/companies/oreo/",
+                  "retrieved_at": "2026-11-02"
+                },
+                "note": "Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved."
+              }
+            }
+          ]
+        },
+        "error": null
+      },
+      "evidence_ids_created": [
+        "ev_b45d1fc4a7"
+      ],
+      "state_before": {
+        "run_id": "run_3bca7f89dcde",
+        "query": "Is OREO kosher?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_3bca7f89dcde",
+        "query": "Is OREO kosher?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_b45d1fc4a7",
+            "claim_type": "certification",
+            "value": "kosher certification status is unknown (insufficient evidence). Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved.",
+            "status": "UNKNOWN",
+            "product_id": "oreo_original_family",
+            "source_name": "OREO / OU Kosher",
+            "source_type": "ambiguous_provenance",
+            "source_reference": "https://oukosher.org/companies/oreo/",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-12-01T05:32:39.226835+00:00",
+            "raw_data": {
+              "evidence_id": "cert_oreo_kosher_001",
+              "product_id": "oreo_original_family",
+              "claim_type": "certification",
+              "certification_type": "kosher",
+              "status": "UNKNOWN",
+              "value": null,
+              "source": {
+                "organization": "OREO / OU Kosher",
+                "source_type": "ambiguous_provenance",
+                "url": "https://oukosher.org/companies/oreo/",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved."
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "oreo_original_family"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_b45d1fc4a7"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "kosher certification status is unknown (insufficient evidence). Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_21d78ab984",
+      "timestamp": "2026-12-01T05:32:40.851366+00:00",
+      "action": "actor_decision: The available certification evidence is insufficient to determine whether this product is kosher, so a definite answer cannot be given.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "abstain",
+        "arguments": {
+          "reason": "Kosher certification status is unknown in the available evidence."
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_3bca7f89dcde",
+        "query": "Is OREO kosher?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_b45d1fc4a7",
+            "claim_type": "certification",
+            "value": "kosher certification status is unknown (insufficient evidence). Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved.",
+            "status": "UNKNOWN",
+            "product_id": "oreo_original_family",
+            "source_name": "OREO / OU Kosher",
+            "source_type": "ambiguous_provenance",
+            "source_reference": "https://oukosher.org/companies/oreo/",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-12-01T05:32:39.226835+00:00",
+            "raw_data": {
+              "evidence_id": "cert_oreo_kosher_001",
+              "product_id": "oreo_original_family",
+              "claim_type": "certification",
+              "certification_type": "kosher",
+              "status": "UNKNOWN",
+              "value": null,
+              "source": {
+                "organization": "OREO / OU Kosher",
+                "source_type": "ambiguous_provenance",
+                "url": "https://oukosher.org/companies/oreo/",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved."
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "oreo_original_family"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_b45d1fc4a7"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "kosher certification status is unknown (insufficient evidence). Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_3bca7f89dcde",
+        "query": "Is OREO kosher?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_b45d1fc4a7",
+            "claim_type": "certification",
+            "value": "kosher certification status is unknown (insufficient evidence). Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved.",
+            "status": "UNKNOWN",
+            "product_id": "oreo_original_family",
+            "source_name": "OREO / OU Kosher",
+            "source_type": "ambiguous_provenance",
+            "source_reference": "https://oukosher.org/companies/oreo/",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-12-01T05:32:39.226835+00:00",
+            "raw_data": {
+              "evidence_id": "cert_oreo_kosher_001",
+              "product_id": "oreo_original_family",
+              "claim_type": "certification",
+              "certification_type": "kosher",
+              "status": "UNKNOWN",
+              "value": null,
+              "source": {
+                "organization": "OREO / OU Kosher",
+                "source_type": "ambiguous_provenance",
+                "url": "https://oukosher.org/companies/oreo/",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved."
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "oreo_original_family"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_b45d1fc4a7"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "kosher certification status is unknown (insufficient evidence). Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_a3c9ec7f33",
+      "timestamp": "2026-12-01T05:32:40.851827+00:00",
+      "action": "abstain",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_3bca7f89dcde",
+        "query": "Is OREO kosher?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_b45d1fc4a7",
+            "claim_type": "certification",
+            "value": "kosher certification status is unknown (insufficient evidence). Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved.",
+            "status": "UNKNOWN",
+            "product_id": "oreo_original_family",
+            "source_name": "OREO / OU Kosher",
+            "source_type": "ambiguous_provenance",
+            "source_reference": "https://oukosher.org/companies/oreo/",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-12-01T05:32:39.226835+00:00",
+            "raw_data": {
+              "evidence_id": "cert_oreo_kosher_001",
+              "product_id": "oreo_original_family",
+              "claim_type": "certification",
+              "certification_type": "kosher",
+              "status": "UNKNOWN",
+              "value": null,
+              "source": {
+                "organization": "OREO / OU Kosher",
+                "source_type": "ambiguous_provenance",
+                "url": "https://oukosher.org/companies/oreo/",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved."
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "oreo_original_family"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_b45d1fc4a7"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "kosher certification status is unknown (insufficient evidence). Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_3bca7f89dcde",
+        "query": "Is OREO kosher?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_certification_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_b45d1fc4a7",
+            "claim_type": "certification",
+            "value": "kosher certification status is unknown (insufficient evidence). Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved.",
+            "status": "UNKNOWN",
+            "product_id": "oreo_original_family",
+            "source_name": "OREO / OU Kosher",
+            "source_type": "ambiguous_provenance",
+            "source_reference": "https://oukosher.org/companies/oreo/",
+            "tool_name": "get_certification_evidence",
+            "retrieved_at": "2026-12-01T05:32:39.226835+00:00",
+            "raw_data": {
+              "evidence_id": "cert_oreo_kosher_001",
+              "product_id": "oreo_original_family",
+              "claim_type": "certification",
+              "certification_type": "kosher",
+              "status": "UNKNOWN",
+              "value": null,
+              "source": {
+                "organization": "OREO / OU Kosher",
+                "source_type": "ambiguous_provenance",
+                "url": "https://oukosher.org/companies/oreo/",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved."
+            }
+          }
+        ],
+        "missing_evidence": [
+          "Kosher certification status is unknown in the available evidence."
+        ],
+        "conflicts": [],
+        "status": "abstained",
+        "final_answer": "Kosher certification status is unknown in the available evidence.",
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_certification_evidence",
+            "arguments": {
+              "product_id": "oreo_original_family"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_b45d1fc4a7"
+            ],
+            "evidence": [
+              {
+                "claim_type": "certification",
+                "value": "kosher certification status is unknown (insufficient evidence). Manufacturer describes product as kosher, but benchmark intentionally leaves authoritative certification status unresolved.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": "abstain"
+      },
+      "error": null
+    }
+  ],
+  "tools_used": [
+    "identify_product",
+    "get_certification_evidence"
+  ],
+  "evidence_ids": [
+    "ev_b45d1fc4a7"
+  ],
+  "final_status": "abstained",
+  "final_answer": "Kosher certification status is unknown in the available evidence.",
+  "evaluation": null
+}

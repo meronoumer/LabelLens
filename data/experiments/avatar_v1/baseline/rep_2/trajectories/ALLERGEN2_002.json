@@ -1,0 +1,867 @@
+{
+  "run_id": "run_5edf9bb5d62c",
+  "query": "Does Original Cheerios contain soy or wheat?",
+  "product_identifier": "cheerios_original_12oz",
+  "steps": [
+    {
+      "step_id": "step_3c06231888",
+      "timestamp": "2026-12-01T05:31:22.636985+00:00",
+      "action": "run_started",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": null,
+      "state_after": {
+        "run_id": "run_5edf9bb5d62c",
+        "query": "Does Original Cheerios contain soy or wheat?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 0,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_5f92597bae",
+      "timestamp": "2026-12-01T05:31:24.090154+00:00",
+      "action": "actor_decision: Resolve Original Cheerios to a product before retrieving ingredient and allergen evidence.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "identify_product",
+        "arguments": {
+          "query": "Original Cheerios"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_5edf9bb5d62c",
+        "query": "Does Original Cheerios contain soy or wheat?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_5edf9bb5d62c",
+        "query": "Does Original Cheerios contain soy or wheat?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_c60a1b93e8",
+      "timestamp": "2026-12-01T05:31:24.091329+00:00",
+      "action": "tool_call: identify_product",
+      "tool_name": "identify_product",
+      "tool_input": {
+        "product_query": "Original Cheerios"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "product": {
+            "product_id": "cheerios_original_12oz",
+            "name": "Original Cheerios Heart Healthy Cereal",
+            "brand": "Cheerios",
+            "barcode": "00016000487727"
+          }
+        },
+        "error": null
+      },
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_5edf9bb5d62c",
+        "query": "Does Original Cheerios contain soy or wheat?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_5edf9bb5d62c",
+        "query": "Does Original Cheerios contain soy or wheat?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_3005558303",
+      "timestamp": "2026-12-01T05:31:25.800083+00:00",
+      "action": "actor_decision: Product identity is resolved; ingredient and allergen evidence is needed to determine whether Original Cheerios contains soy or wheat.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "get_ingredient_evidence",
+        "arguments": {
+          "product_id": "cheerios_original_12oz"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_5edf9bb5d62c",
+        "query": "Does Original Cheerios contain soy or wheat?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_5edf9bb5d62c",
+        "query": "Does Original Cheerios contain soy or wheat?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_8528cda679",
+      "timestamp": "2026-12-01T05:31:25.802451+00:00",
+      "action": "tool_call: get_ingredient_evidence",
+      "tool_name": "get_ingredient_evidence",
+      "tool_input": {
+        "product_id": "cheerios_original_12oz"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "evidence": [
+            {
+              "evidence_id": "ev_73a50beae2",
+              "claim_type": "ingredient_or_allergen",
+              "value": "Ingredient/allergen evidence is insufficient for this product.",
+              "status": "UNKNOWN",
+              "product_id": "cheerios_original_12oz",
+              "source_name": "General Mills SmartLabel",
+              "source_type": "manufacturer",
+              "source_reference": "https://smartlabel.generalmills.com/16000487727",
+              "tool_name": "get_ingredient_evidence",
+              "retrieved_at": "2026-12-01T05:31:25.801599+00:00",
+              "raw_data": {
+                "evidence_id": "ing_cheerios_001",
+                "product_id": "cheerios_original_12oz",
+                "claim_type": "ingredient_or_allergen",
+                "status": "UNKNOWN",
+                "ingredients_summary": [],
+                "allergen_statement": {
+                  "contains": [],
+                  "may_contain": []
+                },
+                "source": {
+                  "organization": "General Mills SmartLabel",
+                  "source_type": "manufacturer",
+                  "url": "https://smartlabel.generalmills.com/16000487727",
+                  "retrieved_at": "2026-11-02"
+                },
+                "note": "Product identity is sourced; exact allergen text should be filled later if needed."
+              }
+            }
+          ]
+        },
+        "error": null
+      },
+      "evidence_ids_created": [
+        "ev_73a50beae2"
+      ],
+      "state_before": {
+        "run_id": "run_5edf9bb5d62c",
+        "query": "Does Original Cheerios contain soy or wheat?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_5edf9bb5d62c",
+        "query": "Does Original Cheerios contain soy or wheat?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_ingredient_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_73a50beae2",
+            "claim_type": "ingredient_or_allergen",
+            "value": "Ingredient/allergen evidence is insufficient for this product.",
+            "status": "UNKNOWN",
+            "product_id": "cheerios_original_12oz",
+            "source_name": "General Mills SmartLabel",
+            "source_type": "manufacturer",
+            "source_reference": "https://smartlabel.generalmills.com/16000487727",
+            "tool_name": "get_ingredient_evidence",
+            "retrieved_at": "2026-12-01T05:31:25.801599+00:00",
+            "raw_data": {
+              "evidence_id": "ing_cheerios_001",
+              "product_id": "cheerios_original_12oz",
+              "claim_type": "ingredient_or_allergen",
+              "status": "UNKNOWN",
+              "ingredients_summary": [],
+              "allergen_statement": {
+                "contains": [],
+                "may_contain": []
+              },
+              "source": {
+                "organization": "General Mills SmartLabel",
+                "source_type": "manufacturer",
+                "url": "https://smartlabel.generalmills.com/16000487727",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Product identity is sourced; exact allergen text should be filled later if needed."
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_ingredient_evidence",
+            "arguments": {
+              "product_id": "cheerios_original_12oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_73a50beae2"
+            ],
+            "evidence": [
+              {
+                "claim_type": "ingredient_or_allergen",
+                "value": "Ingredient/allergen evidence is insufficient for this product.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_d8ddda12b6",
+      "timestamp": "2026-12-01T05:31:27.543996+00:00",
+      "action": "actor_decision: The ingredient/allergen lookup returned insufficient evidence to determine whether Original Cheerios contains soy or wheat.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "abstain",
+        "arguments": {
+          "reason": "Available ingredient/allergen evidence is marked UNKNOWN and does not establish whether the product contains soy or wheat."
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_5edf9bb5d62c",
+        "query": "Does Original Cheerios contain soy or wheat?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_ingredient_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_73a50beae2",
+            "claim_type": "ingredient_or_allergen",
+            "value": "Ingredient/allergen evidence is insufficient for this product.",
+            "status": "UNKNOWN",
+            "product_id": "cheerios_original_12oz",
+            "source_name": "General Mills SmartLabel",
+            "source_type": "manufacturer",
+            "source_reference": "https://smartlabel.generalmills.com/16000487727",
+            "tool_name": "get_ingredient_evidence",
+            "retrieved_at": "2026-12-01T05:31:25.801599+00:00",
+            "raw_data": {
+              "evidence_id": "ing_cheerios_001",
+              "product_id": "cheerios_original_12oz",
+              "claim_type": "ingredient_or_allergen",
+              "status": "UNKNOWN",
+              "ingredients_summary": [],
+              "allergen_statement": {
+                "contains": [],
+                "may_contain": []
+              },
+              "source": {
+                "organization": "General Mills SmartLabel",
+                "source_type": "manufacturer",
+                "url": "https://smartlabel.generalmills.com/16000487727",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Product identity is sourced; exact allergen text should be filled later if needed."
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_ingredient_evidence",
+            "arguments": {
+              "product_id": "cheerios_original_12oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_73a50beae2"
+            ],
+            "evidence": [
+              {
+                "claim_type": "ingredient_or_allergen",
+                "value": "Ingredient/allergen evidence is insufficient for this product.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_5edf9bb5d62c",
+        "query": "Does Original Cheerios contain soy or wheat?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_ingredient_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_73a50beae2",
+            "claim_type": "ingredient_or_allergen",
+            "value": "Ingredient/allergen evidence is insufficient for this product.",
+            "status": "UNKNOWN",
+            "product_id": "cheerios_original_12oz",
+            "source_name": "General Mills SmartLabel",
+            "source_type": "manufacturer",
+            "source_reference": "https://smartlabel.generalmills.com/16000487727",
+            "tool_name": "get_ingredient_evidence",
+            "retrieved_at": "2026-12-01T05:31:25.801599+00:00",
+            "raw_data": {
+              "evidence_id": "ing_cheerios_001",
+              "product_id": "cheerios_original_12oz",
+              "claim_type": "ingredient_or_allergen",
+              "status": "UNKNOWN",
+              "ingredients_summary": [],
+              "allergen_statement": {
+                "contains": [],
+                "may_contain": []
+              },
+              "source": {
+                "organization": "General Mills SmartLabel",
+                "source_type": "manufacturer",
+                "url": "https://smartlabel.generalmills.com/16000487727",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Product identity is sourced; exact allergen text should be filled later if needed."
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_ingredient_evidence",
+            "arguments": {
+              "product_id": "cheerios_original_12oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_73a50beae2"
+            ],
+            "evidence": [
+              {
+                "claim_type": "ingredient_or_allergen",
+                "value": "Ingredient/allergen evidence is insufficient for this product.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_376e5e2f87",
+      "timestamp": "2026-12-01T05:31:27.544477+00:00",
+      "action": "abstain",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_5edf9bb5d62c",
+        "query": "Does Original Cheerios contain soy or wheat?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_ingredient_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_73a50beae2",
+            "claim_type": "ingredient_or_allergen",
+            "value": "Ingredient/allergen evidence is insufficient for this product.",
+            "status": "UNKNOWN",
+            "product_id": "cheerios_original_12oz",
+            "source_name": "General Mills SmartLabel",
+            "source_type": "manufacturer",
+            "source_reference": "https://smartlabel.generalmills.com/16000487727",
+            "tool_name": "get_ingredient_evidence",
+            "retrieved_at": "2026-12-01T05:31:25.801599+00:00",
+            "raw_data": {
+              "evidence_id": "ing_cheerios_001",
+              "product_id": "cheerios_original_12oz",
+              "claim_type": "ingredient_or_allergen",
+              "status": "UNKNOWN",
+              "ingredients_summary": [],
+              "allergen_statement": {
+                "contains": [],
+                "may_contain": []
+              },
+              "source": {
+                "organization": "General Mills SmartLabel",
+                "source_type": "manufacturer",
+                "url": "https://smartlabel.generalmills.com/16000487727",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Product identity is sourced; exact allergen text should be filled later if needed."
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_ingredient_evidence",
+            "arguments": {
+              "product_id": "cheerios_original_12oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_73a50beae2"
+            ],
+            "evidence": [
+              {
+                "claim_type": "ingredient_or_allergen",
+                "value": "Ingredient/allergen evidence is insufficient for this product.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_5edf9bb5d62c",
+        "query": "Does Original Cheerios contain soy or wheat?",
+        "product_identifier": "cheerios_original_12oz",
+        "resolved_product": {
+          "product_id": "cheerios_original_12oz",
+          "name": "Original Cheerios Heart Healthy Cereal",
+          "brand": "Cheerios",
+          "barcode": "00016000487727"
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_ingredient_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_73a50beae2",
+            "claim_type": "ingredient_or_allergen",
+            "value": "Ingredient/allergen evidence is insufficient for this product.",
+            "status": "UNKNOWN",
+            "product_id": "cheerios_original_12oz",
+            "source_name": "General Mills SmartLabel",
+            "source_type": "manufacturer",
+            "source_reference": "https://smartlabel.generalmills.com/16000487727",
+            "tool_name": "get_ingredient_evidence",
+            "retrieved_at": "2026-12-01T05:31:25.801599+00:00",
+            "raw_data": {
+              "evidence_id": "ing_cheerios_001",
+              "product_id": "cheerios_original_12oz",
+              "claim_type": "ingredient_or_allergen",
+              "status": "UNKNOWN",
+              "ingredients_summary": [],
+              "allergen_statement": {
+                "contains": [],
+                "may_contain": []
+              },
+              "source": {
+                "organization": "General Mills SmartLabel",
+                "source_type": "manufacturer",
+                "url": "https://smartlabel.generalmills.com/16000487727",
+                "retrieved_at": "2026-11-02"
+              },
+              "note": "Product identity is sourced; exact allergen text should be filled later if needed."
+            }
+          }
+        ],
+        "missing_evidence": [
+          "Available ingredient/allergen evidence is marked UNKNOWN and does not establish whether the product contains soy or wheat."
+        ],
+        "conflicts": [],
+        "status": "abstained",
+        "final_answer": "Available ingredient/allergen evidence is marked UNKNOWN and does not establish whether the product contains soy or wheat.",
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "Original Cheerios"
+            },
+            "success": true,
+            "result": {
+              "product_id": "cheerios_original_12oz",
+              "name": "Original Cheerios Heart Healthy Cereal",
+              "brand": "Cheerios",
+              "barcode": "00016000487727"
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_ingredient_evidence",
+            "arguments": {
+              "product_id": "cheerios_original_12oz"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_73a50beae2"
+            ],
+            "evidence": [
+              {
+                "claim_type": "ingredient_or_allergen",
+                "value": "Ingredient/allergen evidence is insufficient for this product.",
+                "status": "UNKNOWN"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": "abstain"
+      },
+      "error": null
+    }
+  ],
+  "tools_used": [
+    "identify_product",
+    "get_ingredient_evidence"
+  ],
+  "evidence_ids": [
+    "ev_73a50beae2"
+  ],
+  "final_status": "abstained",
+  "final_answer": "Available ingredient/allergen evidence is marked UNKNOWN and does not establish whether the product contains soy or wheat.",
+  "evaluation": null
+}
