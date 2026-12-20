@@ -34,7 +34,7 @@ experiment harness/benchmark, a frontend, etc.).
 | `finish` | Give a final evidence-grounded answer and stop. |
 | `abstain` | Stop without answering because required evidence is missing/unavailable. |
 
-The Actor chooses among these every step; the runtime only validates and
+The Actor chooses among these every step; the orchestrator only validates and
 executes whatever it picks — see [docs/architecture.md](docs/architecture.md)
 for the full responsibility split.
 
@@ -48,7 +48,7 @@ src/labellens/
     decision.py           AgentDecision, parse_decision, ActorOutputError, ALLOWED_ACTIONS
     llm_client.py          LLMClient, MockLLMClient, OpenAILLMClient
     react_actor.py         ReActActor (decides; never executes tools)
-    react_runtime.py       ReActRuntime: the ReAct control loop
+    react_orchestrator.py  ReActOrchestrator: the ReAct control loop
   tools/                  identify_product, get_ingredient_evidence,
                           get_certification_evidence, get_recall_evidence
   evidence/               Evidence model (+ status field), provenance tracing
@@ -67,8 +67,8 @@ docs/architecture.md
 
 ## Data backends
 
-Every tool reads from one of two sources, chosen when the runtime is
-constructed — not something the Actor decides or the runtime infers from
+Every tool reads from one of two sources, chosen when the orchestrator is
+constructed — not something the Actor decides or the orchestrator infers from
 the question text:
 
 - **`fixture`** (default) — `data/fixtures/products.json`, synthetic data
@@ -81,8 +81,8 @@ the question text:
   snapshot — `UNKNOWN` is never turned into `NOT_SUPPORTED`.
 
 ```python
-from labellens.agent.react_runtime import ReActRuntime
-runtime = ReActRuntime(actor, backend="benchmark_v1")
+from labellens.agent.react_orchestrator import ReActOrchestrator
+orchestrator = ReActOrchestrator(actor, backend="benchmark_v1")
 ```
 
 ## Install
@@ -119,7 +119,7 @@ python -m labellens.demo
 python -m labellens.demo_react
 ```
 
-Runs 6 scripted scenarios through the real `ReActRuntime` loop with a
+Runs 6 scripted scenarios through the real `ReActOrchestrator` loop with a
 scripted `MockLLMClient` — no API key needed: an allergen question, a
 certification question, a recall question, a compound question requiring
 two evidence tools, a missing-certification abstention, and an unknown

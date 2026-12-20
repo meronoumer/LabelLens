@@ -43,7 +43,7 @@ class AgentState(Serializable):
     `conflicts` is always empty in v0 (single evidence source; nothing to
     conflict yet) but the field is kept for v0.1.
 
-    v0.1 additions (for the ReAct loop in react_runtime.py):
+    v0.1 additions (for the ReAct loop in react_orchestrator.py):
     `current_step` counts Actor decisions made so far, for the step limit.
     `observations` holds the structured, non-hidden observation dicts the
     Actor sees on its next turn. `final_decision_type` records which kind

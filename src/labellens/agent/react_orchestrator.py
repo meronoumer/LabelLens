@@ -1,4 +1,4 @@
-"""ReActRuntime: the v0.1/v0.2 control loop.
+"""ReActOrchestrator: the v0.1/v0.2 control loop.
 
     Actor.decide() -> AgentDecision -> validate -> execute tool ->
     observation -> update state -> log -> repeat -> finish / abstain /
@@ -61,8 +61,8 @@ def default_tools(backend: str = "fixture") -> dict[str, Tool]:
     """`backend` is "fixture" (synthetic unit-test data, the default) or
     "benchmark_v1" (the frozen research snapshot in
     data/snapshots/benchmark_v1/). Which backend is active is a data
-    source choice made when constructing the runtime, not something the
-    Actor decides or the runtime infers from the question.
+    source choice made when constructing the orchestrator, not something the
+    Actor decides or the orchestrator infers from the question.
     """
     return {
         "identify_product": IdentifyProductTool(backend=backend),
@@ -72,7 +72,7 @@ def default_tools(backend: str = "fixture") -> dict[str, Tool]:
     }
 
 
-class ReActRuntime:
+class ReActOrchestrator:
     """Drives one ReAct-style run from a query to a saved Trajectory."""
 
     def __init__(
@@ -135,7 +135,7 @@ class ReActRuntime:
         Shape validation (well-formed JSON object with the right keys)
         already happened in decision.parse_decision before this is ever
         called — this only checks things that depend on which tools this
-        runtime actually exposes. This also, deliberately, never checks
+        orchestrator actually exposes. This also, deliberately, never checks
         *which* tool was chosen against the question asked — that
         judgment belongs to the Actor alone. A repeated identical call,
         or a call made before product identity is resolved, is not

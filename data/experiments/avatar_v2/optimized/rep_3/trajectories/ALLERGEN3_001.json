@@ -1,0 +1,895 @@
+{
+  "run_id": "run_bc65a57fe753",
+  "query": "Do OREO cookies contain wheat as an ingredient?",
+  "product_identifier": "oreo_original_family",
+  "steps": [
+    {
+      "step_id": "step_bb5d299f2f",
+      "timestamp": "2026-12-07T23:49:32.432799+00:00",
+      "action": "run_started",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": null,
+      "state_after": {
+        "run_id": "run_bc65a57fe753",
+        "query": "Do OREO cookies contain wheat as an ingredient?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 0,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_08b91516b5",
+      "timestamp": "2026-12-07T23:49:33.458791+00:00",
+      "action": "actor_decision: Resolve the OREO product identity before checking its ingredient evidence.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "identify_product",
+        "arguments": {
+          "query": "OREO cookies"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_bc65a57fe753",
+        "query": "Do OREO cookies contain wheat as an ingredient?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_bc65a57fe753",
+        "query": "Do OREO cookies contain wheat as an ingredient?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_870fa5dc33",
+      "timestamp": "2026-12-07T23:49:33.459897+00:00",
+      "action": "tool_call: identify_product",
+      "tool_name": "identify_product",
+      "tool_input": {
+        "product_query": "OREO cookies"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "product": {
+            "product_id": "oreo_original_family",
+            "name": "OREO Chocolate Sandwich Cookies",
+            "brand": "OREO",
+            "barcode": null
+          }
+        },
+        "error": null
+      },
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_bc65a57fe753",
+        "query": "Do OREO cookies contain wheat as an ingredient?",
+        "product_identifier": "",
+        "resolved_product": null,
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_bc65a57fe753",
+        "query": "Do OREO cookies contain wheat as an ingredient?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 1,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO cookies"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_854f3c6075",
+      "timestamp": "2026-12-07T23:49:34.705363+00:00",
+      "action": "actor_decision: Product identity is resolved; retrieve ingredient evidence to determine whether wheat is listed.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "get_ingredient_evidence",
+        "arguments": {
+          "product_id": "oreo_original_family"
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_bc65a57fe753",
+        "query": "Do OREO cookies contain wheat as an ingredient?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO cookies"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_bc65a57fe753",
+        "query": "Do OREO cookies contain wheat as an ingredient?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO cookies"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_c7b615793b",
+      "timestamp": "2026-12-07T23:49:34.706846+00:00",
+      "action": "tool_call: get_ingredient_evidence",
+      "tool_name": "get_ingredient_evidence",
+      "tool_input": {
+        "product_id": "oreo_original_family"
+      },
+      "tool_output": {
+        "success": true,
+        "data": {
+          "evidence": [
+            {
+              "evidence_id": "ev_a622a221c6",
+              "claim_type": "ingredient_or_allergen",
+              "value": "Ingredients include: wheat flour, soy-derived ingredients. Contains: wheat, soy.",
+              "status": "SUPPORTED",
+              "product_id": "oreo_original_family",
+              "source_name": "OREO / Mondelez",
+              "source_type": "manufacturer",
+              "source_reference": "https://www.oreo.com/products/oreo-cookie",
+              "tool_name": "get_ingredient_evidence",
+              "retrieved_at": "2026-12-07T23:49:34.706350+00:00",
+              "raw_data": {
+                "evidence_id": "ing_oreo_001",
+                "product_id": "oreo_original_family",
+                "claim_type": "ingredient_or_allergen",
+                "status": "SUPPORTED",
+                "ingredients_summary": [
+                  "wheat flour",
+                  "soy-derived ingredients"
+                ],
+                "allergen_statement": {
+                  "contains": [
+                    "wheat",
+                    "soy"
+                  ],
+                  "may_contain": []
+                },
+                "source": {
+                  "organization": "OREO / Mondelez",
+                  "source_type": "manufacturer",
+                  "url": "https://www.oreo.com/products/oreo-cookie",
+                  "retrieved_at": "2026-11-02"
+                }
+              }
+            }
+          ]
+        },
+        "error": null
+      },
+      "evidence_ids_created": [
+        "ev_a622a221c6"
+      ],
+      "state_before": {
+        "run_id": "run_bc65a57fe753",
+        "query": "Do OREO cookies contain wheat as an ingredient?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product"
+        ],
+        "evidence_collected": [],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO cookies"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_bc65a57fe753",
+        "query": "Do OREO cookies contain wheat as an ingredient?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_ingredient_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_a622a221c6",
+            "claim_type": "ingredient_or_allergen",
+            "value": "Ingredients include: wheat flour, soy-derived ingredients. Contains: wheat, soy.",
+            "status": "SUPPORTED",
+            "product_id": "oreo_original_family",
+            "source_name": "OREO / Mondelez",
+            "source_type": "manufacturer",
+            "source_reference": "https://www.oreo.com/products/oreo-cookie",
+            "tool_name": "get_ingredient_evidence",
+            "retrieved_at": "2026-12-07T23:49:34.706350+00:00",
+            "raw_data": {
+              "evidence_id": "ing_oreo_001",
+              "product_id": "oreo_original_family",
+              "claim_type": "ingredient_or_allergen",
+              "status": "SUPPORTED",
+              "ingredients_summary": [
+                "wheat flour",
+                "soy-derived ingredients"
+              ],
+              "allergen_statement": {
+                "contains": [
+                  "wheat",
+                  "soy"
+                ],
+                "may_contain": []
+              },
+              "source": {
+                "organization": "OREO / Mondelez",
+                "source_type": "manufacturer",
+                "url": "https://www.oreo.com/products/oreo-cookie",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 2,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO cookies"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_ingredient_evidence",
+            "arguments": {
+              "product_id": "oreo_original_family"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_a622a221c6"
+            ],
+            "evidence": [
+              {
+                "claim_type": "ingredient_or_allergen",
+                "value": "Ingredients include: wheat flour, soy-derived ingredients. Contains: wheat, soy.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_9457d45a88",
+      "timestamp": "2026-12-07T23:49:35.950973+00:00",
+      "action": "actor_decision: Ingredient evidence for the resolved OREO product confirms wheat flour and wheat are present; provide the answer.",
+      "tool_name": null,
+      "tool_input": {
+        "action": "finish",
+        "arguments": {
+          "answer": "Yes. The ingredient evidence for OREO Chocolate Sandwich Cookies lists wheat flour and states that the product contains wheat."
+        }
+      },
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_bc65a57fe753",
+        "query": "Do OREO cookies contain wheat as an ingredient?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_ingredient_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_a622a221c6",
+            "claim_type": "ingredient_or_allergen",
+            "value": "Ingredients include: wheat flour, soy-derived ingredients. Contains: wheat, soy.",
+            "status": "SUPPORTED",
+            "product_id": "oreo_original_family",
+            "source_name": "OREO / Mondelez",
+            "source_type": "manufacturer",
+            "source_reference": "https://www.oreo.com/products/oreo-cookie",
+            "tool_name": "get_ingredient_evidence",
+            "retrieved_at": "2026-12-07T23:49:34.706350+00:00",
+            "raw_data": {
+              "evidence_id": "ing_oreo_001",
+              "product_id": "oreo_original_family",
+              "claim_type": "ingredient_or_allergen",
+              "status": "SUPPORTED",
+              "ingredients_summary": [
+                "wheat flour",
+                "soy-derived ingredients"
+              ],
+              "allergen_statement": {
+                "contains": [
+                  "wheat",
+                  "soy"
+                ],
+                "may_contain": []
+              },
+              "source": {
+                "organization": "OREO / Mondelez",
+                "source_type": "manufacturer",
+                "url": "https://www.oreo.com/products/oreo-cookie",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO cookies"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_ingredient_evidence",
+            "arguments": {
+              "product_id": "oreo_original_family"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_a622a221c6"
+            ],
+            "evidence": [
+              {
+                "claim_type": "ingredient_or_allergen",
+                "value": "Ingredients include: wheat flour, soy-derived ingredients. Contains: wheat, soy.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_bc65a57fe753",
+        "query": "Do OREO cookies contain wheat as an ingredient?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_ingredient_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_a622a221c6",
+            "claim_type": "ingredient_or_allergen",
+            "value": "Ingredients include: wheat flour, soy-derived ingredients. Contains: wheat, soy.",
+            "status": "SUPPORTED",
+            "product_id": "oreo_original_family",
+            "source_name": "OREO / Mondelez",
+            "source_type": "manufacturer",
+            "source_reference": "https://www.oreo.com/products/oreo-cookie",
+            "tool_name": "get_ingredient_evidence",
+            "retrieved_at": "2026-12-07T23:49:34.706350+00:00",
+            "raw_data": {
+              "evidence_id": "ing_oreo_001",
+              "product_id": "oreo_original_family",
+              "claim_type": "ingredient_or_allergen",
+              "status": "SUPPORTED",
+              "ingredients_summary": [
+                "wheat flour",
+                "soy-derived ingredients"
+              ],
+              "allergen_statement": {
+                "contains": [
+                  "wheat",
+                  "soy"
+                ],
+                "may_contain": []
+              },
+              "source": {
+                "organization": "OREO / Mondelez",
+                "source_type": "manufacturer",
+                "url": "https://www.oreo.com/products/oreo-cookie",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO cookies"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_ingredient_evidence",
+            "arguments": {
+              "product_id": "oreo_original_family"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_a622a221c6"
+            ],
+            "evidence": [
+              {
+                "claim_type": "ingredient_or_allergen",
+                "value": "Ingredients include: wheat flour, soy-derived ingredients. Contains: wheat, soy.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "error": null
+    },
+    {
+      "step_id": "step_d100220c41",
+      "timestamp": "2026-12-07T23:49:35.951440+00:00",
+      "action": "finish",
+      "tool_name": null,
+      "tool_input": null,
+      "tool_output": null,
+      "evidence_ids_created": [],
+      "state_before": {
+        "run_id": "run_bc65a57fe753",
+        "query": "Do OREO cookies contain wheat as an ingredient?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_ingredient_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_a622a221c6",
+            "claim_type": "ingredient_or_allergen",
+            "value": "Ingredients include: wheat flour, soy-derived ingredients. Contains: wheat, soy.",
+            "status": "SUPPORTED",
+            "product_id": "oreo_original_family",
+            "source_name": "OREO / Mondelez",
+            "source_type": "manufacturer",
+            "source_reference": "https://www.oreo.com/products/oreo-cookie",
+            "tool_name": "get_ingredient_evidence",
+            "retrieved_at": "2026-12-07T23:49:34.706350+00:00",
+            "raw_data": {
+              "evidence_id": "ing_oreo_001",
+              "product_id": "oreo_original_family",
+              "claim_type": "ingredient_or_allergen",
+              "status": "SUPPORTED",
+              "ingredients_summary": [
+                "wheat flour",
+                "soy-derived ingredients"
+              ],
+              "allergen_statement": {
+                "contains": [
+                  "wheat",
+                  "soy"
+                ],
+                "may_contain": []
+              },
+              "source": {
+                "organization": "OREO / Mondelez",
+                "source_type": "manufacturer",
+                "url": "https://www.oreo.com/products/oreo-cookie",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "started",
+        "final_answer": null,
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO cookies"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_ingredient_evidence",
+            "arguments": {
+              "product_id": "oreo_original_family"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_a622a221c6"
+            ],
+            "evidence": [
+              {
+                "claim_type": "ingredient_or_allergen",
+                "value": "Ingredients include: wheat flour, soy-derived ingredients. Contains: wheat, soy.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": null
+      },
+      "state_after": {
+        "run_id": "run_bc65a57fe753",
+        "query": "Do OREO cookies contain wheat as an ingredient?",
+        "product_identifier": "oreo_original_family",
+        "resolved_product": {
+          "product_id": "oreo_original_family",
+          "name": "OREO Chocolate Sandwich Cookies",
+          "brand": "OREO",
+          "barcode": null
+        },
+        "question_type": "ingredient_or_allergen",
+        "required_evidence": [
+          "ingredient_or_allergen_evidence"
+        ],
+        "tools_called": [
+          "identify_product",
+          "get_ingredient_evidence"
+        ],
+        "evidence_collected": [
+          {
+            "evidence_id": "ev_a622a221c6",
+            "claim_type": "ingredient_or_allergen",
+            "value": "Ingredients include: wheat flour, soy-derived ingredients. Contains: wheat, soy.",
+            "status": "SUPPORTED",
+            "product_id": "oreo_original_family",
+            "source_name": "OREO / Mondelez",
+            "source_type": "manufacturer",
+            "source_reference": "https://www.oreo.com/products/oreo-cookie",
+            "tool_name": "get_ingredient_evidence",
+            "retrieved_at": "2026-12-07T23:49:34.706350+00:00",
+            "raw_data": {
+              "evidence_id": "ing_oreo_001",
+              "product_id": "oreo_original_family",
+              "claim_type": "ingredient_or_allergen",
+              "status": "SUPPORTED",
+              "ingredients_summary": [
+                "wheat flour",
+                "soy-derived ingredients"
+              ],
+              "allergen_statement": {
+                "contains": [
+                  "wheat",
+                  "soy"
+                ],
+                "may_contain": []
+              },
+              "source": {
+                "organization": "OREO / Mondelez",
+                "source_type": "manufacturer",
+                "url": "https://www.oreo.com/products/oreo-cookie",
+                "retrieved_at": "2026-11-02"
+              }
+            }
+          }
+        ],
+        "missing_evidence": [],
+        "conflicts": [],
+        "status": "answered",
+        "final_answer": "Yes. The ingredient evidence for OREO Chocolate Sandwich Cookies lists wheat flour and states that the product contains wheat.",
+        "trajectory_step_ids": [],
+        "current_step": 3,
+        "observations": [
+          {
+            "tool_name": "identify_product",
+            "arguments": {
+              "query": "OREO cookies"
+            },
+            "success": true,
+            "result": {
+              "product_id": "oreo_original_family",
+              "name": "OREO Chocolate Sandwich Cookies",
+              "brand": "OREO",
+              "barcode": null
+            },
+            "error": null
+          },
+          {
+            "tool_name": "get_ingredient_evidence",
+            "arguments": {
+              "product_id": "oreo_original_family"
+            },
+            "success": true,
+            "evidence_ids": [
+              "ev_a622a221c6"
+            ],
+            "evidence": [
+              {
+                "claim_type": "ingredient_or_allergen",
+                "value": "Ingredients include: wheat flour, soy-derived ingredients. Contains: wheat, soy.",
+                "status": "SUPPORTED"
+              }
+            ],
+            "summary": "1 evidence item(s) retrieved."
+          }
+        ],
+        "final_decision_type": "finish"
+      },
+      "error": null
+    }
+  ],
+  "tools_used": [
+    "identify_product",
+    "get_ingredient_evidence"
+  ],
+  "evidence_ids": [
+    "ev_a622a221c6"
+  ],
+  "final_status": "answered",
+  "final_answer": "Yes. The ingredient evidence for OREO Chocolate Sandwich Cookies lists wheat flour and states that the product contains wheat.",
+  "evaluation": null
+}

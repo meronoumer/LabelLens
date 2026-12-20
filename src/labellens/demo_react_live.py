@@ -23,7 +23,7 @@ import sys
 
 from labellens.agent.llm_client import DEFAULT_MODEL, OpenAILLMClient
 from labellens.agent.react_actor import ReActActor
-from labellens.agent.react_runtime import ReActRuntime
+from labellens.agent.react_orchestrator import ReActOrchestrator
 from labellens.trajectory.models import Trajectory
 
 DEFAULT_QUERY = "Does Example Protein Bar contain milk?"
@@ -79,7 +79,7 @@ def main() -> None:
 
     query = read_query(args)
     actor = ReActActor(OpenAILLMClient())
-    runtime = ReActRuntime(actor, backend=args.data_backend)
+    orchestrator = ReActOrchestrator(actor, backend=args.data_backend)
 
     print("DATA BACKEND")
     print(f"  {args.data_backend}")
@@ -87,7 +87,7 @@ def main() -> None:
     print(f"  {query}")
     print()
 
-    state, trajectory, saved_path = runtime.run(query)
+    state, trajectory, saved_path = orchestrator.run(query)
 
     print_trajectory(trajectory)
     print("FINAL STATUS")

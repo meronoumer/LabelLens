@@ -1,0 +1,48 @@
+{
+  "snapshot_version": "benchmark_v3",
+  "created_at": "2026-12-07",
+  "purpose": "Held-out stress test for Experiment 3: does trajectory-derived (Comparator) guidance improve recall-parameter use under harder conditions, and can overly broad guidance introduce new over-specification failures? Motivated by the 100% ceiling effect both arms hit on benchmark_v2 in Experiment 2.",
+  "runtime_mode": "snapshot",
+  "evidence_source": "benchmark_v1",
+  "evidence_source_note": "benchmark_v3 introduces NO new products, ingredient evidence, certification evidence, or recall evidence. Every case here is answerable from data/snapshots/benchmark_v1/{products,ingredient_evidence,certification_evidence,recall_evidence}.json, which remain byte-for-byte unchanged. Load benchmark_v3's cases from this directory's benchmark_cases.json, but keep backend=\"benchmark_v1\" when constructing tools, same convention as benchmark_v2.",
+  "cases_count": 12,
+  "stress_cases_count": 6,
+  "control_cases_count": 6,
+  "recall_cases_count": 9,
+  "non_recall_cases_count": 3,
+  "status_semantics": {
+    "SUPPORTED": "Captured evidence supports the claim.",
+    "NOT_SUPPORTED": "Captured evidence explicitly supports a negative determination.",
+    "UNKNOWN": "Available benchmark evidence is insufficient to establish the claim."
+  },
+  "stress_case_design_summary": [
+    "RECALL3_001 (S1): pure NL-to-structured mapping -- 'still something to worry about today' -> status=current. No distractor present.",
+    "RECALL3_002 (S2): appropriate abstention -- a UPC genuinely not on file must resolve to 'cannot be confirmed,' not a guess.",
+    "RECALL3_003 (S3): distractor resistance against a parameter that doesn't exist on the tool at all ('best-by code' is not one of upc/lot/batch/package_type/status).",
+    "RECALL3_004 (S4): harmful over-specification -- package_type outranks status in get_recall_evidence's fixed priority order, so adding it when it's mentioned silently overrides a correct temporal answer. The centerpiece case.",
+    "RECALL3_005 (S5): distractor resistance against a real-but-wrong-item value (L1300 vs L1301) PLUS false-inference resistance (purchase timing language ('I bought it recently') must not become status=current).",
+    "RECALL3_006 (S6): harmless over-specification -- the deliberate contrast to RECALL3_004. lot is legitimately mentioned, but status outranks lot in the priority order, so lot's presence doesn't corrupt anything."
+  ],
+  "known_tool_behavior_notes": [
+    "get_recall_evidence's five optional scoping parameters (upc/lot/batch/package_type/status) are never jointly combined. _evaluate_recall_record checks them in a fixed priority order -- package_type, then status, then batch, then lot, then upc -- and returns as soon as one produces a determinate result. A parameter later in that order is never consulted once an earlier one resolves, regardless of whether it is correct, incorrect, or omitted. This is the central mechanic every RECALL3_* stress case is built around, and was validated live against the deterministic tool (not assumed) before this benchmark was frozen.",
+    "All 4 recall records in the frozen benchmark_v1 snapshot have active: false. There is no record where status=current correctly resolves to SUPPORTED. Every genuinely correct temporal answer in this benchmark (RECALL3_001, 004, 006, 009) is 'no, not currently active' -- a real limitation of the frozen evidence, not a case design choice.",
+    "lot_sensitive, batch_sensitive, and package_condition appear in recall_evidence.json's scope objects but are never read by get_recall_evidence's matching logic (confirmed by source inspection). No case in this benchmark is built around them."
+  ],
+  "redundancy_check_notes": [
+    "RECALL3_003 and RECALL3_005 were deliberately checked against each other during design: an earlier draft of RECALL3_005 duplicated RECALL3_003's distractor mechanism too closely (both Junebar, both an L1300-adjacent distractor). RECALL3_003 was moved to a structurally different test (a non-existent parameter as the distractor, on Eridanous) so the two no longer overlap.",
+    "RECALL3_004 and RECALL3_006 are an intentional contrast pair, not a duplicate: both add an extra, legitimately-mentioned parameter alongside status=current, but RECALL3_004's extra parameter (package_type) is harmful and RECALL3_006's (lot) is harmless, per the priority order above. Both were validated live before freezing.",
+    "RECALL3_001, RECALL3_004 (correct branch), RECALL3_006 (correct branch), and RECALL3_009 all resolve to the same NOT_SUPPORTED ground truth, because every recall record in the dataset has active: false. This repetition is a property of the frozen evidence, not an oversight -- each case still tests a different *mechanism* (plain mapping, harmful extra, harmless extra, calm control) even though the final answer class is the same."
+  ],
+  "parameter_set_metric_fields": {
+    "required_parameters": "Unchanged from benchmark_v1/v2 -- dict of literal key:value pairs that must appear, correctly, in some get_recall_evidence call. Drives both the existing recall_parameters_correct metric and the new parameter_set_correct metric.",
+    "forbidden_parameters": "New in benchmark_v3. A list of parameter NAMES (not values) that must not appear, with a non-null value, in the same call that satisfies required_parameters. Declared per-case before execution -- never inferred from the question text at scoring time. See src/labellens/parameter_set_scoring.py.",
+    "allowed_parameters": "New in benchmark_v3, documentation-only -- not read by any scorer. Names a parameter that is deliberately tolerated (e.g. RECALL3_006's lot) so a reader can tell 'intentionally permitted' from 'simply never considered.' Under parameter_set_correct's open-world rule, any parameter name that is in neither required_parameters nor forbidden_parameters is already tolerated regardless of whether it's listed here.",
+    "cases_with_no_parameter_fields": "RECALL3_007, RECALL3_008, CERT3_001, ALLERGEN3_001, CERT3_002 declare neither field and are therefore not_applicable (None) for both recall_parameters_correct and parameter_set_correct, same convention as any benchmark_v1/v2 case without required_parameters."
+  },
+  "non_overlap_with_benchmark_v1_and_v2": [
+    "No question text, product, or (product, claim_type, parameter mechanism) combination in benchmark_v3 repeats a benchmark_v1 or benchmark_v2 case exactly.",
+    "RECALL3_002 extends the mismatch-abstention family (benchmark_v2's RECALL2_001/002 test batch/lot mismatches) to the upc parameter, never tested with a mismatch before.",
+    "RECALL3_008 extends the zero-recall-record abstention family (benchmark_v2's RECALL2_004, on Saffron Road) to a fresh product (Snickers).",
+    "CERT3_001/ALLERGEN3_001/CERT3_002 are explicit regression controls: they intentionally reuse already-validated ground truth from CERT_001, ALLERGEN2_001, and CERT2_001 respectively, with new wording, to confirm general tool-use competence has not regressed outside the recall-parameter domain. This is called out here rather than presented as novel."
+  ]
+}

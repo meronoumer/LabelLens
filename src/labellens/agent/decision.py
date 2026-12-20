@@ -26,7 +26,7 @@ class ActorOutputError(Exception):
 
     This is a *shape* failure (not valid JSON / not an object / missing a
     required key) — distinct from a *semantic* validation failure (e.g. an
-    unknown action name), which is the runtime's responsibility, not this
+    unknown action name), which is the orchestrator's responsibility, not this
     module's. Callers must not attempt to silently repair the input.
     """
 
@@ -46,7 +46,7 @@ def parse_decision(raw: object) -> AgentDecision:
     Only checks structure (right keys, right types) — does not check
     whether `action` is one of the allowed actions or whether the
     action-specific required arguments are present. That's semantic
-    validation, done by the runtime once it knows which tools exist.
+    validation, done by the orchestrator once it knows which tools exist.
     """
     if not isinstance(raw, dict):
         raise ActorOutputError(f"actor output must be a JSON object, got {type(raw).__name__}")

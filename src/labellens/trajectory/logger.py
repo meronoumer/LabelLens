@@ -21,7 +21,7 @@ class TrajectoryLogger:
         """`run_id` is optional so existing callers (e.g. v0's deterministic
         runtime) keep getting an auto-generated id with no change. Pass it
         explicitly when a canonical id already exists elsewhere (e.g.
-        ReActRuntime generates one run_id and shares it with AgentState)
+        ReActOrchestrator generates one run_id and shares it with AgentState)
         so the two don't drift apart.
         """
         if run_id is not None:

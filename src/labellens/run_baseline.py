@@ -1,5 +1,5 @@
 """Experiment 1 baseline runner: executes every case in a benchmark's
-benchmark_cases.json against the real, frozen ReAct Actor/runtime, saves
+benchmark_cases.json against the real, frozen ReAct Actor/orchestrator, saves
 one complete trajectory per case, scores each case against its ground
 truth, and writes per-case + aggregate results.
 
@@ -12,7 +12,7 @@ suite (which injects a MockLLMClient instead; see tests/test_run_baseline.py).
 Does not modify, regenerate, or read data/experiments/baseline_v1/config.json
 -- that file records the frozen system configuration separately and is
 left exactly as it is. Does not modify Actor behavior, SYSTEM_INSTRUCTIONS,
-tool descriptions, runtime decision logic, or any benchmark_v1 data.
+tool descriptions, orchestrator decision logic, or any benchmark_v1 data.
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ from typing import Callable, Optional
 
 from labellens.agent.llm_client import LLMClient, OpenAILLMClient
 from labellens.agent.react_actor import ReActActor
-from labellens.agent.react_runtime import ReActRuntime
+from labellens.agent.react_orchestrator import ReActOrchestrator
 from labellens.scoring import aggregate, score_case
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -72,8 +72,8 @@ def run_benchmark(
         case_id = case["case_id"]
         try:
             actor = ReActActor(llm_client_factory())
-            runtime = ReActRuntime(actor, backend=backend)
-            _, trajectory, saved_path = runtime.run(case["question"], output_dir=trajectories_dir)
+            orchestrator = ReActOrchestrator(actor, backend=backend)
+            _, trajectory, saved_path = orchestrator.run(case["question"], output_dir=trajectories_dir)
         except Exception as exc:  # infrastructure/system failure -- not an Actor outcome
             print(f"[{case_id}] INFRASTRUCTURE ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)
             scored_results.append(score_case(case, {}, infrastructure_error=f"{type(exc).__name__}: {exc}"))

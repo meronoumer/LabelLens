@@ -3,8 +3,8 @@
 The Actor's only job is: given the query, a summary of current state, the
 available tool descriptions, and prior observations, return exactly one
 AgentDecision. Executing that decision (running a tool, updating state,
-logging, enforcing the step limit) is entirely the runtime's job — see
-react_runtime.py.
+logging, enforcing the step limit) is entirely the orchestrator's job — see
+react_orchestrator.py.
 """
 
 from __future__ import annotations

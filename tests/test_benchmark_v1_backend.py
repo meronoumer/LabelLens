@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from labellens.agent.llm_client import MockLLMClient
 from labellens.agent.react_actor import ReActActor
-from labellens.agent.react_runtime import ReActRuntime
+from labellens.agent.react_orchestrator import ReActOrchestrator
 from labellens.agent.state import RunStatus
 from labellens.tools.certification import GetCertificationEvidenceTool
 from labellens.tools.ingredients import GetIngredientEvidenceTool
@@ -316,9 +316,9 @@ def test_end_to_end_compound_query_against_benchmark_v1():
         },
     ]
     actor = ReActActor(MockLLMClient(script))
-    runtime = ReActRuntime(actor, backend="benchmark_v1")
+    orchestrator = ReActOrchestrator(actor, backend="benchmark_v1")
 
-    state, trajectory, saved_path = runtime.run(
+    state, trajectory, saved_path = orchestrator.run(
         "Is Saffron Road Chicken Tikka Masala halal and does it contain milk?"
     )
 
@@ -349,9 +349,9 @@ def test_end_to_end_recall_query_with_scoping_parameters_against_benchmark_v1():
         },
     ]
     actor = ReActActor(MockLLMClient(script))
-    runtime = ReActRuntime(actor, backend="benchmark_v1")
+    orchestrator = ReActOrchestrator(actor, backend="benchmark_v1")
 
-    state, trajectory, saved_path = runtime.run("Is the Zingerman's Peanut Butter Crush Lot 174250 recall currently active?")
+    state, trajectory, saved_path = orchestrator.run("Is the Zingerman's Peanut Butter Crush Lot 174250 recall currently active?")
 
     assert state.status == RunStatus.ANSWERED
     recall_evidence = [e for e in state.evidence_collected if e.claim_type == "recall"]

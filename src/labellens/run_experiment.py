@@ -10,7 +10,7 @@ Reuses run_baseline.py's `run_benchmark`/`write_outputs` completely
 unmodified -- this file only supplies the repetition loop, the
 baseline-vs-optimized LLMClient factories, and (new) resume logic. The
 two arms differ *only* in which `instructions` string is passed to
-OpenAILLMClient; model, tools, runtime, benchmark, and scorer are
+OpenAILLMClient; model, tools, orchestrator, benchmark, and scorer are
 identical for both, with or without --resume.
 
 Resume is purely an infrastructure mechanism: each case is still executed
@@ -35,6 +35,7 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from labellens.agent.llm_client import LLMClient, OpenAILLMClient
+from labellens.parameter_set_scoring import score_parameter_set
 from labellens.run_baseline import DEFAULT_SNAPSHOT_ROOT, load_benchmark_cases, run_benchmark, write_outputs
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -114,6 +115,26 @@ def existing_rep_dirs_with_results(output_root: Path, arm_names: list[str], repe
     return found
 
 
+def _with_parameter_set_correct(case: dict, result: dict, rep_dir: Path) -> dict:
+    """Merge the Experiment-3-only parameter_set_correct metric into a
+    score_case() result, without altering any of its existing fields.
+
+    Reads the trajectory run_benchmark already saved for this case (if
+    the run succeeded) -- never re-executes or re-scores anything. Cases
+    that declare neither required_parameters nor forbidden_parameters
+    (every benchmark_v1/v2 case, and benchmark_v3's parameter-free
+    controls) simply get parameter_set_correct=None, the same
+    not_applicable convention score_case already uses elsewhere.
+    """
+    infrastructure_error = result.get("infrastructure_error_message")
+    trajectory: dict = {}
+    if infrastructure_error is None:
+        traj_path = rep_dir / "trajectories" / f"{case['case_id']}.json"
+        if traj_path.exists():
+            trajectory = json.loads(traj_path.read_text(encoding="utf-8"))
+    return {**result, **score_parameter_set(case, trajectory, infrastructure_error=infrastructure_error)}
+
+
 # -- running one arm ----------------------------------------------------------
 
 
@@ -164,6 +185,7 @@ def run_arm(
         rate_limited = False
         for case in to_run:
             [result] = run_benchmark([case], rep_dir, backend=backend, llm_client_factory=llm_client_factory)
+            result = _with_parameter_set_correct(case, result, rep_dir)
             results_by_id[case["case_id"]] = result
 
             if _is_rate_limit_error(result):

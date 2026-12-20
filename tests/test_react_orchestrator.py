@@ -4,16 +4,16 @@ import json
 
 from labellens.agent.llm_client import MockLLMClient
 from labellens.agent.react_actor import ReActActor
-from labellens.agent.react_runtime import ReActRuntime, default_tools
+from labellens.agent.react_orchestrator import ReActOrchestrator, default_tools
 from labellens.agent.state import RunStatus
 from labellens.tools.base import Tool, ToolResult
 
 QUERY = "Does this product contain milk?"
 
 
-def make_runtime(script: list[dict], max_steps: int = 6, tools=None) -> ReActRuntime:
+def make_orchestrator(script: list[dict], max_steps: int = 6, tools=None) -> ReActOrchestrator:
     actor = ReActActor(MockLLMClient(script))
-    return ReActRuntime(actor, tools=tools, max_steps=max_steps)
+    return ReActOrchestrator(actor, tools=tools, max_steps=max_steps)
 
 
 # -- individual action selection -----------------------------------------
@@ -24,7 +24,7 @@ def test_actor_selects_identify_product(tmp_path):
         {"decision_summary": "identify first", "action": "identify_product", "arguments": {"query": "product_001"}},
         {"decision_summary": "done", "action": "finish", "arguments": {"answer": "ok"}},
     ]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     assert "identify_product" in state.tools_called
     assert state.resolved_product is not None
@@ -42,7 +42,7 @@ def test_actor_selects_get_ingredient_evidence(tmp_path):
         },
         {"decision_summary": "done", "action": "finish", "arguments": {"answer": "ok"}},
     ]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     assert "get_ingredient_evidence" in state.tools_called
     assert len(state.evidence_collected) > 0
@@ -50,7 +50,7 @@ def test_actor_selects_get_ingredient_evidence(tmp_path):
 
 def test_actor_chooses_finish(tmp_path):
     script = [{"decision_summary": "sufficient", "action": "finish", "arguments": {"answer": "Yes, milk found."}}]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     assert state.status == RunStatus.ANSWERED
     assert state.final_answer == "Yes, milk found."
@@ -60,7 +60,7 @@ def test_actor_chooses_finish(tmp_path):
 
 def test_actor_chooses_abstain(tmp_path):
     script = [{"decision_summary": "insufficient", "action": "abstain", "arguments": {"reason": "no evidence"}}]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     assert state.status == RunStatus.ABSTAINED
     assert state.final_answer == "no evidence"
@@ -81,7 +81,7 @@ def test_invalid_tool_name_terminates_with_error(tmp_path):
             "arguments": {"product_id": "product_001"},
         }
     ]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     assert state.status == RunStatus.ERROR
     assert state.final_decision_type == "error"
@@ -92,7 +92,7 @@ def test_invalid_tool_name_terminates_with_error(tmp_path):
 
 def test_malformed_actor_decision_terminates_with_error(tmp_path):
     script = [{"decision_summary": "missing action and arguments"}]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     assert state.status == RunStatus.ERROR
     assert state.final_decision_type == "error"
@@ -103,7 +103,7 @@ def test_malformed_actor_decision_terminates_with_error(tmp_path):
 
 def test_missing_required_argument_terminates_with_error(tmp_path):
     script = [{"decision_summary": "forgot the answer", "action": "finish", "arguments": {}}]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     assert state.status == RunStatus.ERROR
     error_steps = [s for s in trajectory.steps if s.error]
@@ -133,7 +133,7 @@ def test_tool_execution_failure_is_captured_as_observation_and_loop_continues(tm
     ]
     tools = default_tools()
     tools["get_ingredient_evidence"] = FailingTool()
-    state, trajectory, saved_path = make_runtime(script, tools=tools).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script, tools=tools).run(QUERY, output_dir=tmp_path)
 
     # the run did not crash and reached its own abstain decision afterward
     assert state.status == RunStatus.ABSTAINED
@@ -157,7 +157,7 @@ def test_max_steps_reached_terminates_safely_without_inventing_an_answer(tmp_pat
         "arguments": {"product_id": "product_001"},
     }
     script = [loop_decision] * 10  # more than max_steps
-    state, trajectory, saved_path = make_runtime(script, max_steps=2).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script, max_steps=2).run(QUERY, output_dir=tmp_path)
 
     assert state.status == RunStatus.MAX_STEPS_REACHED
     assert state.final_decision_type == "max_steps_reached"
@@ -179,7 +179,7 @@ def test_trajectory_records_decision_action_observation_in_order(tmp_path):
         },
         {"decision_summary": "sufficient", "action": "finish", "arguments": {"answer": "Yes, milk found."}},
     ]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     step_labels = [step.action for step in trajectory.steps]
     assert step_labels == [
@@ -203,7 +203,7 @@ def test_evidence_ids_are_preserved_from_observation_to_trajectory(tmp_path):
         },
         {"decision_summary": "sufficient", "action": "finish", "arguments": {"answer": "Yes, milk found."}},
     ]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     state_evidence_ids = {e.evidence_id for e in state.evidence_collected}
     observation_evidence_ids = set(state.observations[-1]["evidence_ids"])
@@ -229,7 +229,7 @@ def test_end_to_end_clear_evidence_fixture_run_answers(tmp_path):
             "arguments": {"answer": "Yes, evidence of a milk-derived ingredient was found: whey."},
         },
     ]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     assert state.status == RunStatus.ANSWERED
     assert state.resolved_product.product_id == "product_001"
@@ -251,7 +251,7 @@ def test_end_to_end_abstention_fixture_run(tmp_path):
             "arguments": {"reason": "Ingredient and allergen information could not be retrieved."},
         },
     ]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     assert state.status == RunStatus.ABSTAINED
     assert state.evidence_collected == []
@@ -272,7 +272,7 @@ def test_actor_selects_get_certification_evidence(tmp_path):
         },
         {"decision_summary": "sufficient", "action": "finish", "arguments": {"answer": "Yes, kosher certified."}},
     ]
-    state, trajectory, saved_path = make_runtime(script).run("Is this kosher?", output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run("Is this kosher?", output_dir=tmp_path)
 
     assert "get_certification_evidence" in state.tools_called
     assert any(e.claim_type == "certification" for e in state.evidence_collected)
@@ -289,7 +289,7 @@ def test_actor_selects_get_recall_evidence(tmp_path):
         },
         {"decision_summary": "sufficient", "action": "finish", "arguments": {"answer": "Yes, there is a recall."}},
     ]
-    state, trajectory, saved_path = make_runtime(script).run("Has this been recalled?", output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run("Has this been recalled?", output_dir=tmp_path)
 
     assert "get_recall_evidence" in state.tools_called
     recall_evidence = [e for e in state.evidence_collected if e.claim_type == "recall"]
@@ -316,7 +316,7 @@ def test_certification_and_recall_tool_failures_are_recoverable_like_ingredient_
     ]
     tools = default_tools()
     tools["get_certification_evidence"] = FailingCertTool()
-    state, trajectory, saved_path = make_runtime(script, tools=tools).run("Is this kosher?", output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script, tools=tools).run("Is this kosher?", output_dir=tmp_path)
 
     assert state.status == RunStatus.ABSTAINED
     failed_observation = state.observations[-1]
@@ -346,7 +346,7 @@ def test_compound_query_collects_both_ingredient_and_certification_evidence(tmp_
             "arguments": {"answer": "Not dairy-free (contains whey), but is kosher certified."},
         },
     ]
-    state, trajectory, saved_path = make_runtime(script).run(
+    state, trajectory, saved_path = make_orchestrator(script).run(
         "Is this dairy-free and kosher?", output_dir=tmp_path
     )
 
@@ -355,7 +355,7 @@ def test_compound_query_collects_both_ingredient_and_certification_evidence(tmp_
     assert "ingredient" in claim_types or "allergen" in claim_types
     assert "certification" in claim_types
     assert trajectory.tools_used == ["identify_product", "get_ingredient_evidence", "get_certification_evidence"]
-    # order is whatever the Actor chose -- the runtime didn't dictate it
+    # order is whatever the Actor chose -- the orchestrator didn't dictate it
     tool_call_steps = [s.tool_name for s in trajectory.steps if s.tool_name]
     assert tool_call_steps == ["identify_product", "get_ingredient_evidence", "get_certification_evidence"]
 
@@ -374,7 +374,7 @@ def test_missing_certification_leads_to_abstention_not_a_guess(tmp_path):
             "arguments": {"reason": "Certification records are unavailable for this product."},
         },
     ]
-    state, trajectory, saved_path = make_runtime(script).run("Is this kosher?", output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run("Is this kosher?", output_dir=tmp_path)
 
     assert state.status == RunStatus.ABSTAINED
     assert len(state.evidence_collected) == 1
@@ -395,7 +395,7 @@ def test_missing_product_case_actor_abstains_rather_than_guessing(tmp_path):
             "arguments": {"reason": "Could not identify a product matching the query."},
         },
     ]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     assert state.status == RunStatus.ABSTAINED
     assert state.resolved_product is None
@@ -403,7 +403,7 @@ def test_missing_product_case_actor_abstains_rather_than_guessing(tmp_path):
 
 
 def test_evidence_tool_can_be_called_without_a_prior_identify_product(tmp_path):
-    # Intentional: the runtime does not gate evidence tools on product
+    # Intentional: the orchestrator does not gate evidence tools on product
     # identity being resolved first. The Actor decides that ordering; an
     # out-of-order call just gets whatever the tool returns for that id.
     script = [
@@ -414,7 +414,7 @@ def test_evidence_tool_can_be_called_without_a_prior_identify_product(tmp_path):
         },
         {"decision_summary": "sufficient", "action": "finish", "arguments": {"answer": "ok"}},
     ]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     assert state.status == RunStatus.ANSWERED
     assert state.resolved_product is None  # identify_product was never called
@@ -439,7 +439,7 @@ def test_repeated_identical_tool_call_is_logged_and_not_deduplicated(tmp_path):
         },
         {"decision_summary": "sufficient", "action": "finish", "arguments": {"answer": "ok"}},
     ]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     ingredient_calls = [s for s in trajectory.steps if s.tool_name == "get_ingredient_evidence"]
     assert len(ingredient_calls) == 2  # both calls preserved, not collapsed into one
@@ -475,7 +475,7 @@ def test_provenance_fields_are_preserved_for_every_evidence_type(tmp_path):
         },
         {"decision_summary": "sufficient", "action": "finish", "arguments": {"answer": "ok"}},
     ]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     assert {e.claim_type for e in state.evidence_collected} == {"ingredient", "allergen", "certification", "recall"}
     for evidence in state.evidence_collected:
@@ -491,7 +491,7 @@ def test_provenance_fields_are_preserved_for_every_evidence_type(tmp_path):
 
 def test_agent_state_and_trajectory_share_one_canonical_run_id(tmp_path):
     script = [{"decision_summary": "sufficient", "action": "finish", "arguments": {"answer": "ok"}}]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     assert state.run_id == trajectory.run_id
     assert state.run_id.startswith("run_")
@@ -521,7 +521,7 @@ def test_failed_identify_product_observation_exposes_the_attempted_query(tmp_pat
         },
         {"decision_summary": "give up", "action": "abstain", "arguments": {"reason": "could not identify"}},
     ]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     failed_observation = state.observations[0]
     assert failed_observation["tool_name"] == "identify_product"
@@ -542,7 +542,7 @@ def test_successive_identify_product_failures_remain_distinguishable_by_argument
         {"decision_summary": f"attempt {i + 1}", "action": "identify_product", "arguments": {"query": q}}
         for i, q in enumerate(queries)
     ] + [{"decision_summary": "give up", "action": "abstain", "arguments": {"reason": "could not identify"}}]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     observed_queries = [obs["arguments"]["query"] for obs in state.observations]
     assert observed_queries == queries  # all three distinct, in order, none lost
@@ -553,7 +553,7 @@ def test_successful_identify_product_observation_also_retains_its_arguments(tmp_
         {"decision_summary": "identify", "action": "identify_product", "arguments": {"query": "product_001"}},
         {"decision_summary": "done", "action": "finish", "arguments": {"answer": "ok"}},
     ]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     observation = state.observations[0]
     assert observation["result"] is not None
@@ -570,7 +570,7 @@ def test_evidence_tool_observations_also_retain_their_arguments(tmp_path):
         },
         {"decision_summary": "done", "action": "finish", "arguments": {"answer": "ok"}},
     ]
-    state, trajectory, saved_path = make_runtime(script).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script).run(QUERY, output_dir=tmp_path)
 
     ingredient_observation = state.observations[1]
     assert ingredient_observation["tool_name"] == "get_ingredient_evidence"
@@ -606,7 +606,7 @@ def test_recall_tool_observation_retains_optional_scoping_arguments(tmp_path):
         },
         {"decision_summary": "done", "action": "finish", "arguments": {"answer": "ok"}},
     ]
-    state, trajectory, saved_path = make_runtime(script, tools=tools).run(QUERY, output_dir=tmp_path)
+    state, trajectory, saved_path = make_orchestrator(script, tools=tools).run(QUERY, output_dir=tmp_path)
 
     recall_observation = state.observations[1]
     assert recall_observation["arguments"] == {
@@ -648,8 +648,8 @@ def test_actor_prompt_context_includes_previous_arguments_for_identify_product_r
     client.generate_decision = recording_generate  # type: ignore[method-assign]
 
     actor = ReActActor(client)
-    runtime = ReActRuntime(actor)
-    runtime.run(QUERY)
+    orchestrator = ReActOrchestrator(actor)
+    orchestrator.run(QUERY)
 
     # The decision for attempt 2 must have been able to see attempt 1's query.
     context_before_attempt_2 = received_contexts[1]

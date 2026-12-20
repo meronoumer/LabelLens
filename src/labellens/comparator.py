@@ -106,7 +106,7 @@ def _anonymize_arguments(tool_name: str, arguments: dict) -> dict:
 def _tool_call_observations(trajectory: dict) -> list[dict]:
     """The final step's accumulated observations list -- already in
     Actor-facing argument vocabulary (e.g. "query", not "product_query"),
-    thanks to react_runtime.py's existing observation-arguments visibility
+    thanks to react_orchestrator.py's existing observation-arguments visibility
     fix. Using this instead of each step's raw tool_input avoids having to
     re-derive the Actor-facing key names by hand.
     """

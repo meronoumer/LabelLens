@@ -2,7 +2,7 @@
 
 Keeping this abstraction small and provider-agnostic means swapping which
 model answers `generate_decision` never touches react_actor.py or
-react_runtime.py. Nothing here executes tools or reads fixture data.
+react_orchestrator.py. Nothing here executes tools or reads fixture data.
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ SYSTEM_INSTRUCTIONS = (
 # cover all six actions. Unused fields for the chosen action are left null
 # and stripped before building an AgentDecision. upc/lot/batch/package_type/
 # status are get_recall_evidence's optional scoping arguments (see
-# react_runtime.py's _RECALL_OPTIONAL_ARGUMENTS) -- widening what one tool's
+# react_orchestrator.py's _RECALL_OPTIONAL_ARGUMENTS) -- widening what one tool's
 # arguments can carry, not a routing change.
 _DECISION_JSON_SCHEMA = {
     "type": "object",
@@ -120,7 +120,7 @@ class OpenAILLMClient(LLMClient):
     prompt, defaulting to the frozen `SYSTEM_INSTRUCTIONS` constant when
     not given. This exists solely so an experiment can construct an
     "optimized Actor" that differs from the baseline Actor *only* in its
-    instructions — model, tools, runtime, and this class's own logic are
+    instructions — model, tools, orchestrator, and this class's own logic are
     unchanged either way. Nothing about default behavior changes when
     this argument is omitted.
 
@@ -134,7 +134,7 @@ class OpenAILLMClient(LLMClient):
     invalid decision). Network, auth, and rate-limit errors from the OpenAI
     SDK are intentionally left to propagate as-is — those are a different
     failure class than "the actor's decision was malformed," and the
-    runtime does not catch them.
+    orchestrator does not catch them.
     """
 
     def __init__(

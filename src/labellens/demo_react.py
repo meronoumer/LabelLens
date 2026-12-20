@@ -4,7 +4,7 @@
 
 Always uses a MockLLMClient — no API key, no network call, no cost. Each
 scenario is a fixed script standing in for what a real model would have
-decided at each turn; the runtime, tools, evidence, and trajectory
+decided at each turn; the orchestrator, tools, evidence, and trajectory
 logging underneath are the real, unmodified v0.2 code. See
 demo_react_live.py to run an arbitrary query through the real OpenAI
 Actor instead.
@@ -14,12 +14,12 @@ from __future__ import annotations
 
 from labellens.agent.llm_client import MockLLMClient
 from labellens.agent.react_actor import ReActActor
-from labellens.agent.react_runtime import ReActRuntime
+from labellens.agent.react_orchestrator import ReActOrchestrator
 from labellens.trajectory.models import Trajectory
 
 # Each scenario: (query, label, script). The "action" sequence a real
 # model would choose might differ (e.g. evidence tool order for the
-# compound question) -- the runtime never enforces an order, only these
+# compound question) -- the orchestrator never enforces an order, only these
 # demo scripts happen to pick one reasonable path.
 SCENARIOS: list[tuple[str, str, list[dict]]] = [
     (
@@ -178,11 +178,11 @@ def print_trajectory(trajectory: Trajectory) -> None:
 
 def run_scenario(query: str, label: str, script: list[dict]) -> None:
     actor = ReActActor(MockLLMClient(script))
-    runtime = ReActRuntime(actor)
+    orchestrator = ReActOrchestrator(actor)
 
     print("QUERY")
     print(f"  {query}  ({label})")
-    state, trajectory, saved_path = runtime.run(query)
+    state, trajectory, saved_path = orchestrator.run(query)
     print_trajectory(trajectory)
     print("FINAL STATUS")
     print(f"  {state.status.value.upper()}")
